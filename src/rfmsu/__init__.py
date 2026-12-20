@@ -1,3 +1,7 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Distributed under GPL version 3 or any later version.
+# See LICENSE and NOTICE.md for further information.
+
 """RFMSU — Random Forest with Multivariate Symmetrical Uncertainty."""
 from .random_forest_msu import RandomForestMSU
 from .random_forest import RandomForest

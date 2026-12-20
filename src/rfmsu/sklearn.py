@@ -1,3 +1,7 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Distributed under GPL version 3 or any later version.
+# See LICENSE and NOTICE.md for further information.
+
 """Scikit-learn classifiers delegating to the original RFMSU implementations.
 
 The adapters accept dense, finite numerical features and one-dimensional class

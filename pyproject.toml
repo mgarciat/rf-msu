@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61", "wheel"]
+requires = ["setuptools>=77.0.3", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -14,7 +14,8 @@ requires-python = ">=3.10"
 
 authors = [{name = "Miguel Garcia Torres"}, {name = "Thomas Vanhaeren"}]
 
-license = "MIT"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE", "NOTICE.md"]
 
 dependencies = [
     "numpy>=1.23",

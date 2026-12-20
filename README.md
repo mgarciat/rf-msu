@@ -211,14 +211,21 @@ https://doi.org/10.1016/j.patcog.2025.111939
 }
 ```
 
-## Licensing and provenance (development candidate)
 
-The Python distribution metadata declares MIT. The authors have confirmed
-that parts of the Python implementation translate or adapt methods from
-Weka Java source. Licensing and third-party attribution therefore need a
-source-level review before the next release. Weka and other third-party
-components retain their applicable upstream terms; this README is not a
-license grant or a statement that all repository contents are MIT-licensed.
+## License
+
+RFMSU is distributed under the GNU General Public License,
+version 3 or any later version (GPL-3.0-or-later).
+
+The Python implementation includes adaptations of Weka
+components and original contributions implementing
+Multivariate Symmetrical Uncertainty for random tree
+and random forest classification.
+
+See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md)
+for license terms and copyright acknowledgements.
+
+[![License: GPL v3+](https://img.shields.io/badge/License-GPLv3%2B-blue.svg)](LICENSE)
 
 ## Download statistics
 
