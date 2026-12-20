@@ -1,4 +1,4 @@
-# Python API reference — RFMSU 0.1.4.dev0
+# Python API reference — RFMSU 0.2.0
 
 This reference documents the scikit-learn adapters, not the low-level
 native tree implementation. For native internals see the

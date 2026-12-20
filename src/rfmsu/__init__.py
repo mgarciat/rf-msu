@@ -8,7 +8,7 @@ from .random_forest import RandomForest
 from .random_tree_msu import TreeClassifierMSU, TreeMSU
 from .random_tree import TreeClassifier, Tree
 
-__version__ = "0.1.4.dev0"
+__version__ = "0.2.0"
 __all__ = [
     "RandomForestMSU",
     "RandomForest",

@@ -1,9 +1,9 @@
 include README.md
 include CONTRIBUTING.md
-recursive-include docs *.md *.json
+recursive-include docs *.md *.rst *.json
 recursive-include tests *.py
 recursive-include scripts *.py
-recursive-include examples *.py
+recursive-include examples *.py *.rst *.md *.txt
 include .github/workflows/sklearn-compatibility.yml
 
 include LICENSE
@@ -12,3 +12,5 @@ include CHANGELOG.md
 include CITATION.cff
 include docs/conf.py
 include docs/requirements.txt
+prune docs/auto_examples
+prune docs/_build

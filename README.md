@@ -6,7 +6,7 @@
 [![Weekly Downloads](https://static.pepy.tech/badge/rfmsu/week)](https://pepy.tech/projects/rfmsu)
 [![GitHub stars](https://img.shields.io/github/stars/mgarciat/rf-msu)](https://github.com/mgarciat/rf-msu/stargazers)
 [![DOI](https://img.shields.io/badge/DOI-10.1016%2Fj.patcog.2025.111939-blue)](https://doi.org/10.1016/j.patcog.2025.111939)
-[![Scikit-learn compatibility](https://github.com/mgarciat/rf-msu/actions/workflows/sklearn-compatibility.yml/badge.svg?branch=sklearn-compatibility)](https://github.com/mgarciat/rf-msu/actions/workflows/sklearn-compatibility.yml)
+[![Scikit-learn compatibility](https://github.com/mgarciat/rf-msu/actions/workflows/sklearn-compatibility.yml/badge.svg?branch=main)](https://github.com/mgarciat/rf-msu/actions/workflows/sklearn-compatibility.yml)
 
 ## Overview
 
@@ -20,9 +20,10 @@ RFMSU aims to achieve a good trade-off between predictive performance
 and model complexity by building simpler models while maintaining
 high predictive power. The algorithm is available in Java (Weka) and Python.
 
-The Python development candidate **0.1.4.dev0** adds a scikit-learn
-estimator interface while retaining the existing native API. It is not
-yet a stable PyPI release.
+RFMSU **0.2.0** introduces a scikit-learn-compatible estimator
+interface while retaining the original native Python API. This release
+also extends the scientific examples, automated validation, documentation
+and software testing infrastructure.
 
 ## Main features
 
@@ -39,26 +40,36 @@ yet a stable PyPI release.
 
 ## Installation
 
-The published Python package is available from [PyPI](https://pypi.org/project/rfmsu/):
+RFMSU requires Python 3.10 or later.
+
+### Native Python API
 
 ```bash
-python -m pip install rfmsu
-python -m pip install --upgrade rfmsu
+python -m pip install "rfmsu>=0.2.0"
 ```
 
-To test the **development candidate** in the
-`sklearn-compatibility` branch, use the repository source in a
-separate environment:
+### Scikit-learn API
 
 ```bash
-git clone --branch sklearn-compatibility https://github.com/mgarciat/rf-msu.git
-cd rf-msu
+python -m pip install "rfmsu[sklearn]>=0.2.0"
+```
+
+The optional `sklearn` extra requires scikit-learn >= 1.7.2.
+The compatibility suite covers scikit-learn 1.7.2 and 1.8.0.
+
+### Installation from source
+
+To install RFMSU from a local checkout of the source repository:
+
+```bash
 python -m pip install ".[sklearn]"
 ```
 
-Python 3.10 or later is required. The optional `sklearn` extra requires
-scikit-learn >= 1.7.2; the compatibility suite currently covers 1.7.2
-and 1.8.0. Other versions are not certified by these tests.
+During release preparation, use the source checkout if version 0.2.0
+is not yet available on PyPI.
+
+The package is distributed through
+[PyPI](https://pypi.org/project/rfmsu/).
 
 ## Quick start: scikit-learn API
 
@@ -132,34 +143,79 @@ and implementation details may differ.
 ## Documentation and examples
 
 - [User guide and scikit-learn compatibility](docs/sklearn-compatibility.md)
-- [API reference for the four scikit-learn classifiers](docs/api-reference.md)
-- [Example gallery](docs/examples.md)
+- [Python API reference](docs/api-reference.md)
+- [Executable example gallery](docs/examples.md)
 - [Validation report and known limitations](docs/validation-report.md)
-- [Technical manual for version 0.1.2 (Spanish and English, PDF)](manual/manual-0.1.2.pdf)
+- [Technical manual for version 0.1.2](manual/manual-0.1.2.pdf)
 - [Contribution and development guide](CONTRIBUTING.md)
+- [Changelog](CHANGELOG.md)
+
+### Scientific example gallery
+
+RFMSU provides ten reproducible examples:
+
+| Example | Topic |
+|---------|-------|
+| 01 | Basic classification |
+| 02 | Grid search and pipelines |
+| 03 | Bootstrap strategies and sample weights |
+| 04 | Mixed numerical and categorical data |
+| 05 | Comparison with conventional random forests |
+| 06 | Multivariate feature interactions |
+| 07 | Model complexity |
+| 08 | High-dimensional classification |
+| 09 | Feature importance and feature usage |
+| 10 | Parallel execution and reproducibility |
+
+The examples cover both practical usage and illustrative scientific
+experiments. They include automatically generated figures, execution
+outputs and downloadable Jupyter notebooks in the HTML documentation.
 
 ## Validation and continuous integration
 
-The development candidate was tested with Python 3.10 / scikit-learn
-1.7.2 and Python 3.12 / scikit-learn 1.8.0. In each local suite, 301
-of 305 estimator checks passed; four documented expected failures
-concern exact sample-weight equivalence. There were no unexpected
-failures or skipped checks.
+RFMSU is tested through GitHub Actions using:
+
+| Python | Scikit-learn |
+|--------|--------------|
+| 3.10 | 1.7.2 |
+| 3.12 | 1.8.0 |
+
+The development candidate was validated with scikit-learn 1.7.2:
+
+| Result | Number |
+|--------|--------|
+| Total estimator checks | 305 |
+| Passed | 301 |
+| Expected failures | 4 |
+| Unexpected failures | 0 |
+
+The expected failures concern exact equivalence between sample weights
+and repeated or removed observations under the original bootstrap
+procedures or unweighted MSU selection.
 
 In a separate comparison against RFMSU 0.1.3, all 260 tested
 RandomForestMSU configurations had exact agreement according to the
 comparison script, with a maximum test-probability difference of zero.
 These results do not prove equivalence for every possible input.
 
-The GitHub Actions workflow runs the six software regression tests
-and the estimator API checks in both targeted environments.
+The continuous integration infrastructure includes:
+
+- Nine unit and software integration tests.
+- Automated estimator compatibility checks.
+- Sequential and parallel training reproducibility.
+- Code quality validation using Ruff.
+- Sphinx documentation builds.
+- Execution of the scientific example gallery.
+
+### Running the tests
 
 ```bash
 python -m unittest discover -s tests -v
 python scripts/check_sklearn.py --json estimator-checks.json
 ```
 
-See the [validation report](docs/validation-report.md) for scope and details.
+See the [validation report](docs/validation-report.md)
+for additional details and known limitations.
 
 ## Java implementation (Weka)
 
@@ -214,7 +270,8 @@ https://doi.org/10.1016/j.patcog.2025.111939
 
 ## License
 
-RFMSU is distributed under the GNU General Public License,
+The maintained RFMSU Python package is distributed under the GNU
+General Public License,
 version 3 or any later version (GPL-3.0-or-later).
 
 The Python implementation includes adaptations of Weka
