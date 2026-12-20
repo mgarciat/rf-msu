@@ -12,10 +12,16 @@ If RFMSU is already installed in another version, use a separate environment.
 
 | Example | Interface | Demonstrates |
 |---|---|---|
-| [01_classification.py](../examples/01_classification.py) | scikit-learn | Iris, held-out accuracy and class probabilities. |
-| [02_grid_search.py](../examples/02_grid_search.py) | scikit-learn | Pipeline, stratified cross-validation, parameter selection and held-out evaluation. |
-| [03_bootstrap_and_weights.py](../examples/03_bootstrap_and_weights.py) | scikit-learn | Wine, sample/weighted bootstrap, local/global discretization, observation weights and OOB. |
-| [04_native_mixed_data.py](../examples/04_native_mixed_data.py) | Native | Textual categorical and numeric features using the original input interface. |
+| {doc}`01_classification.py <auto_examples/01_classification>` | scikit-learn | Iris, held-out accuracy and class probabilities. |
+| {doc}`02_grid_search.py <auto_examples/02_grid_search>` | scikit-learn | Pipeline, stratified cross-validation, parameter selection and held-out evaluation. |
+| {doc}`03_bootstrap_and_weights.py <auto_examples/03_bootstrap_and_weights>` | scikit-learn | Wine, sample/weighted bootstrap, local/global discretization, observation weights and OOB. |
+| {doc}`04_native_mixed_data.py <auto_examples/04_native_mixed_data>` | Native | Textual categorical and numeric features using the original input interface. |
+| {doc}`05_classifier_comparison.py <auto_examples/05_classifier_comparison>` | scikit-learn | Comparison of three random forest classifiers across benchmark datasets. |
+| {doc}`06_feature_interactions.py <auto_examples/06_feature_interactions>` | scikit-learn | XOR, conditional interactions and multivariate relevance. |
+| {doc}`07_model_complexity.py <auto_examples/07_model_complexity>` | Python | Accuracy, nodes, leaves, attributes and tree depth. |
+| {doc}`08_high_dimensional_data.py <auto_examples/08_high_dimensional_data>` | scikit-learn / RFMSU | Robustness to increasing numbers of irrelevant features. |
+| {doc}`09_feature_importance.py <auto_examples/09_feature_importance>` | scikit-learn / RFMSU | Feature importance, usage and irrelevant variables. |
+| {doc}`10_parallel_execution.py <auto_examples/10_parallel_execution>` | scikit-learn / RFMSU | Parallel execution, speedup and reproducibility. |
 
 ## 1. Classification
 
@@ -58,9 +64,42 @@ Use the native API when categorical features are supplied as strings.
 Its mixed-feature procedures are retained; the scikit-learn adapter
 requires finite numerical predictors.
 
+## 5. Classifier comparison
+
+```bash
+python examples/05_classifier_comparison.py
+```
+
+The example compares three random forest classifiers using identical cross-validation partitions.
+
+## 6. Multivariate feature interactions
+
+```bash
+python examples/06_feature_interactions.py
+```
+
+The example illustrates the distinction between positive multivariate information scores and the ability of a greedy tree induction procedure to recover interactions.
+
+## 7. Predictive performance and model complexity
+
+```bash
+python examples/07_model_complexity.py
+```
+
+Accuracy, nodes, leaves, attributes and tree depth.
+
 ## Additional material
 
-The [historical technical manual](../manual/manual-0.1.2.pdf) contains
+The [historical technical manual](https://github.com/mgarciat/rf-msu/blob/main/manual/manual-0.1.2.pdf) contains
 additional native examples using CSV and ARFF files. Those historical
 examples may require the original data and scripts mentioned in that
 manual. They are distinct from the self-contained examples here.
+
+
+## Interactive example gallery
+
+```{toctree}
+:maxdepth: 2
+
+auto_examples/index
+```

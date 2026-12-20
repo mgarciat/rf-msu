@@ -39,7 +39,6 @@ See the project LICENSE file.
 from dataclasses import dataclass, field
 from typing import Optional, List, Any
 import numpy as np
-import sys
 import math
 import random
 
@@ -76,7 +75,9 @@ except ImportError:
             for row in dist:
                 row_total = float(_np.sum(row))
                 if row_total > 0.0:
-                    value += (row_total / total) * _ULFallback.entropy_fromhistogram(row)
+                    value += (row_total / total) * _ULFallback.entropy_fromhistogram(
+                        row
+                    )
             return float(value)
 
     ul = _ULFallback()
@@ -84,7 +85,8 @@ except ImportError:
 @dataclass
 class Tree:
     # Configuration
-    """Nodo de árbol de decisión con divisiones numéricas/categóricas, pesos y valores ausentes.
+    """Nodo de árbol de decisión con divisiones numéricas/categóricas, pesos y valores
+    ausentes.
 
     Notes
     -----
@@ -103,13 +105,13 @@ class Tree:
     #
     last_sorted_indices: Optional[np.ndarray] = field(default=None, init=False)
     last_sorted_att: int = field(default=-1, init=False)
-    
+
     # Metadata
     feature_types: Optional[list] = None
     categorical_values: Optional[dict] = None
     n_classes: Optional[int] = None
-    
-    
+
+
     # Learned tree state
     treeNodes: Optional[List["Tree"]] = field(default=None, init=False)
     attribute: int = field(default=-1, init=False)
@@ -119,7 +121,7 @@ class Tree:
 
     # Indexed by attribute: [sum impurity decrease, count]
     impurityDecreasees: Optional[np.ndarray] = field(default=None, init=False)
-    
+
 
     WEKA_SMALL = 1e-6
 
@@ -188,7 +190,9 @@ class Tree:
             raise ValueError("self.feature_types no puede ser None.")
 
         if self.n_classes is None:
-            raise ValueError("self.n_classes no puede ser None. Debe fijarse desde TreeClassifier.")
+            raise ValueError(
+                "self.n_classes no puede ser None. Debe fijarse desde TreeClassifier."
+            )
 
         split_point = np.nan
 
@@ -207,7 +211,9 @@ class Tree:
 
         if attribute_type == "categorical":
             if self.categorical_values is None or att not in self.categorical_values:
-                raise ValueError(f"No hay categorical_values para el atributo categórico {att}.")
+                raise ValueError(
+                    f"No hay categorical_values para el atributo categórico {att}."
+                )
 
             values = self.categorical_values[att]
             n_values = len(values)
@@ -351,7 +357,7 @@ class Tree:
         X_subsets = [[] for _ in range(n_branches)]
         y_subsets = [[] for _ in range(n_branches)]
         w_subsets = [[] for _ in range(n_branches)]
-        
+
         attribute_type = self.feature_types[self.attribute]
 
         if attribute_type == "categorical":
@@ -372,7 +378,8 @@ class Tree:
             if attribute_type == "categorical":
                 if value not in value_to_index:
                     raise ValueError(
-                        f"Valor categórico desconocido en atributo {self.attribute}: {value}"
+                        "Valor categórico desconocido en atributo "
+                        f"{self.attribute}: {value}"
                     )
 
                 branch = value_to_index[value]
@@ -401,7 +408,7 @@ class Tree:
                 Xk = np.asarray(X_subsets[k], dtype=object)
                 yk = np.asarray(y_subsets[k], dtype=y.dtype)
                 wk = np.asarray(w_subsets[k], dtype=np.float64)
-                
+
             subsets.append((Xk, yk, wk))
 
         return subsets
@@ -409,7 +416,7 @@ class Tree:
     def _normalized_distribution(self, dist):
         """
         Normaliza una distribución de clases.
-        
+
         En las hojas, classDistribution contiene pesos/conteos por clase.
         distributionForInstance debe devolver probabilidades.
         """
@@ -417,7 +424,7 @@ class Tree:
             if self.n_classes is None:
                 raise ValueError("No se puede crear distribución: n_classes es None.")
             return np.zeros(self.n_classes, dtype=np.float64)
-        
+
         dist = np.asarray(dist, dtype=np.float64).copy()
 
         if dist.ndim != 1:
@@ -430,7 +437,9 @@ class Tree:
             # Weka suele proteger estos casos usando la distribución del nodo padre.
             # Si no hay información, devolvemos distribución uniforme.
             if self.n_classes is None:
-                raise ValueError("No se puede normalizar distribución vacía sin n_classes.")
+                raise ValueError(
+                    "No se puede normalizar distribución vacía sin n_classes."
+                )
             return np.ones(self.n_classes, dtype=np.float64) / self.n_classes
 
         return dist / total
@@ -439,12 +448,12 @@ class Tree:
     def distribution_for_instance(self, x):
         """
         Replica la lógica de Weka JRandomTree.distributionForInstance(instance).
-        
+
         Devuelve
         --------
         np.ndarray, shape (n_classes,)
         Probabilidad estimada de pertenencia a cada clase.
-        
+
         Reglas:
         - Si el nodo es hoja, devuelve classDistribution normalizada.
         - Si el atributo de split está perdido, combina las distribuciones de
@@ -455,7 +464,7 @@ class Tree:
         rama 1 si value >= splitPoint
         """
         x = np.asarray(x, dtype=object)
-        
+
         if x.ndim != 1:
             raise ValueError("x debe ser una instancia 1D.")
 
@@ -499,12 +508,12 @@ class Tree:
         if attribute_type == "categorical":
             values = self.categorical_values[att]
             value_to_index = {v: i for i, v in enumerate(values)}
-            
+
             if value not in value_to_index:
                 # Valor no visto en entrenamiento.
                 # Mejor fallback: distribución del nodo actual.
                 return self._normalized_distribution(self.classDistribution)
-            
+
             branch = value_to_index[value]
 
             # Caso atributo numérico
@@ -525,7 +534,7 @@ class Tree:
 
         return child.distribution_for_instance(x)
 
-    
+
     def build_tree(
         self,
         X: np.ndarray,
@@ -537,8 +546,8 @@ class Tree:
         random: Any,
         depth: int
     ) -> None:
-
-        """Construir recursivamente el árbol, atendiendo a los pesos, la pureza y la profundidad.
+        """Construir recursivamente el árbol, atendiendo a los pesos, la pureza y la
+        profundidad.
 
         Parameters
         ----------
@@ -571,7 +580,7 @@ class Tree:
         self.weights = weights
         if weights.shape[0] != X.shape[0]:
             raise ValueError("weights debe tener la misma longitud que X e y.")
-        
+
         ninstances, nfeatures = X.shape
 
         if ninstances == 0:
@@ -579,7 +588,7 @@ class Tree:
             self.classDistribution = None
             self.proportion = None
             return
-        
+
         total_weight = float(np.sum(class_probs))
 
         if self.debug:
@@ -589,7 +598,7 @@ class Tree:
                         f"Warning: total_weight={total_weight}, "
                         f"sum(weights)={np.sum(weights)}"
                     )
-        
+
         is_pure_classification_node = np.isclose(
             class_probs[np.argmax(class_probs)],
             total_weight
@@ -652,7 +661,7 @@ class Tree:
                 print(f"\t k before decrement = {k}")
                 print(f"\t gain_found = {gain_found}")
 
-            
+
 
             chosen_index = random.randrange(window_size)
             att_index = int(att_indices_window[chosen_index])
@@ -695,11 +704,14 @@ class Tree:
                 best_props = props[0].copy()
                 best_dists = dists[0].copy()
 
-                if self.last_sorted_indices is not None and self.last_sorted_att == att_index:
+                if (
+                    self.last_sorted_indices is not None
+                    and self.last_sorted_att == att_index
+                ):
                     best_sorted_indices = self.last_sorted_indices.copy()
                 else:
                     best_sorted_indices = None
-                
+
                 if self.debug:
                     print("\t Best attribute updated")
                     print(f"\t val = {val}")
@@ -740,8 +752,8 @@ class Tree:
                 X_for_split = X
                 y_for_split = y
                 weights_for_split = weights
-            
-            
+
+
             subsets = self.split_data(X_for_split, y_for_split, weights_for_split)
 
             self.treeNodes = [None] * len(best_dists)
@@ -751,7 +763,7 @@ class Tree:
                 print(f"self.proportion = {self.proportion}")
                 print(f"len(subsets) = {len(subsets)}")
                 print(f"len(best_dists) = {len(best_dists)}")
-                
+
             for i in range(len(best_dists)):
                 X_child, y_child, w_child = subsets[i]
 
@@ -777,7 +789,9 @@ class Tree:
 #                child_total_weight = float(np.sum(best_dists[i]))
 
                 if self.debug:
-                    print(f"Building child {i}, child_total_weight = {child_total_weight}")
+                    print(
+                        f"Building child {i}, child_total_weight = {child_total_weight}"
+                    )
 
                 child.build_tree(
                     X_child, #subsets[i][0],
@@ -806,7 +820,7 @@ class Tree:
 
             if empty_successor:
                 self.classDistribution = class_probs.copy()
-                
+
         else:
             self.attribute = -1
             self.classDistribution = class_probs.copy()
@@ -815,7 +829,7 @@ class Tree:
 
             if self.debug:
                 print("No useful split found -> leaf created")
-                
+
     def _leaf_string(self, class_names=None, num_decimal_places=2):
         """
         Devuelve la representación de una hoja en formato parecido a Weka:
@@ -946,8 +960,9 @@ class Tree:
         if self.attribute == -1 or self.treeNodes is None:
             return 1
 
-        return 1 + sum(child.num_nodes() for child in self.treeNodes if child is not None)
-
+        return 1 + sum(
+            child.num_nodes() for child in self.treeNodes if child is not None
+        )
 
     def num_leaves(self):
         """
@@ -1040,7 +1055,7 @@ class TreeClassifier:
     feature_names: Optional[list] = field(default=None, init=False)
     weights: Optional[np.ndarray] = None
 
-    
+
     @staticmethod
     def single_variance(total_sum, total_sum_squared, total_weight):
         """Implementación auxiliar de single variance en TreeClassifier.
@@ -1148,16 +1163,17 @@ class TreeClassifier:
                 categorical_values[j] = vals
 
         return categorical_values
-    
+
     def fit(
         self,
         X: np.ndarray,
         y: np.ndarray,
         feature_types=None,
         feature_names=None,
-        sample_weight=None    
+        sample_weight=None
     ):
-        """Ajustar los modelos a X e y. Las clases de entrenamiento se almacenan en classes_.
+        """Ajustar los modelos a X e y. Las clases de entrenamiento se almacenan en
+        classes_.
 
         Parameters
         ----------
@@ -1189,15 +1205,16 @@ class TreeClassifier:
             raise ValueError("X e y deben tener el mismo número de instancias.")
 
         ninstances, nfeatures = X.shape
-        
+
         if sample_weight is None:
             weights = np.ones(ninstances, dtype=np.float64)
         else:
             weights = np.asarray(sample_weight, dtype=np.float64)
             if weights.shape[0] != ninstances:
-                raise ValueError("sample_weight debe tener la misma longitud que X e y.")
+                raise ValueError(
+                    "sample_weight debe tener la misma longitud que X e y."
+                )
 
-        
         if self.debug:
             print("=== DEBUG fit() ===")
             print(f"X.shape = {X.shape}")
@@ -1231,7 +1248,7 @@ class TreeClassifier:
                     f"pero tiene longitud {len(feature_names)}."
                 )
             self.feature_names = list(feature_names)
-        
+
         if self.computeImpurityDecreasees:
             self.impurityDecreasees = np.zeros((nfeatures, 2), dtype=np.float64)
         else:
@@ -1268,15 +1285,15 @@ class TreeClassifier:
             weights=weights,
             minlength=nclasses
         ).astype(np.float64)
-        
+
         totalWeight = float(np.sum(weights))
 
         if self.debug:
             print(f"class_probs = {class_probs}", flush=True)
             print(f"totalWeight = {totalWeight}", flush=True)
-        
-        
-        
+
+
+
         tree = Tree(
             debug=self.debug,
             minNum=self.minNum,
@@ -1311,8 +1328,8 @@ class TreeClassifier:
             print("=== END DEBUG fit() ===")
 
         return self
-    
-    
+
+
     def to_string(self, feature_names=None, num_decimal_places=2):
         """
         Devuelve el árbol en formato parecido a Weka.
@@ -1393,7 +1410,7 @@ class TreeClassifier:
     def distribution_for_instance(self, x):
         """
         Devuelve la distribución de probabilidad para una única instancia.
-        
+
         Equivalente a distributionForInstance(instance) en Weka.
         """
         if self.tree is None:
@@ -1410,7 +1427,7 @@ class TreeClassifier:
     def predict_proba(self, X):
         """
         Devuelve probabilidades por clase para una matriz de instancias.
-        
+
         Returns
         -------
         np.ndarray, shape (n_samples, n_classes)
@@ -1633,7 +1650,8 @@ class RandomForest:
         return aligned
 
     def fit(self, X, y, feature_types=None, feature_names=None, sample_weight=None):
-        """Ajustar los modelos a X e y. Las clases de entrenamiento se almacenan en classes_.
+        """Ajustar los modelos a X e y. Las clases de entrenamiento se almacenan en
+        classes_.
 
         Parameters
         ----------
@@ -1661,11 +1679,17 @@ class RandomForest:
         else:
             base_weight = np.asarray(sample_weight, dtype=np.float64)
             if base_weight.shape[0] != n_instances:
-                raise ValueError("sample_weight debe tener la misma longitud que X e y.")
+                raise ValueError(
+                    "sample_weight debe tener la misma longitud que X e y."
+                )
 
         self.classes_ = np.unique(y)
         self.feature_types = list(feature_types) if feature_types is not None else None
-        self.feature_names = list(feature_names) if feature_names is not None else [f"att{i}" for i in range(n_features)]
+        self.feature_names = (
+            list(feature_names)
+            if feature_names is not None
+            else [f"att{i}" for i in range(n_features)]
+        )
 
         bag_size = int(round(n_instances * (self.bagSizePercent / 100.0)))
         bag_size = max(1, bag_size)
@@ -1712,7 +1736,9 @@ class RandomForest:
                 for spec in specs
             )
 
-            for i, tree, indices, counts, tree_seed in sorted(results, key=lambda item: item[0]):
+            for i, tree, indices, counts, tree_seed in sorted(
+                results, key=lambda item: item[0]
+            ):
                 self.estimators_.append(tree)
                 self.bootstrap_indices_.append(indices)
                 self.bootstrap_counts_.append(counts)
@@ -1760,7 +1786,8 @@ class RandomForest:
         return self
 
     def _compute_oob_score(self, X, y):
-        """Estimar el acierto out-of-bag usando únicamente árboles donde cada observación quedó fuera del bootstrap.
+        """Estimar el acierto out-of-bag usando únicamente árboles donde cada
+        observación quedó fuera del bootstrap.
 
         Parameters
         ----------
@@ -1896,7 +1923,9 @@ class RandomForest:
         Conserva la semántica de la implementación original.
         """
         if not self.computeAttributeImportance:
-            raise ValueError("computeAttributeImportance=False; no se han recogido estadísticas.")
+            raise ValueError(
+                "computeAttributeImportance=False; no se han recogido estadísticas."
+            )
         if not self.estimators_:
             raise ValueError("El bosque no está entrenado.")
 
@@ -1934,7 +1963,9 @@ class RandomForest:
         if not self.estimators_:
             return None
 
-        attrs = np.asarray([len(t.used_attributes()) for t in self.estimators_], dtype=float)
+        attrs = np.asarray(
+            [len(t.used_attributes()) for t in self.estimators_], dtype=float
+        )
         leaves = np.asarray([t.num_leaves() for t in self.estimators_], dtype=float)
         nodes = np.asarray([t.num_nodes() for t in self.estimators_], dtype=float)
         internal = nodes - leaves
@@ -2065,8 +2096,14 @@ class RandomForest:
             lines.append("Attribute importance based on average impurity decrease")
             order = np.argsort(avg)[::-1]
             for idx in order:
-                name = self.feature_names[idx] if self.feature_names is not None else f"att{idx}"
-                lines.append(f"{avg[idx]:.{num_decimal_places}f} ({counts[idx]:.0f}) {name}")
+                name = (
+                    self.feature_names[idx]
+                    if self.feature_names is not None
+                    else f"att{idx}"
+                )
+                lines.append(
+                    f"{avg[idx]:.{num_decimal_places}f} ({counts[idx]:.0f}) {name}"
+                )
 
         if print_classifiers:
             for i, tree in enumerate(self.estimators_, start=1):

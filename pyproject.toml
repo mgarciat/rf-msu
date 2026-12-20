@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rfmsu"
-version = "0.1.4.dev0"
+version = "0.2.0"
 
 description = "Weka-inspired Random Forest with Multivariate Symmetrical Uncertainty"
 
@@ -25,7 +25,7 @@ dependencies = [
 
 [project.urls]
 Repository = "https://github.com/mgarciat/rf-msu"
-Documentation = "https://github.com/mgarciat/rf-msu/tree/main/manual"
+Documentation = "https://github.com/mgarciat/rf-msu/tree/main/docs"
 "Scientific Paper" = "https://doi.org/10.1016/j.patcog.2025.111939"
 
 [project.optional-dependencies]

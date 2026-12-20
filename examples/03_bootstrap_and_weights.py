@@ -1,4 +1,9 @@
-"""Evaluate the two RFMSU bootstrap representations with observation weights."""
+"""
+Bootstrap sampling and sample weights
+=====================================
+
+Evaluate the two RFMSU bootstrap representations with observation weights.
+"""
 import numpy as np
 from rfmsu import RFMSUClassifier
 from sklearn.datasets import load_wine

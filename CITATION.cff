@@ -1,0 +1,59 @@
+cff-version: 1.2.0
+message: "If you use RFMSU in your research, please cite the software and its associated scientific article."
+
+title: "RFMSU: Multivariate Symmetrical Uncertainty-based Random Forest (Python implementation)"
+
+type: software
+version: "0.2.0"
+
+authors:
+  - family-names: "García-Torres"
+    given-names: "Miguel"
+    affiliation: "Universidad Pablo de Olavide"
+
+  - family-names: "Vanhaeren"
+    given-names: "Thomas"
+
+repository-code: "https://github.com/mgarciat/rf-msu"
+url: "https://pypi.org/project/rfmsu/"
+
+license: "GPL-3.0-or-later"
+
+keywords:
+  - machine learning
+  - artificial intelligence
+  - random forest
+  - classification
+  - multivariate symmetrical uncertainty
+  - information theory
+  - scikit-learn
+  - feature interactions
+
+abstract: >
+  RFMSU implements random tree and random forest classifiers
+  incorporating Multivariate Symmetrical Uncertainty to consider
+  interactions among features during tree induction.
+  The Python implementation provides parallel execution,
+  configurable discretization and scikit-learn compatibility.
+
+preferred-citation:
+  type: article
+
+  authors:
+    - family-names: "García-Torres"
+      given-names: "Miguel"
+
+    - family-names: "Saucedo"
+      given-names: "Francisco"
+
+    - family-names: "Divina"
+      given-names: "Federico"
+
+    - family-names: "Gómez-Guerrero"
+      given-names: "Santiago"
+
+  title: "RFMSU: A multivariate symmetrical uncertainty-based random forest"
+  journal: "Pattern Recognition"
+  volume: 169
+  year: 2026
+  doi: "10.1016/j.patcog.2025.111939"

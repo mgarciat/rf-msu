@@ -1,4 +1,4 @@
-# RFMSU 0.1.4.dev0: scikit-learn compatibility candidate
+# RFMSU 0.2.0: scikit-learn compatibility
 
 ## Design
 
@@ -84,13 +84,13 @@ compatibility.
 The following commands refer to the development candidate, not an already published PyPI release. Install its wheel normally (no editable development install needed), or work in a separate environment:
 
 ```bash
-python -m pip install "/path/to/rfmsu-0.1.4.dev0-py3-none-any.whl[sklearn]"
+python -m pip install "/path/to/rfmsu-0.2.0-py3-none-any.whl[sklearn]"
 ```
 
 Or enter the source project root (extracted distribution or checked-out development branch), install it, and execute its checks:
 
 ```bash
-cd rfmsu-0.1.4.dev0
+cd rfmsu-0.2.0
 python -m pip install ".[sklearn]"
 python -m unittest discover -s tests -v
 python scripts/check_sklearn.py --json estimator-checks.json
@@ -102,7 +102,7 @@ the Jupyter kernel if an older RFMSU module has already been imported:
 
 ```python
 import sys
-sys.path.insert(0, "/path/to/rfmsu-0.1.4.dev0/src")
+sys.path.insert(0, "/path/to/rfmsu-0.2.0/src")
 import rfmsu
 print(rfmsu.__version__, rfmsu.__file__)
 from rfmsu import RFMSUClassifier

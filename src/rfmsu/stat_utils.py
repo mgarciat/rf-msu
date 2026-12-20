@@ -51,7 +51,8 @@ def log2(x):
     return np.log2(x)
 
 def xlogx(X: np.ndarray) -> np.ndarray:
-    """Compute ``x * ln(x)`` elementwise, defining the result as zero for nonpositive inputs.
+    """Compute ``x * ln(x)`` elementwise, defining the result as zero for nonpositive
+    inputs.
 
     Parameters
     ----------
@@ -99,7 +100,8 @@ def contingency_table_nvalues(X: Sequence[int],
 
     Notes
     -----
-    Both inputs must have the same length and contain nonnegative integer codes within the specified ranges. These assumptions are not explicitly validated.
+    Both inputs must have the same length and contain nonnegative integer codes within
+    the specified ranges. These assumptions are not explicitly validated.
     """
     dtype = np.int64
 
@@ -132,7 +134,8 @@ def contingency_table(X: Sequence[int],
 
     Notes
     -----
-    Category counts are inferred as ``max(code) + 1`` using ``numpy.bincount``. Missing intermediate category codes produce empty rows/columns.
+    Category counts are inferred as ``max(code) + 1`` using ``numpy.bincount``. Missing
+    intermediate category codes produce empty rows/columns.
     """
     xvalues = np.bincount(X).shape[0]
     yvalues = np.bincount(Y).shape[0]
@@ -141,7 +144,9 @@ def contingency_table(X: Sequence[int],
 
 
 
-def entropy_fromhistogram(hist: Sequence[float], *, dtype: Optional[np.dtype] = None) -> float:
+def entropy_fromhistogram(
+    hist: Sequence[float], *, dtype: Optional[np.dtype] = None
+) -> float:
     """Compute Shannon entropy in bits from unnormalized category counts.
 
     Parameters
@@ -249,7 +254,9 @@ def conditional_entropy_onrows(ctable: Sequence[Sequence[float]]) -> float:
 
 
 
-def conditional_entropy_nvalues(X: Sequence[int], nxvalues: int, Y: Sequence[int], nyvalues: int) -> float:
+def conditional_entropy_nvalues(
+    X: Sequence[int], nxvalues: int, Y: Sequence[int], nyvalues: int
+) -> float:
     """Compute ``H(X | Y)`` in bits from paired integer-coded samples.
 
     Parameters
@@ -272,7 +279,9 @@ def conditional_entropy_nvalues(X: Sequence[int], nxvalues: int, Y: Sequence[int
     -----
     The contingency table is formed with rows representing ``Y`` and columns ``X``.
     """
-    ctable = contingency_table_nvalues(Y, nyvalues, X, nxvalues).astype(float, copy=False)
+    ctable = contingency_table_nvalues(Y, nyvalues, X, nxvalues).astype(
+        float, copy=False
+    )
     return conditional_entropy_onrows(ctable)
 
 def conditional_entropy(X: Sequence[int], Y: Sequence[int]) -> float:
@@ -324,11 +333,14 @@ def joint_entropy_nvalues(X: Sequence[int], nxvalues: int,
     The input arrays must contain nonnegative integer codes and be equally long.
     """
     histogram = np.bincount(Y, minlength=nyvalues)
-    return conditional_entropy_nvalues(X, nxvalues, Y, nyvalues) + entropy_fromhistogram(histogram)    
+    return conditional_entropy_nvalues(
+        X, nxvalues, Y, nyvalues
+    ) + entropy_fromhistogram(histogram)
 
 
-
-def mutual_information_nvalues(X: Sequence[int], nxvalues: int, Y: Sequence[int], nyvalues: int) -> float:
+def mutual_information_nvalues(
+    X: Sequence[int], nxvalues: int, Y: Sequence[int], nyvalues: int
+) -> float:
     """Compute mutual information ``I(X; Y)`` in bits.
 
     Parameters
@@ -377,10 +389,15 @@ def mutual_information(X: Sequence[int], Y: Sequence[int]) -> float:
     """
     xvalues = np.bincount(X).shape[0]
     yvalues = np.bincount(Y).shape[0]
-    
+
     return mutual_information_nvalues(X, xvalues, Y, yvalues)
 
-def symmetrical_uncertainty_nvalues(X: Sequence[int], nxvalues: int, Y: Sequence[int], nyvalues: int) -> float:
+def symmetrical_uncertainty_nvalues(
+    X: Sequence[int],
+    nxvalues: int,
+    Y: Sequence[int],
+    nyvalues: int,
+) -> float:
     """Compute normalized symmetrical uncertainty between two categorical variables.
 
     Parameters
@@ -400,7 +417,7 @@ def symmetrical_uncertainty_nvalues(X: Sequence[int], nxvalues: int, Y: Sequence
         ``2 * I(X; Y) / (H(X) + H(Y))``.
     """
 
-    I = mutual_information_nvalues(X, nxvalues, Y, nyvalues)
+    mi = mutual_information_nvalues(X, nxvalues, Y, nyvalues)
     Hx = entropy_nvalues(X, nxvalues)
     Hy = entropy_nvalues(Y, nyvalues)
 
@@ -408,8 +425,9 @@ def symmetrical_uncertainty_nvalues(X: Sequence[int], nxvalues: int, Y: Sequence
 
     if denominator == 0:
         return 0.0
-    
-    return 2 * I / denominator
+
+    return 2 * mi / denominator
+
 
 def symmetrical_uncertainty(X: Sequence[int], Y: Sequence[int]) -> float:
     """Compute symmetrical uncertainty with automatically inferred categories.
@@ -432,7 +450,7 @@ def symmetrical_uncertainty(X: Sequence[int], Y: Sequence[int]) -> float:
     """
     xvalues = np.bincount(X).shape[0]
     yvalues = np.bincount(Y).shape[0]
-    
+
     return symmetrical_uncertainty_nvalues(X, xvalues, Y, yvalues)
 
 

@@ -1,4 +1,9 @@
-"""Fit RFMSU on Iris, with a held-out test set."""
+"""
+Basic classification with RFMSU
+===============================
+
+Fit RFMSU on Iris, with a held-out test set.
+"""
 from rfmsu import RFMSUClassifier
 from sklearn.datasets import load_iris
 from sklearn.metrics import accuracy_score

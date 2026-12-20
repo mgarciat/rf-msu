@@ -26,9 +26,13 @@ class CompatibilityTests(unittest.TestCase):
             adapter.predict_proba(X), native.predict_proba(X), atol=0, rtol=0
         )
         if hasattr(adapter, "bootstrap_indices_"):
-            for actual, expected in zip(adapter.bootstrap_indices_, native.bootstrap_indices_):
+            for actual, expected in zip(
+                adapter.bootstrap_indices_, native.bootstrap_indices_
+            ):
                 np.testing.assert_array_equal(actual, expected)
-            for actual, expected in zip(adapter.bootstrap_counts_, native.bootstrap_counts_):
+            for actual, expected in zip(
+                adapter.bootstrap_counts_, native.bootstrap_counts_
+            ):
                 np.testing.assert_array_equal(actual, expected)
 
     def test_native_equivalence(self):
@@ -115,15 +119,22 @@ class CompatibilityTests(unittest.TestCase):
         ):
             with self.subTest(model=repr(model)):
                 unweighted = clone(model).fit(X, y).predict_proba(X)[:, 1]
-                weighted = clone(model).fit(X, y, sample_weight=weights).predict_proba(X)[:, 1]
+                weighted = (
+                    clone(model).fit(X, y, sample_weight=weights).predict_proba(X)[:, 1]
+                )
                 self.assertGreater(float(weighted.mean()), float(unweighted.mean()))
 
     def test_pipeline_grid_search(self):
         X, y = load_iris(return_X_y=True)
-        pipeline = Pipeline([
-            ("scaler", StandardScaler()),
-            ("classifier", compatible.RandomForestMSU(numIterations=10, random_state=42)),
-        ])
+        pipeline = Pipeline(
+            [
+                ("scaler", StandardScaler()),
+                (
+                    "classifier",
+                    compatible.RandomForestMSU(numIterations=10, random_state=42),
+                ),
+            ]
+        )
         scores = cross_val_score(pipeline, X, y, cv=3)
         self.assertEqual(len(scores), 3)
         self.assertGreater(float(scores.mean()), 0.85)

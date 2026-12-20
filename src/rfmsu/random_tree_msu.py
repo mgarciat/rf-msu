@@ -38,7 +38,8 @@ The MSU calculation uses integer-coded discrete variables and is based on
 unweighted empirical frequencies; training weights affect split distributions
 but are not explicitly passed to ``msuXy``.
 
-Python port of Weka's TreeClassifierMSU idea, built on top of random_tree.Tree and random_tree.TreeClassifier.
+Python port of Weka's TreeClassifierMSU idea, built on top of random_tree.Tree and
+random_tree.TreeClassifier.
 
 Main classes
 ------------
@@ -72,14 +73,12 @@ See the project LICENSE file.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any, Optional, List
+from typing import Any, Optional
 import math
 import random as py_random
 
 import numpy as np
-import pandas as pd
 
-import sys
 
 from . import mstat_utils as uml
 from . import disc_utils as ud
@@ -118,7 +117,7 @@ class TreeMSU(Tree):
     ) -> np.ndarray:
         """
         Construye X_msu_discrete para el nodo actual.
-        
+
         Equivale a ClassificationDatasetAdapter.newInstance(data) en Java:
         toma sólo las instancias del nodo y vuelve a discretizar los atributos
         numéricos usando Fayyad-Irani sobre ese subconjunto.
@@ -130,12 +129,12 @@ class TreeMSU(Tree):
         Xd = np.zeros((n_samples, n_features), dtype=np.int64)
 
         numeric_indices = []
-        
+
         for j in range(n_features):
-            
+
             if self.feature_types[j] == "categorical":
                 col = X[:, j]
-                
+
                 values = []
                 for v in col:
                     if self.is_missing_value(v):
@@ -174,7 +173,7 @@ class TreeMSU(Tree):
         return Xd
 
 
-    
+
     def distribution(self, props, dists, att, X, y, weights):
         """
         Weighted classification distribution for a candidate split attribute.
@@ -187,12 +186,14 @@ class TreeMSU(Tree):
             raise ValueError("self.feature_types no puede ser None.")
 
         if self.n_classes is None:
-            raise ValueError("self.n_classes no puede ser None. Debe fijarse desde RandomTreeMSU.")
+            raise ValueError(
+                "self.n_classes no puede ser None. Debe fijarse desde RandomTreeMSU."
+            )
 
         split_point = np.nan
         self.last_sorted_indices = None
         self.last_sorted_att = -1
-        
+
         X = np.asarray(X, dtype=object)
         y = np.asarray(y, dtype=np.int64)
         weights = np.asarray(weights, dtype=np.float64)
@@ -206,7 +207,9 @@ class TreeMSU(Tree):
 
         if attribute_type == "categorical":
             if self.categorical_values is None or att not in self.categorical_values:
-                raise ValueError(f"No hay categorical_values para el atributo categórico {att}.")
+                raise ValueError(
+                    f"No hay categorical_values para el atributo categórico {att}."
+                )
 
             values = self.categorical_values[att]
             n_values = len(values)
@@ -220,7 +223,9 @@ class TreeMSU(Tree):
                     continue
 
                 if att_val not in value_to_index:
-                    raise ValueError(f"Valor categórico desconocido en atributo {att}: {att_val}")
+                    raise ValueError(
+                        f"Valor categórico desconocido en atributo {att}: {att_val}"
+                    )
 
                 row = value_to_index[att_val]
                 cls = int(y[i])
@@ -234,12 +239,16 @@ class TreeMSU(Tree):
             non_missing_mask = ~np.isnan(col)
             non_missing_indices = np.where(non_missing_mask)[0]
             missing_indices = np.where(~non_missing_mask)[0]
-            sorted_non_missing_indices = non_missing_indices[np.argsort(col[non_missing_indices])]
-            sorted_indices = np.concatenate([sorted_non_missing_indices, missing_indices])
+            sorted_non_missing_indices = non_missing_indices[
+                np.argsort(col[non_missing_indices])
+            ]
+            sorted_indices = np.concatenate(
+                [sorted_non_missing_indices, missing_indices]
+            )
 
             self.last_sorted_indices = sorted_indices.copy()
             self.last_sorted_att = att
-            
+
             X_sorted = X[sorted_indices]
             y_sorted = y[sorted_indices]
             weights_sorted = weights[sorted_indices]
@@ -331,7 +340,7 @@ class TreeMSU(Tree):
         #print(y)
         #print("###########MSU subset")
         #print(trial_subset)
-        
+
         if trial_subset.size == 0:
             return 0.0
 
@@ -349,7 +358,9 @@ class TreeMSU(Tree):
         y: np.ndarray,
         weights: np.ndarray,
         row_ids: np.ndarray,
-    ) -> list[tuple[np.ndarray, Optional[np.ndarray], np.ndarray, np.ndarray, np.ndarray]]:
+    ) -> list[
+        tuple[np.ndarray, Optional[np.ndarray], np.ndarray, np.ndarray, np.ndarray]
+    ]:
         """
         Split X, X_msu_discrete, y and weights using the selected split.
 
@@ -376,7 +387,7 @@ class TreeMSU(Tree):
         )
         y = np.asarray(y)
         weights = np.asarray(weights, dtype=np.float64)
-        
+
         if weights.shape[0] != X.shape[0]:
             raise ValueError("weights debe tener la misma longitud que X e y.")
 
@@ -395,7 +406,7 @@ class TreeMSU(Tree):
         y_subsets = [[] for _ in range(n_branches)]
         w_subsets = [[] for _ in range(n_branches)]
         id_subsets = [[] for _ in range(n_branches)]
-        
+
         attribute_type = self.feature_types[self.attribute]
 
         if attribute_type == "categorical":
@@ -419,7 +430,8 @@ class TreeMSU(Tree):
             if attribute_type == "categorical":
                 if value not in value_to_index:
                     raise ValueError(
-                        f"Valor categórico desconocido en atributo {self.attribute}: {value}"
+                        "Valor categórico desconocido en atributo "
+                        f"{self.attribute}: {value}"
                     )
                 branch = value_to_index[value]
 
@@ -463,7 +475,7 @@ class TreeMSU(Tree):
 
         return subsets
 
-    
+
     def build_tree_msu(
         self,
         X: np.ndarray,
@@ -529,7 +541,7 @@ class TreeMSU(Tree):
 
         if row_ids.shape[0] != X.shape[0]:
             raise ValueError("row_ids debe tener la misma longitud que X.")
-        
+
         X = np.asarray(X, dtype=object)
         y = np.asarray(y, dtype=np.int64)
         weights = np.asarray(weights, dtype=np.float64)
@@ -537,8 +549,10 @@ class TreeMSU(Tree):
         att_indices_window = np.asarray(att_indices_window, dtype=np.int64)
 
         self.weights = weights
-        self.msu_subset = None if msu_subset is None else np.asarray(msu_subset, dtype=np.int64)
-        
+        self.msu_subset = (
+            None if msu_subset is None else np.asarray(msu_subset, dtype=np.int64)
+        )
+
         if weights.shape[0] != X.shape[0]:
             raise ValueError("weights debe tener la misma longitud que X e y.")
 
@@ -605,7 +619,7 @@ class TreeMSU(Tree):
         else:
             X_msu_node = np.asarray(X_msu_discrete, dtype=np.int64)
 
-        
+
         val = -np.inf
         split = np.nan
         best_dists = None
@@ -619,7 +633,7 @@ class TreeMSU(Tree):
         window_size = nfeatures
         k = self.kValue
         gain_found = False
-        
+
         base_subset = (
             np.array([], dtype=np.int64)
             if msu_subset is None
@@ -633,7 +647,7 @@ class TreeMSU(Tree):
             print(f"initial base MSU subset = {base_subset}")
 
         best_sorted_indices = None
-            
+
         while window_size > 0 and ((k > 0) or (not gain_found)):
             k -= 1
 
@@ -642,14 +656,14 @@ class TreeMSU(Tree):
 
             global_it = debug_state["global_it"]
             debug_state["global_it"] += 1
-            
+
             if self.debug:
                 print("\t\n--- while attributes MSU ---")
                 print(f"\t window_size = {window_size}")
                 print(f"\t k after decrement = {k}")
                 print(f"\t chosen_index = {chosen_index}")
                 print(f"\t att_index = {att_index}")
-                
+
             att_indices_window[chosen_index] = att_indices_window[window_size - 1]
             att_indices_window[window_size - 1] = att_index
             window_size -= 1
@@ -660,15 +674,20 @@ class TreeMSU(Tree):
 
             if attribute_type in ("numeric", "real") and np.isnan(curr_split):
                 if self.debug:
-                    print(f"\t skipping attribute {att_index} because curr_split is NaN")
+                    print(
+                        f"\t skipping attribute {att_index} because curr_split is NaN"
+                    )
                 continue
 
             if props[0] is None or np.any(np.isclose(props[0], 0.0)):
                 if self.debug:
-                    print(f"\t skipping attribute {att_index} because it creates an empty branch: props={props[0]}")
+                    print(
+                        f"\t skipping attribute {att_index} because it creates "
+                        f"an empty branch: props={props[0]}"
+                    )
                 continue
 
-            
+
             # Weka JRandomTreeMSU permite repetir atributos en el subconjunto MSU.
             # Por tanto, aunque att_index ya esté en base_subset, se vuelve a añadir.
             trial_subset = np.append(base_subset, att_index).astype(np.int64)
@@ -680,19 +699,19 @@ class TreeMSU(Tree):
                 print("\n" + "=" * 80)
                 print(f"DEBUG TARGET ITERATION {global_it}")
                 print("=" * 80)
-                
+
                 print(f"depth = {depth}")
                 print(f"n_instances = {X.shape[0]}")
                 print(f"total_weight = {np.sum(weights)}")
                 print(f"class_probs = {class_probs}")
-                print(f"att_indices_window BEFORE swap? revisar impresión previa")
+                print("att_indices_window BEFORE swap? revisar impresión previa")
                 print(f"window_size = {window_size}")
                 print(f"k = {k}")
                 print(f"chosen_index = {chosen_index}")
                 print(f"att_index = {att_index}")
                 print(f"base_subset = {base_subset}")
                 print(f"trial_subset = {trial_subset}")
-            
+
 #            print("y =", y)
 #            print("weights =", weights)
 
@@ -700,7 +719,7 @@ class TreeMSU(Tree):
 #            print("X[:, 1] =", X[:, 1])
 #            print("X[:, 2] =", X[:, 2])
 #            print("X[:, 3] =", X[:, 3])
-                
+
 #            print("X_msu_discrete[:, 0] =", X_msu_discrete[:, 0])
 #            print("X_msu_discrete[:, 1] =", X_msu_discrete[:, 1])
 #            print("X_msu_discrete[:, 2] =", X_msu_discrete[:, 2])
@@ -708,7 +727,7 @@ class TreeMSU(Tree):
 
 #            print("X_msu_discrete[:, trial_subset] =")
 #            print(X_msu_discrete[:, trial_subset])
-                
+
 #            print("unique y =", np.unique(y, return_counts=True))
 #            print("unique weights =", np.unique(weights, return_counts=True))
 
@@ -718,12 +737,12 @@ class TreeMSU(Tree):
 #                    f"unique Xd[:, {a}] =",
 #                    np.unique(X_msu_node[:, a], return_counts=True)
 #                )
-            
+
 #            print("y")
 #            print(y)
 #            print("MSU subset (trial_subset):")
 #            print(trial_subset)
-            
+
             curr_val = self._msu_score(X_msu_node, y, trial_subset)
 
             #if global_it == 3:
@@ -743,7 +762,7 @@ class TreeMSU(Tree):
             #    sys.exit(-1)
 
 
-            
+
             if self.debug:
                 print(f"\t curr_split = {curr_split}")
                 print(f"\t MSU trial_subset = {trial_subset}")
@@ -770,19 +789,22 @@ class TreeMSU(Tree):
                 best_props = props[0].copy()
                 best_dists = dists[0].copy()
                 best_msu_subset = trial_subset.copy()
-                
-                if self.last_sorted_att == att_index and self.last_sorted_indices is not None:
+
+                if (
+                    self.last_sorted_att == att_index
+                    and self.last_sorted_indices is not None
+                ):
                     best_sorted_indices = self.last_sorted_indices.copy()
                 else:
                     best_sorted_indices = None
-                    
+
                 if self.debug:
                     print("\t Best MSU attribute updated")
                     print(f"\t val = {val}")
                     print(f"\t best_index = {best_index}")
                     print(f"\t split = {split}")
                     print(f"\t best_msu_subset = {best_msu_subset}")
-                
+
                 self.attribute = best_index
 
         if self.debug:
@@ -800,7 +822,9 @@ class TreeMSU(Tree):
 
             if best_sorted_indices is not None:
                 X_for_split = X[best_sorted_indices]
-                Xd_for_split = X_msu_node[best_sorted_indices] if reuse_discretization else None
+                Xd_for_split = (
+                    X_msu_node[best_sorted_indices] if reuse_discretization else None
+                )
                 y_for_split = y[best_sorted_indices]
                 weights_for_split = weights[best_sorted_indices]
                 row_ids_for_split = row_ids[best_sorted_indices]
@@ -810,7 +834,7 @@ class TreeMSU(Tree):
                 y_for_split = y
                 weights_for_split = weights
                 row_ids_for_split = row_ids
-            
+
             # OLD CODE:
             # subsets = self.split_data_msu(
             #     X_for_split, y_for_split, weights_for_split, row_ids_for_split
@@ -833,12 +857,12 @@ class TreeMSU(Tree):
                 print(f"self.proportion = {self.proportion}")
                 print(f"len(subsets) = {len(subsets)}")
                 print(f"len(best_dists) = {len(best_dists)}")
-            
-                
+
+
             for i in range(len(best_dists)):
 
                 X_child, Xd_child, y_child, w_child, ids_child = subsets[i]
-                
+
                 child = TreeMSU(
                     debug=self.debug,
                     minNum=self.minNum,
@@ -859,9 +883,11 @@ class TreeMSU(Tree):
                 child_total_weight = float(np.sum(w_child))
 
                 if self.debug:
-                    print(f"Building MSU child {i}, child_total_weight = {child_total_weight}")
-                
-                    
+                    print(
+                        f"Building MSU child {i}, "
+                        f"child_total_weight = {child_total_weight}"
+                    )
+
                 child_class_probs = np.bincount(
                     y_child.astype(np.int64),
                     weights=w_child,
@@ -869,11 +895,19 @@ class TreeMSU(Tree):
                 ).astype(np.float64)
 
                 if self.debug:
-                    print(f"Building MSU child {i}, child_total_weight = {child_total_weight}")
+                    print(
+                        f"Building MSU child {i}, "
+                        f"child_total_weight = {child_total_weight}"
+                    )
                     print(f"child_class_probs recomputed = {child_class_probs}")
-                    print(f"child y bincount = {np.bincount(y_child.astype(np.int64), minlength=self.n_classes)}")
+                    print(
+                        f"""child y bincount = {np.bincount(
+                            y_child.astype(np.int64),
+                            minlength=self.n_classes,
+                        )}"""
+                    )
                     print(f"child weights by class = {child_class_probs}")
-                    
+
                 child.build_tree_msu(
                     X_child,
                     Xd_child if reuse_discretization else None,
@@ -955,7 +989,7 @@ class TreeClassifierMSU(TreeClassifier):
         """
         Construye X_msu_discrete usando upo_disc.FayyadIranisDiscretization
         para atributos numéricos/reales y codificación entera para categóricos.
-        
+
         Devuelve
         --------
         Xd : np.ndarray, shape (n_samples, n_features), dtype=np.int64
@@ -969,7 +1003,7 @@ class TreeClassifierMSU(TreeClassifier):
 
         categorical_maps = {}
         numeric_indices = []
-        
+
         for j in range(n_features):
             if feature_types[j] == "categorical":
                 col = X[:, j]
@@ -997,7 +1031,9 @@ class TreeClassifierMSU(TreeClassifier):
                 numeric_indices.append(j)
 
             else:
-                raise ValueError(f"Tipo de atributo desconocido en columna {j}: {feature_types[j]}")
+                raise ValueError(
+                    f"Tipo de atributo desconocido en columna {j}: {feature_types[j]}"
+                )
 
         # OLD CODE:
         # numeric_model = None
@@ -1054,7 +1090,7 @@ class TreeClassifierMSU(TreeClassifier):
             "numeric_indices": numeric_indices,
             "numeric_model": numeric_model,
         }
-            
+
         return Xd, meta
 
     def prepare_msu_discrete(
@@ -1100,7 +1136,7 @@ class TreeClassifierMSU(TreeClassifier):
         feature_names=None,
         sample_weight=None,
         X_msu_discrete: Optional[np.ndarray] = None,
-        rediscretize_msu_per_node: bool = True,    
+        rediscretize_msu_per_node: bool = True,
         use_joblib_discretization: Optional[bool] = None,
         discretization_n_jobs: Optional[int] = None,
     ):
@@ -1137,9 +1173,9 @@ class TreeClassifierMSU(TreeClassifier):
         X = np.asarray(X, dtype=object)
         y = np.asarray(y)
 
-        
+
         debug_state = {"global_it": 0}
-        
+
         if X.ndim != 2:
             raise ValueError("X debe ser una matriz 2D.")
 
@@ -1152,7 +1188,7 @@ class TreeClassifierMSU(TreeClassifier):
         ninstances, nfeatures = X.shape
 
         row_ids = np.arange(ninstances, dtype=np.int64)
-        
+
         if sample_weight is None:
             weights = np.ones(ninstances, dtype=np.float64)
         else:
@@ -1160,7 +1196,9 @@ class TreeClassifierMSU(TreeClassifier):
             if weights.ndim != 1:
                 raise ValueError("sample_weight debe ser un vector 1D.")
             if weights.shape[0] != ninstances:
-                raise ValueError("sample_weight debe tener la misma longitud que X e y.")
+                raise ValueError(
+                    "sample_weight debe tener la misma longitud que X e y."
+                )
 
         if feature_types is None:
             feature_types = self.infer_feature_types(X)
@@ -1228,7 +1266,7 @@ class TreeClassifierMSU(TreeClassifier):
 
         #print(mappings["numeric_model"])
         #sys.exit(-1)
-        
+
         if Xd is not None and Xd.shape != (ninstances, nfeatures):
             raise ValueError(
                 "X_msu_discrete debe tener shape "
@@ -1248,10 +1286,10 @@ class TreeClassifierMSU(TreeClassifier):
         #    print(f"Xd.shape = {Xd.shape}")
         #    print("Xd[:20] =")
         # trial_subset = base_subset   print(Xd[:50])
-        
+
         #sys.exit(-1)
 
-        
+
         if self.computeImpurityDecreasees:
             self.impurityDecreasees = np.zeros((nfeatures, 2), dtype=np.float64)
         else:
@@ -1263,7 +1301,7 @@ class TreeClassifierMSU(TreeClassifier):
             self.kValue = int(math.log2(nfeatures) + 1) if nfeatures > 1 else 1
 
         rand = py_random.Random(self.seed)
-        
+
         class_probs = np.bincount(
             y_int,
             weights=weights,

@@ -1,0 +1,46 @@
+# Changelog
+
+All notable changes to RFMSU will be documented in this file.
+
+## [Unreleased]
+
+### Added
+
+- Scikit-learn-compatible RandomForest, RandomForestMSU,
+  TreeClassifier and TreeClassifierMSU estimators.
+- RFMSUClassifier alias for the scikit-learn interface.
+- Support for Pipeline, GridSearchCV and cross-validation.
+- Support for estimator cloning and serialization.
+- Optional scikit-learn dependency.
+- Automated estimator compatibility checks.
+- Unit and regression tests.
+- Continuous integration using GitHub Actions.
+- Validation with scikit-learn 1.7.2 and 1.8.0.
+- API reference, compatibility guide and validation report.
+- Executable usage examples.
+- Contribution guidelines.
+- Software citation metadata.
+
+### Changed
+
+- Improved Python packaging and distribution metadata.
+- Clarified the GPL-3.0-or-later license and acknowledgements
+  of Weka-derived components.
+- Updated licensing notices in current and legacy
+  Python implementations.
+- Updated GitHub Actions to Node.js 24-compatible versions.
+- Extended the README and software documentation.
+
+### Removed
+
+- Obsolete RFMSU 0.1.1 wheel from the current repository tree.
+
+### Compatibility
+
+- The original RFMSU implementations remain available.
+- Scikit-learn integration is provided through an optional
+  compatibility interface.
+- Validation with scikit-learn 1.7.2 includes 305 estimator
+  checks: 301 passed, 4 expected failures and no unexpected failures.
+- Expected failures concern sample-weight equivalence
+  under bootstrap sampling or unweighted MSU selection.

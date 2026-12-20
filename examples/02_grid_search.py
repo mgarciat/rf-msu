@@ -1,4 +1,9 @@
-"""Tune RFMSU using a scikit-learn pipeline and a stratified training CV."""
+"""
+Pipeline and hyperparameter optimization
+========================================
+
+Tune RFMSU using a scikit-learn pipeline and a stratified training CV.
+"""
 from rfmsu import RFMSUClassifier
 from sklearn.datasets import load_iris
 from sklearn.model_selection import GridSearchCV, StratifiedKFold, train_test_split

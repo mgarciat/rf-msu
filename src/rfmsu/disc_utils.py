@@ -93,7 +93,9 @@ def _entropy_counts(counts):
     if total == 0.0:
         return 0.0
 
-    return float((-_xlogx_counts(counts).sum() + total * np.log(total)) / (total * np.log(2.0)))
+    return float(
+        (-_xlogx_counts(counts).sum() + total * np.log(total)) / (total * np.log(2.0))
+    )
 
 
 def _conditional_entropy_count_tables(count_tables):
@@ -113,7 +115,9 @@ def _conditional_entropy_count_tables(count_tables):
     count_tables = np.asarray(count_tables, dtype=float)
     row_sums = count_tables.sum(axis=-1)
     totals = row_sums.sum(axis=-1)
-    numerators = -_xlogx_counts(count_tables).sum(axis=(-1, -2)) + _xlogx_counts(row_sums).sum(axis=-1)
+    numerators = -_xlogx_counts(count_tables).sum(axis=(-1, -2)) + _xlogx_counts(
+        row_sums
+    ).sum(axis=-1)
     return np.divide(
         numerators,
         totals * np.log(2.0),
@@ -198,8 +202,12 @@ class MDLBasedDiscretizationModel:
             [len(cp) for cp in self.cut_points],
             dtype=np.int64,
         )
-        max_cuts = int(self._cutpoint_lengths.max()) if len(self._cutpoint_lengths) else 0
-        self._cutpoint_matrix = np.empty((len(self.cut_points), max_cuts), dtype=np.float64)
+        max_cuts = (
+            int(self._cutpoint_lengths.max()) if len(self._cutpoint_lengths) else 0
+        )
+        self._cutpoint_matrix = np.empty(
+            (len(self.cut_points), max_cuts), dtype=np.float64
+        )
         self._cutpoint_matrix.fill(np.inf)
 
         for j, cp in enumerate(self.cut_points):
@@ -323,7 +331,7 @@ class MDLBasedDiscretizationModel:
         out = np.empty(X.shape, dtype=np.int64)
         for j, cutpoints in enumerate(self.cut_points):
             out[:, j] = np.searchsorted(cutpoints, X[:, j], side="right")
- 
+
         return out
 
 class MDLBasedDiscretization(ABC):
@@ -670,9 +678,9 @@ def discretize(df: pd.DataFrame):
 
     cX = list(df.columns[:-1])
     cy = df.columns[-1]
-    
+
     mdl = FayyadIranisDiscretization(X, y)
-    
+
     # Reconstruir el DataFrame
     # OLD CODE:
     # X_discrete = np.array([mdl.model.discretize(row) for row in X])
@@ -680,7 +688,7 @@ def discretize(df: pd.DataFrame):
     # NEW CODE:
     # Use the matrix transform method, which is vectorized per feature.
     X_discrete = mdl.model.transform(X)
-    
+
     ddf = pd.DataFrame(X_discrete, columns=cX)
     ddf[cy] = y
 
