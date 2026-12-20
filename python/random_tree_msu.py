@@ -1,3 +1,15 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Portions derived from or adapted from Weka Java source code.
+# Copyright (C) 2001-2012 University of Waikato,
+# Hamilton, New Zealand.
+# Original MSU Java extensions:
+# Copyright (C) 2023 University Pablo de Olavide, Spain.
+# Python translation and adaptation:
+# Miguel Garcia-Torres and Thomas Vanhaeren.
+# License and provenance notices updated: 2026-12-20.
+# Distributed under GPL version 3 or any later version.
+# See LICENSE and NOTICE.md for further information.
+
 """Random Tree with Multivariate Symmetrical Uncertainty (MSU).
 
 This module extends :mod:`random_tree` rather than replacing its classes.

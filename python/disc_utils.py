@@ -1,3 +1,7 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Distributed under GPL version 3 or any later version.
+# See LICENSE and NOTICE.md for further information.
+
 """Supervised MDL discretization utilities for numeric features.
 
 This module implements Fayyad–Irani entropy-based threshold selection,
