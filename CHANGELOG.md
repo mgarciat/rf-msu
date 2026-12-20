@@ -2,7 +2,7 @@
 
 All notable changes to RFMSU will be documented in this file.
 
-## [Unreleased]
+## [0.2.0]
 
 ### Added
 
@@ -17,7 +17,10 @@ All notable changes to RFMSU will be documented in this file.
 - Continuous integration using GitHub Actions.
 - Validation with scikit-learn 1.7.2 and 1.8.0.
 - API reference, compatibility guide and validation report.
-- Executable usage examples.
+- Sphinx documentation published through GitHub Pages.
+- Ten executable examples using Sphinx-Gallery.
+- Automated code quality validation using Ruff.
+- Automated sequential and parallel reproducibility tests.
 - Contribution guidelines.
 - Software citation metadata.
 

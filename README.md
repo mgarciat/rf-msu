@@ -142,13 +142,14 @@ and implementation details may differ.
 
 ## Documentation and examples
 
-- [User guide and scikit-learn compatibility](docs/sklearn-compatibility.md)
-- [Python API reference](docs/api-reference.md)
-- [Executable example gallery](docs/examples.md)
-- [Validation report and known limitations](docs/validation-report.md)
-- [Technical manual for version 0.1.2](manual/manual-0.1.2.pdf)
-- [Contribution and development guide](CONTRIBUTING.md)
-- [Changelog](CHANGELOG.md)
+- [User guide and scikit-learn compatibility](https://github.com/mgarciat/rf-msu/blob/main/docs/sklearn-compatibility.md)
+- [Python API reference](https://github.com/mgarciat/rf-msu/blob/main/docs/api-reference.md)
+- [Online documentation](https://mgarciat.github.io/rf-msu/)
+- [Executable example gallery](https://mgarciat.github.io/rf-msu/auto_examples/index.html)
+- [Validation report and known limitations](https://github.com/mgarciat/rf-msu/blob/main/docs/validation-report.md)
+- [Technical manual for version 0.1.2](https://github.com/mgarciat/rf-msu/blob/main/manual/manual-0.1.2.pdf)
+- [Contribution and development guide](https://github.com/mgarciat/rf-msu/blob/main/CONTRIBUTING.md)
+- [Changelog](https://github.com/mgarciat/rf-msu/blob/main/CHANGELOG.md)
 
 ### Scientific example gallery
 
@@ -214,7 +215,7 @@ python -m unittest discover -s tests -v
 python scripts/check_sklearn.py --json estimator-checks.json
 ```
 
-See the [validation report](docs/validation-report.md)
+See the [validation report](https://github.com/mgarciat/rf-msu/blob/main/docs/validation-report.md)
 for additional details and known limitations.
 
 ## Java implementation (Weka)
@@ -279,10 +280,10 @@ components and original contributions implementing
 Multivariate Symmetrical Uncertainty for random tree
 and random forest classification.
 
-See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md)
+See [LICENSE](https://github.com/mgarciat/rf-msu/blob/main/LICENSE) and [NOTICE.md](https://github.com/mgarciat/rf-msu/blob/main/NOTICE.md)
 for license terms and copyright acknowledgements.
 
-[![License: GPL v3+](https://img.shields.io/badge/License-GPLv3%2B-blue.svg)](LICENSE)
+[![License: GPL v3+](https://img.shields.io/badge/License-GPLv3%2B-blue.svg)](https://github.com/mgarciat/rf-msu/blob/main/LICENSE)
 
 ## Download statistics
 
@@ -293,4 +294,4 @@ for license terms and copyright acknowledgements.
 
 Feedback, suggestions, bug reports, and contributions are welcome. Use
 [GitHub Issues](https://github.com/mgarciat/rf-msu/issues) to report problems or
-suggest improvements. See the [contribution guide](CONTRIBUTING.md).
+suggest improvements. See the [contribution guide](https://github.com/mgarciat/rf-msu/blob/main/CONTRIBUTING.md).
