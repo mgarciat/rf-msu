@@ -8,3 +8,5 @@ include .github/workflows/sklearn-compatibility.yml
 
 include LICENSE
 include NOTICE.md
+include CHANGELOG.md
+include CITATION.cff
