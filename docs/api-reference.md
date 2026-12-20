@@ -1,0 +1,165 @@
+# Python API reference — RFMSU 0.1.4.dev0
+
+This reference documents the scikit-learn adapters, not the low-level
+native tree implementation. For native internals see the
+[historical technical manual](../manual/manual-0.1.2.pdf). Import the
+adapters from `rfmsu.sklearn` after installing the `sklearn` extra.
+
+## Class index
+
+| Class | Purpose |
+|---|---|
+| `RandomForest` | Conventional native RFMSU random forest, exposed as a scikit-learn estimator. |
+| `RandomForestMSU` | Random forest with MSU-based feature selection at tree nodes. |
+| `TreeClassifier` | A single random tree. |
+| `TreeClassifierMSU` | A single random tree with MSU-based feature selection. |
+
+`from rfmsu import RFMSUClassifier` imports the same class as
+`from rfmsu.sklearn import RandomForestMSU`.
+
+## Forest constructors
+
+### `rfmsu.sklearn.RandomForest`
+
+```python
+RandomForest(
+    numIterations=100, bagSizePercent=100, seed=1,
+    random_state=None, majority_vote=False, calcOutOfBag=False,
+    n_jobs=1, parallel_backend="loky", debug=False, minNum=1.0,
+    maxDepth=0, breakTiesRandomly=False, kValue=0,
+    computeAttributeImportance=False
+)
+```
+
+| Parameter (type) | Default | Description |
+|---|---|---|
+| `numIterations` (int) | 100 | Number of trees. |
+| `bagSizePercent` (int) | 100 | Bootstrap sample size as a percentage of the training size. |
+| `seed` (int) | 1 | Original seed used when `random_state` is None. |
+| `random_state` (int or None) | None | Overrides `seed` for forest random generation. |
+| `majority_vote` (bool) | False | Use class vote fractions instead of mean tree probabilities. |
+| `calcOutOfBag` (bool) | False | Compute out-of-bag estimates. |
+| `n_jobs` (int) | 1 | Joblib workers for forest training. |
+| `parallel_backend` (str) | loky | Supported forest backends: loky and threading. |
+| `debug` (bool) | False | Enable native training/debug messages. |
+| `minNum` (float) | 1.0 | Native minimum weight threshold used by tree induction. |
+| `maxDepth` (int) | 0 | Maximum tree depth; 0 means no explicit depth limit. |
+| `breakTiesRandomly` (bool) | False | Enable native randomized tie handling. |
+| `kValue` (int) | 0 | Candidate attribute setting. 0 requests the native automatic choice. |
+| `computeAttributeImportance` (bool) | False | Collect native impurity-decrease statistics. |
+
+### `rfmsu.sklearn.RandomForestMSU`
+
+Accepts all parameters of `RandomForest`, and the following four
+additional constructor parameters:
+
+| Parameter | Default | Description |
+|---|---|---|
+| `rediscretize_msu_per_node` (bool) | True | Learn MSU discretization separately at tree nodes; False reuses the supplied or prepared global representation. |
+| `use_joblib_discretization` (bool) | False | Enable joblib feature-level parallelism for global discretization. |
+| `discretization_n_jobs` (int) | -1 | Worker count for feature-level discretization when enabled. |
+| `bootstrap_mode` (str) | sample | `sample`: physically sampled rows. `weighted`: bootstrap counts represented through observation weights. |
+
+## Tree constructors
+
+### `rfmsu.sklearn.TreeClassifier`
+
+```python
+TreeClassifier(
+    debug=False, minNum=1.0, maxDepth=0,
+    breakTiesRandomly=False, kValue=0, computeImpurityDecreasees=True,
+    random_state=None, seed=3417
+)
+```
+
+The tree parameters `debug`, `minNum`, `maxDepth`,
+`breakTiesRandomly` and `kValue` use the corresponding native tree
+semantics described above. `computeImpurityDecreasees` enables
+collection of impurity statistics. The unusual spelling is retained
+from the native implementation for compatibility.
+
+**Randomness:** for the standalone trees, the original random generator
+is initialized with `seed`; `random_state` is forwarded but does not
+replace `seed` in the native implementation. To vary the standalone
+tree's seed, set `seed` explicitly. This differs from forest behavior.
+
+### `rfmsu.sklearn.TreeClassifierMSU`
+
+Accepts all parameters of `TreeClassifier`, plus:
+
+| Parameter | Default | Description |
+|---|---|---|
+| `rediscretize_msu_per_node` | True | Select the local or global MSU discretization approach. |
+| `use_joblib_discretization` | False | Optional global feature-level discretization parallelism. |
+| `discretization_n_jobs` | -1 | Discretization worker count. |
+
+## Common estimator methods
+
+| Method | Return value and behavior |
+|---|---|
+| `fit(X, y, feature_types=None, feature_names=None, sample_weight=None)` | Fits a fresh native classifier and returns the adapter itself. |
+| `predict(X)` | Array of predicted class labels, with shape (n_samples,). |
+| `predict_proba(X)` | Array of estimated class probabilities, shape (n_samples, n_classes), in `classes_` order. |
+| `score(X, y, sample_weight=None)` | Mean classification accuracy, optionally weighted. |
+| `get_params(deep=True)` | Dictionary of constructor parameters. |
+| `set_params(**params)` | Updates constructor parameters and returns the estimator. |
+| `distribution_for_instance(x)` | Native-style probability vector for a single numerical observation. |
+
+### Inputs to fit
+
+- `X`: two-dimensional, dense, finite numerical array-like of shape
+  (n_samples, n_features), including compatible pandas DataFrames.
+- `y`: one-dimensional classification labels of length n_samples.
+- `feature_types`: optional native per-feature type labels; length n_features.
+- `feature_names`: optional sequence of n_features names for native reports.
+  String DataFrame column names are forwarded by default.
+- `sample_weight`: None or a one-dimensional array of finite,
+  non-negative weights of length n_samples.
+
+The adapters do not support sparse matrices or nonfinite features.
+They do not support continuous regression targets or multioutput
+classification. For mixed textual categories or the original
+missing-value processing, use the native interface or preprocess the data
+inside a scikit-learn pipeline with dense output.
+
+### Additional MSU fit arguments
+
+The two MSU adapters accept `X_msu_discrete=None`,
+`rediscretize_msu_per_node=None`, `use_joblib_discretization=None`,
+and `discretization_n_jobs=None` as additional fit-time arguments.
+Fit-time overrides do not change constructor parameters.
+
+`X_msu_discrete` is an optional precomputed integer-coded array
+aligned with the training rows and feature columns, used in the global
+discretization mode. It is advanced functionality: compute any
+supervised discretization on training data only, never on a full dataset
+before splitting or cross-validation.
+
+## Learned attributes
+
+Available after successful fit:
+
+| Classifiers | Attribute | Description |
+|---|---|---|
+| All | `classes_` | Learned class labels. |
+| All | `n_features_in_` | Number of input features. |
+| All | `feature_names_in_` | Input names, when present and supported. |
+| All | `native_estimator_` | Fitted original RFMSU classifier. |
+| All | `feature_names_`, `feature_types_` | Native reporting information. |
+| Forests | `estimators_` | Fitted native trees. |
+| Forests | `bootstrap_indices_`, `bootstrap_counts_` | Bootstrap information. |
+| Forests | `oob_score_`, `oob_decision_function_` | Out-of-bag information when calculated. |
+| MSU estimators | `X_msu_discrete_`, `msu_encoding_` | Native discretization state when available. |
+| Trees | `tree_`, `categorical_values_`, `impurity_decreases_` | Native tree information and optional statistics. |
+
+Forests also provide `get_estimators()`, `getClassifiers()`,
+`compute_average_impurity_decrease_per_attribute()` (requires
+`computeAttributeImportance=True`), and `compute_average_metrics()`.
+The tree adapters expose `num_leaves()`, `num_nodes()` and
+`used_attributes()`. Access other original reporting methods through
+`native_estimator_`.
+
+The estimator methods delegate to the native classifier; the probability
+estimates are not recalibrated by the adapter. See the
+[compatibility guide](sklearn-compatibility.md) for exact sample-weight
+equivalence limitations and the [examples](examples.md) for typical usage.

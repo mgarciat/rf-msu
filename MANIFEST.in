@@ -1,0 +1,10 @@
+include README.md
+include CONTRIBUTING.md
+recursive-include docs *.md *.json
+recursive-include tests *.py
+recursive-include scripts *.py
+recursive-include examples *.py
+include .github/workflows/sklearn-compatibility.yml
+
+include LICENSE
+include NOTICE.md

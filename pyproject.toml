@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rfmsu"
+version = "0.1.4.dev0"
+
+description = "Weka-inspired Random Forest with Multivariate Symmetrical Uncertainty"
+
+readme = "README.md"
+
+requires-python = ">=3.10"
+
+authors = [{name = "Miguel Garcia Torres"}, {name = "Thomas Vanhaeren"}]
+
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE", "NOTICE.md"]
+
+dependencies = [
+    "numpy>=1.23",
+    "pandas>=1.5",
+    "joblib>=1.2"
+]
+
+[project.urls]
+Repository = "https://github.com/mgarciat/rf-msu"
+Documentation = "https://github.com/mgarciat/rf-msu/tree/main/manual"
+"Scientific Paper" = "https://doi.org/10.1016/j.patcog.2025.111939"
+
+[project.optional-dependencies]
+fast = ["numba>=0.57", "polars>=2.0"]
+sklearn = ["scikit-learn>=1.7.2"]
+test = ["scikit-learn>=1.7.2", "pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

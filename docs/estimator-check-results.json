@@ -1,0 +1,2266 @@
+{
+  "python": "3.12.16",
+  "sklearn": "1.8.0",
+  "numpy": "2.3.5",
+  "rfmsu": "0.1.4.dev0",
+  "cases": {
+    "RandomForest": {
+      "total": 61,
+      "counts": {
+        "passed": 60,
+        "xfail": 1
+      },
+      "checks": [
+        {
+          "check_name": "check_estimator_cloneable",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimator_cloneable",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimator_tags_renamed",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_valid_tag_types",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimator_repr",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_no_attributes_set_in_init",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_fit_score_takes_y",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_overwrite_params",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_dont_overwrite_parameters",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_fit_returns_self",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_readonly_memmap_input",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_unfitted",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_do_not_raise_errors_in_init_or_set_params",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_n_features_in_after_fitting",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_mixin_order",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_positive_only_tag_during_fit",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_dtypes",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_sample_weights_pandas_series",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_sample_weights_not_an_array",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_sample_weights_list",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_sample_weights_shape",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_sample_weights_not_overwritten",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_sample_weight_equivalence_on_dense_data",
+          "status": "xfail",
+          "expected_to_fail": true,
+          "expected_to_fail_reason": "An exact equivalence between observation weights and repeated/removed observations is not guaranteed by the original bootstrap procedure.",
+          "exception": "\nNot equal to tolerance rtol=1e-07, atol=1e-09\nComparing the output of RandomForest.predict_proba revealed that fitting with `sample_weight` is not equivalent to fitting with removed or repeated data points.\nMismatched elements: 43 / 45 (95.6%)\nMax absolute difference among violations: 0.35\nMax relative difference among violations: 2.5\n ACTUAL: array([[0.98, 0.01, 0.01],\n       [0.  , 0.98, 0.02],\n       [0.  , 0.  , 1.  ],...\n DESIRED: array([[0.63, 0.12, 0.25],\n       [0.02, 0.81, 0.17],\n       [0.  , 0.19, 0.81],..."
+        },
+        {
+          "check_name": "check_complex_data",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_dtype_object",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_empty_data_messages",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_pipeline_consistency",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_nan_inf",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimator_sparse_tag",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimator_sparse_array",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimator_sparse_matrix",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_pickle",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_pickle",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_f_contiguous_array_estimator",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifier_data_not_an_array",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifiers_one_label",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifiers_one_label_sample_weights",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifiers_classes",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_partial_fit_n_features",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifiers_train",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifiers_train",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifiers_train",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifiers_regression_target",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_supervised_y_no_nan",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_supervised_y_2d",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_non_transformer_estimators_n_iter",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_decision_proba_consistency",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_parameters_default_constructible",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_methods_sample_order_invariance",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_methods_subset_invariance",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_fit2d_1sample",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_fit2d_1feature",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_get_params_invariance",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_set_params",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_dict_unchanged",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_fit_idempotent",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_fit_check_is_fitted",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_n_features_in",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_fit1d",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_fit2d_predict1d",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_requires_y_none",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        }
+      ],
+      "params": {
+        "bagSizePercent": 100,
+        "breakTiesRandomly": false,
+        "calcOutOfBag": false,
+        "computeAttributeImportance": false,
+        "debug": false,
+        "kValue": 0,
+        "majority_vote": false,
+        "maxDepth": 0,
+        "minNum": 1.0,
+        "n_jobs": 1,
+        "numIterations": 100,
+        "parallel_backend": "loky",
+        "random_state": null,
+        "seed": 1
+      }
+    },
+    "RandomForestMSU_sample": {
+      "total": 61,
+      "counts": {
+        "passed": 60,
+        "xfail": 1
+      },
+      "checks": [
+        {
+          "check_name": "check_estimator_cloneable",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimator_cloneable",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimator_tags_renamed",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_valid_tag_types",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimator_repr",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_no_attributes_set_in_init",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_fit_score_takes_y",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_overwrite_params",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_dont_overwrite_parameters",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_fit_returns_self",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_readonly_memmap_input",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_unfitted",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_do_not_raise_errors_in_init_or_set_params",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_n_features_in_after_fitting",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_mixin_order",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_positive_only_tag_during_fit",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_dtypes",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_sample_weights_pandas_series",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_sample_weights_not_an_array",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_sample_weights_list",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_sample_weights_shape",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_sample_weights_not_overwritten",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_sample_weight_equivalence_on_dense_data",
+          "status": "xfail",
+          "expected_to_fail": true,
+          "expected_to_fail_reason": "An exact equivalence between observation weights and repeated/removed observations is not guaranteed by the original bootstrap procedure. Native MSU selection uses unweighted empirical frequencies, whereas weights affect splitting and class distributions. Repeating/removing rows can change the MSU estimate as well as the splits.",
+          "exception": "\nNot equal to tolerance rtol=1e-07, atol=1e-09\nComparing the output of RandomForestMSU.predict_proba revealed that fitting with `sample_weight` is not equivalent to fitting with removed or repeated data points.\nMismatched elements: 44 / 45 (97.8%)\nMax absolute difference among violations: 0.41\nMax relative difference among violations: 1.66666667\n ACTUAL: array([[0.98, 0.  , 0.02],\n       [0.  , 0.97, 0.03],\n       [0.01, 0.  , 0.99],...\n DESIRED: array([[0.622143, 0.15    , 0.227857],\n       [0.09    , 0.78    , 0.13    ],\n       [0.072143, 0.09    , 0.837857],..."
+        },
+        {
+          "check_name": "check_complex_data",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_dtype_object",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_empty_data_messages",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_pipeline_consistency",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_nan_inf",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimator_sparse_tag",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimator_sparse_array",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimator_sparse_matrix",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_pickle",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_pickle",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_f_contiguous_array_estimator",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifier_data_not_an_array",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifiers_one_label",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifiers_one_label_sample_weights",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifiers_classes",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_partial_fit_n_features",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifiers_train",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifiers_train",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifiers_train",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifiers_regression_target",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_supervised_y_no_nan",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_supervised_y_2d",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_non_transformer_estimators_n_iter",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_decision_proba_consistency",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_parameters_default_constructible",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_methods_sample_order_invariance",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_methods_subset_invariance",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_fit2d_1sample",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_fit2d_1feature",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_get_params_invariance",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_set_params",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_dict_unchanged",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_fit_idempotent",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_fit_check_is_fitted",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_n_features_in",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_fit1d",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_fit2d_predict1d",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_requires_y_none",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        }
+      ],
+      "params": {
+        "bagSizePercent": 100,
+        "bootstrap_mode": "sample",
+        "breakTiesRandomly": false,
+        "calcOutOfBag": false,
+        "computeAttributeImportance": false,
+        "debug": false,
+        "discretization_n_jobs": -1,
+        "kValue": 0,
+        "majority_vote": false,
+        "maxDepth": 0,
+        "minNum": 1.0,
+        "n_jobs": 1,
+        "numIterations": 100,
+        "parallel_backend": "loky",
+        "random_state": null,
+        "rediscretize_msu_per_node": true,
+        "seed": 1,
+        "use_joblib_discretization": false
+      }
+    },
+    "RandomForestMSU_weighted": {
+      "total": 61,
+      "counts": {
+        "passed": 60,
+        "xfail": 1
+      },
+      "checks": [
+        {
+          "check_name": "check_estimator_cloneable",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimator_cloneable",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimator_tags_renamed",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_valid_tag_types",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimator_repr",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_no_attributes_set_in_init",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_fit_score_takes_y",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_overwrite_params",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_dont_overwrite_parameters",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_fit_returns_self",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_readonly_memmap_input",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_unfitted",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_do_not_raise_errors_in_init_or_set_params",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_n_features_in_after_fitting",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_mixin_order",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_positive_only_tag_during_fit",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_dtypes",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_sample_weights_pandas_series",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_sample_weights_not_an_array",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_sample_weights_list",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_sample_weights_shape",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_sample_weights_not_overwritten",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_sample_weight_equivalence_on_dense_data",
+          "status": "xfail",
+          "expected_to_fail": true,
+          "expected_to_fail_reason": "An exact equivalence between observation weights and repeated/removed observations is not guaranteed by the original bootstrap procedure. Native MSU selection uses unweighted empirical frequencies, whereas weights affect splitting and class distributions. Repeating/removing rows can change the MSU estimate as well as the splits.",
+          "exception": "\nNot equal to tolerance rtol=1e-07, atol=1e-09\nComparing the output of RandomForestMSU.predict_proba revealed that fitting with `sample_weight` is not equivalent to fitting with removed or repeated data points.\nMismatched elements: 43 / 45 (95.6%)\nMax absolute difference among violations: 0.73\nMax relative difference among violations: 36.5\n ACTUAL: array([[0.98, 0.  , 0.02],\n       [0.01, 0.98, 0.01],\n       [0.  , 0.01, 0.99],...\n DESIRED: array([[0.455289, 0.01    , 0.534711],\n       [0.03    , 0.894083, 0.075917],\n       [0.065289, 0.06    , 0.874711],..."
+        },
+        {
+          "check_name": "check_complex_data",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_dtype_object",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_empty_data_messages",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_pipeline_consistency",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_nan_inf",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimator_sparse_tag",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimator_sparse_array",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimator_sparse_matrix",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_pickle",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_pickle",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_f_contiguous_array_estimator",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifier_data_not_an_array",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifiers_one_label",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifiers_one_label_sample_weights",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifiers_classes",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_partial_fit_n_features",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifiers_train",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifiers_train",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifiers_train",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifiers_regression_target",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_supervised_y_no_nan",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_supervised_y_2d",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_non_transformer_estimators_n_iter",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_decision_proba_consistency",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_parameters_default_constructible",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_methods_sample_order_invariance",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_methods_subset_invariance",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_fit2d_1sample",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_fit2d_1feature",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_get_params_invariance",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_set_params",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_dict_unchanged",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_fit_idempotent",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_fit_check_is_fitted",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_n_features_in",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_fit1d",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_fit2d_predict1d",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_requires_y_none",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        }
+      ],
+      "params": {
+        "bagSizePercent": 100,
+        "bootstrap_mode": "weighted",
+        "breakTiesRandomly": false,
+        "calcOutOfBag": false,
+        "computeAttributeImportance": false,
+        "debug": false,
+        "discretization_n_jobs": -1,
+        "kValue": 0,
+        "majority_vote": false,
+        "maxDepth": 0,
+        "minNum": 1.0,
+        "n_jobs": 1,
+        "numIterations": 100,
+        "parallel_backend": "loky",
+        "random_state": null,
+        "rediscretize_msu_per_node": true,
+        "seed": 1,
+        "use_joblib_discretization": false
+      }
+    },
+    "TreeClassifier": {
+      "total": 61,
+      "counts": {
+        "passed": 61
+      },
+      "checks": [
+        {
+          "check_name": "check_estimator_cloneable",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimator_cloneable",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimator_tags_renamed",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_valid_tag_types",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimator_repr",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_no_attributes_set_in_init",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_fit_score_takes_y",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_overwrite_params",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_dont_overwrite_parameters",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_fit_returns_self",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_readonly_memmap_input",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_unfitted",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_do_not_raise_errors_in_init_or_set_params",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_n_features_in_after_fitting",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_mixin_order",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_positive_only_tag_during_fit",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_dtypes",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_sample_weights_pandas_series",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_sample_weights_not_an_array",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_sample_weights_list",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_sample_weights_shape",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_sample_weights_not_overwritten",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_sample_weight_equivalence_on_dense_data",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_complex_data",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_dtype_object",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_empty_data_messages",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_pipeline_consistency",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_nan_inf",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimator_sparse_tag",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimator_sparse_array",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimator_sparse_matrix",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_pickle",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_pickle",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_f_contiguous_array_estimator",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifier_data_not_an_array",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifiers_one_label",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifiers_one_label_sample_weights",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifiers_classes",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_partial_fit_n_features",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifiers_train",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifiers_train",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifiers_train",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifiers_regression_target",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_supervised_y_no_nan",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_supervised_y_2d",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_non_transformer_estimators_n_iter",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_decision_proba_consistency",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_parameters_default_constructible",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_methods_sample_order_invariance",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_methods_subset_invariance",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_fit2d_1sample",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_fit2d_1feature",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_get_params_invariance",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_set_params",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_dict_unchanged",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_fit_idempotent",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_fit_check_is_fitted",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_n_features_in",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_fit1d",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_fit2d_predict1d",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_requires_y_none",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        }
+      ],
+      "params": {
+        "breakTiesRandomly": false,
+        "computeImpurityDecreasees": true,
+        "debug": false,
+        "kValue": 0,
+        "maxDepth": 0,
+        "minNum": 1.0,
+        "random_state": null,
+        "seed": 3417
+      }
+    },
+    "TreeClassifierMSU": {
+      "total": 61,
+      "counts": {
+        "passed": 60,
+        "xfail": 1
+      },
+      "checks": [
+        {
+          "check_name": "check_estimator_cloneable",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimator_cloneable",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimator_tags_renamed",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_valid_tag_types",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimator_repr",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_no_attributes_set_in_init",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_fit_score_takes_y",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_overwrite_params",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_dont_overwrite_parameters",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_fit_returns_self",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_readonly_memmap_input",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_unfitted",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_do_not_raise_errors_in_init_or_set_params",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_n_features_in_after_fitting",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_mixin_order",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_positive_only_tag_during_fit",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_dtypes",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_sample_weights_pandas_series",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_sample_weights_not_an_array",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_sample_weights_list",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_sample_weights_shape",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_sample_weights_not_overwritten",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_sample_weight_equivalence_on_dense_data",
+          "status": "xfail",
+          "expected_to_fail": true,
+          "expected_to_fail_reason": "Native MSU selection uses unweighted empirical frequencies, whereas weights affect splitting and class distributions. Repeating/removing rows can change the MSU estimate as well as the splits.",
+          "exception": "\nNot equal to tolerance rtol=1e-07, atol=1e-09\nComparing the output of TreeClassifierMSU.predict_proba revealed that fitting with `sample_weight` is not equivalent to fitting with removed or repeated data points.\nMismatched elements: 32 / 45 (71.1%)\nMax absolute difference among violations: 1.\nMax relative difference among violations: 3.66666667\n ACTUAL: array([[1., 0., 0.],\n       [0., 1., 0.],\n       [0., 0., 1.],...\n DESIRED: array([[0.214286, 0.      , 0.785714],\n       [0.      , 0.769231, 0.230769],\n       [0.214286, 0.      , 0.785714],..."
+        },
+        {
+          "check_name": "check_complex_data",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_dtype_object",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_empty_data_messages",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_pipeline_consistency",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_nan_inf",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimator_sparse_tag",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimator_sparse_array",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimator_sparse_matrix",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_pickle",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_pickle",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_f_contiguous_array_estimator",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifier_data_not_an_array",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifiers_one_label",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifiers_one_label_sample_weights",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifiers_classes",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_estimators_partial_fit_n_features",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifiers_train",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifiers_train",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifiers_train",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_classifiers_regression_target",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_supervised_y_no_nan",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_supervised_y_2d",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_non_transformer_estimators_n_iter",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_decision_proba_consistency",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_parameters_default_constructible",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_methods_sample_order_invariance",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_methods_subset_invariance",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_fit2d_1sample",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_fit2d_1feature",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_get_params_invariance",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_set_params",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_dict_unchanged",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_fit_idempotent",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_fit_check_is_fitted",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_n_features_in",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_fit1d",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_fit2d_predict1d",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        },
+        {
+          "check_name": "check_requires_y_none",
+          "status": "passed",
+          "expected_to_fail": false,
+          "expected_to_fail_reason": "Check is not expected to fail",
+          "exception": null
+        }
+      ],
+      "params": {
+        "breakTiesRandomly": false,
+        "computeImpurityDecreasees": true,
+        "debug": false,
+        "discretization_n_jobs": -1,
+        "kValue": 0,
+        "maxDepth": 0,
+        "minNum": 1.0,
+        "random_state": null,
+        "rediscretize_msu_per_node": true,
+        "seed": 3417,
+        "use_joblib_discretization": false
+      }
+    }
+  }
+}
