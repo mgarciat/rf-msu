@@ -19,6 +19,8 @@ If RFMSU is already installed in another version, use a separate environment.
 | {doc}`05_classifier_comparison.py <auto_examples/05_classifier_comparison>` | scikit-learn | Comparison of three random forest classifiers across benchmark datasets. |
 | {doc}`06_feature_interactions.py <auto_examples/06_feature_interactions>` | scikit-learn | XOR, conditional interactions and multivariate relevance. |
 | {doc}`07_model_complexity.py <auto_examples/07_model_complexity>` | Python | Accuracy, nodes, leaves, attributes and tree depth. |
+| {doc}`08_high_dimensional_data.py <auto_examples/08_high_dimensional_data>` | scikit-learn / RFMSU | Robustness to increasing numbers of irrelevant features. |
+| {doc}`09_feature_importance.py <auto_examples/09_feature_importance>` | scikit-learn / RFMSU | Feature importance, usage and irrelevant variables. |
 
 ## 1. Classification
 
