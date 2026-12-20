@@ -51,7 +51,9 @@ class _ClassifierAdapter(ClassifierMixin, BaseEstimator):
         if sample_weight is not None:
             sample_weight = np.asarray(sample_weight, dtype=np.float64)
             if sample_weight.ndim != 1 or len(sample_weight) != len(y):
-                raise ValueError("sample_weight must be a 1D array of length n_samples.")
+                raise ValueError(
+                    "sample_weight must be a 1D array of length n_samples."
+                )
             if not np.all(np.isfinite(sample_weight)):
                 raise ValueError("sample_weight must contain only finite values.")
             if np.any(sample_weight < 0):

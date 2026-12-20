@@ -31,19 +31,19 @@ from typing import Sequence
 def joint_entropy_nvalues(X: Sequence[int], nxvalues: int,
                           Y: Sequence[int], nyvalues: int) -> float:
     """Compute joint Shannon entropy for two discrete variables.
-    
+
     Parameters
     ----------
     X, Y : sequence of int
         Paired, nonnegative integer-encoded observations.
     nxvalues, nyvalues : int
         Number of possible categories in each variable.
-    
+
     Returns
     -------
     float
         Joint entropy H(X, Y), measured in bits.
-    
+
     Notes
     -----
     Builds a contingency table via ``stat_util`` and computes its entropy."""
@@ -51,26 +51,28 @@ def joint_entropy_nvalues(X: Sequence[int], nxvalues: int,
     return ul.entropy_fromhistogram(ctable.ravel())
 
 
-def concatenate_features(X: Sequence[int], Y: Sequence[int], A: np.ndarray | None = None) -> int:
+def concatenate_features(
+    X: Sequence[int], Y: Sequence[int], A: np.ndarray | None = None
+) -> int:
     """Encode observed pairs of categorical values with consecutive integers.
-    
+
     Parameters
     ----------
     X, Y : sequence of int
         Equally long vectors of discrete category codes.
     A : numpy.ndarray or None, optional
         Output vector written in place; if omitted, the internal vector is not returned.
-    
+
     Returns
     -------
     int
         Number of unique observed pairs.
-    
+
     Raises
     ------
     ValueError
         If input lengths or output vector length differ.
-    
+
     Notes
     -----
     Codes are assigned in order of first occurrence starting at zero.
@@ -106,7 +108,7 @@ def joint_entropy_for_row_features_X(tdataset: np.ndarray,
                                    nvalues: Sequence[int],
                                    features: Sequence[int]) -> float:
     """Compute joint entropy of selected rows of a discrete data matrix.
-    
+
     Parameters
     ----------
     tdataset : numpy.ndarray of shape (n_features, n_samples)
@@ -115,17 +117,17 @@ def joint_entropy_for_row_features_X(tdataset: np.ndarray,
         Number of possible categories for each row.
     features : sequence of int
         Indices of selected feature rows; must not be empty.
-    
+
     Returns
     -------
     float
         Joint Shannon entropy of selected variables in bits.
-    
+
     Raises
     ------
     ValueError
         If no features are selected.
-    
+
     Notes
     -----
     Concatenates observed category tuples when at least three features are
@@ -190,7 +192,7 @@ def joint_entropy_for_row_features_XY(tdataset: np.ndarray,
                                       Y: Sequence[int],
                                       nvaluesY: int) -> float:
     """Compute joint entropy of selected feature rows and a target variable.
-    
+
     Parameters
     ----------
     tdataset : numpy.ndarray of shape (n_features, n_samples)
@@ -203,12 +205,12 @@ def joint_entropy_for_row_features_XY(tdataset: np.ndarray,
         Extra categorical target variable.
     nvaluesY : int
         Number of allowed categories in ``Y``.
-    
+
     Returns
     -------
     float
         Joint entropy H(X_selected, Y) in bits.
-    
+
     Raises
     ------
     ValueError
@@ -223,7 +225,9 @@ def joint_entropy_for_row_features_XY(tdataset: np.ndarray,
 
     if features.size == 1:
         feature = features[0]
-        return ul.joint_entropy_nvalues(tdataset[feature], int(nvalues[feature]), Y, nvaluesY)
+        return ul.joint_entropy_nvalues(
+            tdataset[feature], int(nvalues[feature]), Y, nvaluesY
+        )
 
     elif features.size == 2:
         feature0 = features[0]
@@ -256,7 +260,7 @@ def multivariate_symmetrical_uncertainty_Xy(tdata: np.ndarray,
                                             YY: Sequence[int],
                                             nvaluesY: int) -> float:
     """Compute multivariate symmetrical uncertainty of features plus target.
-    
+
     Parameters
     ----------
     tdata : numpy.ndarray of shape (n_features, n_samples)
@@ -269,12 +273,12 @@ def multivariate_symmetrical_uncertainty_Xy(tdata: np.ndarray,
         Discrete target observations.
     nvaluesY : int
         Number of target categories.
-    
+
     Returns
     -------
     float
         Normalized total correlation over selected features and target.
-    
+
     Notes
     -----
     For n = len(features)+1, returns n/(n-1) times the ratio of total
@@ -307,7 +311,7 @@ def multivariate_symmetrical_uncertainty_X(tdata: np.ndarray,
                                            nvalues: Sequence[int],
                                            features: Sequence[int]) -> float:
     """Compute multivariate symmetrical uncertainty for selected features.
-    
+
     Parameters
     ----------
     tdata : numpy.ndarray of shape (n_features, n_samples)
@@ -316,12 +320,12 @@ def multivariate_symmetrical_uncertainty_X(tdata: np.ndarray,
         Category counts for each feature.
     features : sequence of int
         Selected feature indices.
-    
+
     Returns
     -------
     float
         Normalized multivariate symmetrical uncertainty in bits ratio form.
-    
+
     Notes
     -----
     Returns 0 for exactly one feature or zero total marginal entropy.
@@ -352,22 +356,24 @@ def multivariate_symmetrical_uncertainty_X(tdata: np.ndarray,
 
 def _nvalues_per_feature(tdata: np.ndarray) -> np.ndarray:
     """Infer categorical cardinalities for each row of a transposed data matrix.
-    
+
     Parameters
     ----------
     tdata : numpy.ndarray of shape (n_features, n_samples)
         Nonnegative integer-encoded feature values.
-    
+
     Returns
     -------
     numpy.ndarray of int
         ``max(code) + 1`` for each feature; unobserved categories still count."""
-    return np.array([np.bincount(tdata[i]).shape[0] for i in range(tdata.shape[0])], dtype=np.int64)
+    return np.array(
+        [np.bincount(tdata[i]).shape[0] for i in range(tdata.shape[0])], dtype=np.int64
+    )
 
 
 def msuXy_legacy(Xd: np.ndarray, y: np.ndarray, features: Sequence[int]) -> float:
     """Compute feature-target MSU using the original row-based implementation.
-    
+
     Parameters
     ----------
     Xd : numpy.ndarray of shape (n_samples, n_features)
@@ -376,13 +382,13 @@ def msuXy_legacy(Xd: np.ndarray, y: np.ndarray, features: Sequence[int]) -> floa
         Discrete target labels.
     features : sequence of int
         Feature indices.
-    
+
     Returns
     -------
     float
         Multivariate symmetrical uncertainty for selected features and target;
         zero when no features are selected.
-    
+
     Notes
     -----
     Computes cardinalities for every feature, even unselected ones."""
@@ -393,7 +399,13 @@ def msuXy_legacy(Xd: np.ndarray, y: np.ndarray, features: Sequence[int]) -> floa
     nvalues = _nvalues_per_feature(Xdt)
     nvaluesY = np.bincount(y).shape[0]
 
-    return multivariate_symmetrical_uncertainty_Xy(tdata=Xdt, nvalues=nvalues, features=np.asarray(features, dtype=np.int64), YY=y, nvaluesY=nvaluesY)
+    return multivariate_symmetrical_uncertainty_Xy(
+        tdata=Xdt,
+        nvalues=nvalues,
+        features=np.asarray(features, dtype=np.int64),
+        YY=y,
+        nvaluesY=nvaluesY,
+    )
 
 
 # OLD PRODUCTION CODE, kept above as msuXy_legacy for notebook benchmarks:
@@ -425,18 +437,18 @@ def msuXy_legacy(Xd: np.ndarray, y: np.ndarray, features: Sequence[int]) -> floa
 # for optional per-column discretization.
 def _joint_entropy_columns(cols: np.ndarray) -> float:
     """Compute Shannon entropy of a vector or a matrix of joint observations.
-    
+
     Parameters
     ----------
     cols : numpy.ndarray
         One-dimensional categorical codes, or matrix of shape
         ``(n_samples, n_variables)`` with integer-coded columns.
-    
+
     Returns
     -------
     float
         Empirical Shannon entropy of observed joint outcomes in bits.
-    
+
     Notes
     -----
     For matrices, uses ``numpy.unique(..., axis=0)``; empty rows have zero
@@ -455,7 +467,7 @@ def _joint_entropy_columns(cols: np.ndarray) -> float:
 
 def msuXy(Xd: np.ndarray, y: np.ndarray, features: Sequence[int]) -> float:
     """Compute feature-target multivariate symmetrical uncertainty efficiently.
-    
+
     Parameters
     ----------
     Xd : numpy.ndarray of shape (n_samples, n_features)
@@ -464,18 +476,18 @@ def msuXy(Xd: np.ndarray, y: np.ndarray, features: Sequence[int]) -> float:
         Integer-encoded target variable.
     features : sequence of int
         Indices of attributes to include in the score.
-    
+
     Returns
     -------
     float
         Normalized total correlation of selected features and target; returns
         zero if no attributes are selected or marginal entropy sum is zero.
-    
+
     Raises
     ------
     ValueError
         If ``Xd`` and ``y`` contain different numbers of instances.
-    
+
     Notes
     -----
     Processes only selected columns using ``numpy.unique`` to estimate joint
@@ -505,4 +517,4 @@ def msuXy(Xd: np.ndarray, y: np.ndarray, features: Sequence[int]) -> float:
 
     n_variables = features.size + 1
     return float(n_variables / (n_variables - 1) * ((sum_h - h_joint) / sum_h))
-    
+

@@ -13,7 +13,12 @@ import numpy as np
 import sklearn
 from sklearn.utils.estimator_checks import check_estimator
 import rfmsu
-from rfmsu.sklearn import RandomForest, RandomForestMSU, TreeClassifier, TreeClassifierMSU
+from rfmsu.sklearn import (
+    RandomForest,
+    RandomForestMSU,
+    TreeClassifier,
+    TreeClassifierMSU,
+)
 
 CHECK = "check_sample_weight_equivalence_on_dense_data"
 BOOTSTRAP_REASON = (
@@ -69,14 +74,22 @@ def main():
                 "status": result["status"],
                 "expected_to_fail": result["expected_to_fail"],
                 "expected_to_fail_reason": result["expected_to_fail_reason"],
-                "exception": str(result["exception"]) if result["exception"] is not None else None,
+                "exception": str(result["exception"])
+                if result["exception"] is not None
+                else None,
             }
             records.append(record)
             if record["status"] != "passed":
-                print(f"{name}: {record['check_name']} -> {record['status']}", flush=True)
+                print(
+                    f"{name}: {record['check_name']} -> {record['status']}", flush=True
+                )
                 print(record["exception"], flush=True)
             elif record["expected_to_fail"]:
-                print(f"{name}: {record['check_name']} unexpectedly passed; review xfail.", flush=True)
+                print(
+                    f"{name}: {record['check_name']} "
+                    "unexpectedly passed; review xfail.",
+                    flush=True,
+                )
         counts = dict(Counter(r["status"] for r in records))
         report["cases"][name] = {
             "total": len(records), "counts": counts, "checks": records,

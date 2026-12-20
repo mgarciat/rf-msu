@@ -111,7 +111,7 @@ class RandomForestMSU(RandomForest):
 
     def __post_init__(self):
         """Validate the inherited forest parameters and the MSU bootstrap mode.
-        
+
         Raises
         ------
         ValueError
@@ -155,10 +155,10 @@ class RandomForestMSU(RandomForest):
         n_jobs,
     ):
         """Fit one MSU tree from a precomputed bootstrap specification.
-        
+
         This worker is used by the parallel execution path. It preserves the
         chosen sampling mode, discretization settings and bootstrap metadata.
-        
+
         Returns
         -------
         tuple
@@ -221,7 +221,9 @@ class RandomForestMSU(RandomForest):
             if base_weight.ndim != 1:
                 raise ValueError("sample_weight debe ser un vector 1D.")
             if base_weight.shape[0] != n_instances:
-                raise ValueError("sample_weight debe tener la misma longitud que X e y.")
+                raise ValueError(
+                    "sample_weight debe tener la misma longitud que X e y."
+                )
 
         if X_msu_discrete is not None:
             X_msu_discrete = np.asarray(X_msu_discrete, dtype=np.int64)
@@ -271,7 +273,9 @@ class RandomForestMSU(RandomForest):
         self.classes_ = np.unique(y)
         self.feature_types = list(feature_types) if feature_types is not None else None
         self.feature_names = (
-            list(feature_names) if feature_names is not None else [f"att{i}" for i in range(n_features)]
+            list(feature_names)
+            if feature_names is not None
+            else [f"att{i}" for i in range(n_features)]
         )
 
         bag_size = int(round(n_instances * (self.bagSizePercent / 100.0)))
@@ -327,8 +331,13 @@ class RandomForestMSU(RandomForest):
                 for spec in specs
             )
 
-            for i, tree, indices, counts, tree_seed in sorted(results, key=lambda item: item[0]):
-                if self.msu_encoding_ is None and getattr(tree, "msu_encoding_", None) is not None:
+            for i, tree, indices, counts, tree_seed in sorted(
+                results, key=lambda item: item[0]
+            ):
+                if (
+                    self.msu_encoding_ is None
+                    and getattr(tree, "msu_encoding_", None) is not None
+                ):
                     self.msu_encoding_ = tree.msu_encoding_
 
                 self.estimators_.append(tree)
@@ -382,7 +391,10 @@ class RandomForestMSU(RandomForest):
             )
 
             # Keep first non-empty encoding for inspection/debugging.
-            if self.msu_encoding_ is None and getattr(tree, "msu_encoding_", None) is not None:
+            if (
+                self.msu_encoding_ is None
+                and getattr(tree, "msu_encoding_", None) is not None
+            ):
                 self.msu_encoding_ = tree.msu_encoding_
 
             self.estimators_.append(tree)
@@ -416,7 +428,7 @@ class RandomForestMSU(RandomForest):
 
     def set_params(self, **params):
         """Assign supplied hyperparameters and revalidate constructor settings.
-        
+
         Returns
         -------
         RandomForestMSU
@@ -443,7 +455,7 @@ class RandomForestMSU(RandomForest):
         header = [
             "RandomForestMSU",
             "",
-            f"Base classifier: TreeClassifierMSU",
+            "Base classifier: TreeClassifierMSU",
             f"Bootstrap mode: {self.bootstrap_mode}",
             f"Rediscretize MSU per node: {self.rediscretize_msu_per_node}",
             f"Forest-level X_msu_discrete cache: {self.X_msu_discrete_ is not None}",

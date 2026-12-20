@@ -9,7 +9,15 @@ from .random_tree_msu import TreeClassifierMSU, TreeMSU
 from .random_tree import TreeClassifier, Tree
 
 __version__ = "0.1.4.dev0"
-__all__ = ["RandomForestMSU", "RandomForest", "TreeClassifierMSU", "TreeMSU", "TreeClassifier", "Tree"]
+__all__ = [
+    "RandomForestMSU",
+    "RandomForest",
+    "TreeClassifierMSU",
+    "TreeMSU",
+    "TreeClassifier",
+    "Tree",
+]
+
 
 def __getattr__(name):
     """Provide an opt-in sklearn alias without importing sklearn for native users."""
@@ -19,7 +27,8 @@ def __getattr__(name):
         except ModuleNotFoundError as exc:
             if exc.name == "sklearn":
                 raise ImportError(
-                    'RFMSUClassifier requires scikit-learn: pip install "rfmsu[sklearn]"'
+                    'RFMSUClassifier requires scikit-learn: '
+                    'pip install "rfmsu[sklearn]"'
                 ) from exc
             raise
         return classifier

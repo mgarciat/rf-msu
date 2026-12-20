@@ -27,7 +27,6 @@ splits are not guaranteed on general datasets.
 from dataclasses import dataclass, field
 from typing import Optional, List, Any
 import numpy as np
-import sys
 import math
 import random
 from . import stat_utils as ul
@@ -63,13 +62,13 @@ seed : int
     #
     last_sorted_indices: Optional[np.ndarray] = field(default=None, init=False)
     last_sorted_att: int = field(default=-1, init=False)
-    
+
     # Metadata
     feature_types: Optional[list] = None
     categorical_values: Optional[dict] = None
     n_classes: Optional[int] = None
-    
-    
+
+
     # Learned tree state
     treeNodes: Optional[List["Tree"]] = field(default=None, init=False)
     attribute: int = field(default=-1, init=False)
@@ -79,7 +78,7 @@ seed : int
 
     # Indexed by attribute: [sum impurity decrease, count]
     impurityDecreasees: Optional[np.ndarray] = field(default=None, init=False)
-    
+
 
     WEKA_SMALL = 1e-6
 
@@ -201,7 +200,9 @@ The behavior follows this implementation and may differ from scikit-learn."""
             raise ValueError("self.feature_types no puede ser None.")
 
         if self.n_classes is None:
-            raise ValueError("self.n_classes no puede ser None. Debe fijarse desde TreeClassifier.")
+            raise ValueError(
+                "self.n_classes no puede ser None. Debe fijarse desde TreeClassifier."
+            )
 
         split_point = np.nan
 
@@ -220,7 +221,9 @@ The behavior follows this implementation and may differ from scikit-learn."""
 
         if attribute_type == "categorical":
             if self.categorical_values is None or att not in self.categorical_values:
-                raise ValueError(f"No hay categorical_values para el atributo categórico {att}.")
+                raise ValueError(
+                    f"No hay categorical_values para el atributo categórico {att}."
+                )
 
             values = self.categorical_values[att]
             n_values = len(values)
@@ -379,7 +382,7 @@ The behavior follows this implementation and may differ from scikit-learn."""
         X_subsets = [[] for _ in range(n_branches)]
         y_subsets = [[] for _ in range(n_branches)]
         w_subsets = [[] for _ in range(n_branches)]
-        
+
         attribute_type = self.feature_types[self.attribute]
 
         if attribute_type == "categorical":
@@ -400,7 +403,8 @@ The behavior follows this implementation and may differ from scikit-learn."""
             if attribute_type == "categorical":
                 if value not in value_to_index:
                     raise ValueError(
-                        f"Valor categórico desconocido en atributo {self.attribute}: {value}"
+                        "Valor categórico desconocido en atributo "
+                        f"{self.attribute}: {value}"
                     )
 
                 branch = value_to_index[value]
@@ -429,7 +433,7 @@ The behavior follows this implementation and may differ from scikit-learn."""
                 Xk = np.asarray(X_subsets[k], dtype=object)
                 yk = np.asarray(y_subsets[k], dtype=y.dtype)
                 wk = np.asarray(w_subsets[k], dtype=np.float64)
-                
+
             subsets.append((Xk, yk, wk))
 
         return subsets
@@ -450,7 +454,7 @@ numpy.ndarray
             if self.n_classes is None:
                 raise ValueError("No se puede crear distribución: n_classes es None.")
             return np.zeros(self.n_classes, dtype=np.float64)
-        
+
         dist = np.asarray(dist, dtype=np.float64).copy()
 
         if dist.ndim != 1:
@@ -463,7 +467,9 @@ numpy.ndarray
             # Weka suele proteger estos casos usando la distribución del nodo padre.
             # Si no hay información, devolvemos distribución uniforme.
             if self.n_classes is None:
-                raise ValueError("No se puede normalizar distribución vacía sin n_classes.")
+                raise ValueError(
+                    "No se puede normalizar distribución vacía sin n_classes."
+                )
             return np.ones(self.n_classes, dtype=np.float64) / self.n_classes
 
         return dist / total
@@ -487,7 +493,7 @@ Notes
 Missing values may be treated with weighted branch proportions.
 The behavior follows this implementation and may differ from scikit-learn."""
         x = np.asarray(x, dtype=object)
-        
+
         if x.ndim != 1:
             raise ValueError("x debe ser una instancia 1D.")
 
@@ -531,12 +537,12 @@ The behavior follows this implementation and may differ from scikit-learn."""
         if attribute_type == "categorical":
             values = self.categorical_values[att]
             value_to_index = {v: i for i, v in enumerate(values)}
-            
+
             if value not in value_to_index:
                 # Valor no visto en entrenamiento.
                 # Mejor fallback: distribución del nodo actual.
                 return self._normalized_distribution(self.classDistribution)
-            
+
             branch = value_to_index[value]
 
             # Caso atributo numérico
@@ -560,7 +566,7 @@ The behavior follows this implementation and may differ from scikit-learn."""
 
         return child.distribution_for_instance(x)
 
-    
+
     def build_tree(
         self,
         X: np.ndarray,
@@ -606,7 +612,7 @@ None
         self.weights = weights
         if weights.shape[0] != X.shape[0]:
             raise ValueError("weights debe tener la misma longitud que X e y.")
-        
+
         ninstances, nfeatures = X.shape
 
         if ninstances == 0:
@@ -619,7 +625,7 @@ None
         # Permite un fallback probabilístico válido para categorías no vistas.
         # Se mantiene la convención previa para nodos vacíos (None).
         self.classDistribution = class_probs.copy()
-        
+
         total_weight = float(np.sum(class_probs))
 
         if self.debug:
@@ -629,7 +635,7 @@ None
                         f"Warning: total_weight={total_weight}, "
                         f"sum(weights)={np.sum(weights)}"
                     )
-        
+
         is_pure_classification_node = np.isclose(
             class_probs[np.argmax(class_probs)],
             total_weight
@@ -692,7 +698,7 @@ None
                 print(f"\t k before decrement = {k}")
                 print(f"\t gain_found = {gain_found}")
 
-            
+
 
             chosen_index = random.randrange(window_size)
             att_index = int(att_indices_window[chosen_index])
@@ -735,11 +741,14 @@ None
                 best_props = props[0].copy()
                 best_dists = dists[0].copy()
 
-                if self.last_sorted_indices is not None and self.last_sorted_att == att_index:
+                if (
+                    self.last_sorted_indices is not None
+                    and self.last_sorted_att == att_index
+                ):
                     best_sorted_indices = self.last_sorted_indices.copy()
                 else:
                     best_sorted_indices = None
-                
+
                 if self.debug:
                     print("\t Best attribute updated")
                     print(f"\t val = {val}")
@@ -780,8 +789,8 @@ None
                 X_for_split = X
                 y_for_split = y
                 weights_for_split = weights
-            
-            
+
+
             subsets = self.split_data(X_for_split, y_for_split, weights_for_split)
 
             self.treeNodes = [None] * len(best_dists)
@@ -791,7 +800,7 @@ None
                 print(f"self.proportion = {self.proportion}")
                 print(f"len(subsets) = {len(subsets)}")
                 print(f"len(best_dists) = {len(best_dists)}")
-                
+
             for i in range(len(best_dists)):
                 X_child, y_child, w_child = subsets[i]
 
@@ -817,7 +826,9 @@ None
 #                child_total_weight = float(np.sum(best_dists[i]))
 
                 if self.debug:
-                    print(f"Building child {i}, child_total_weight = {child_total_weight}")
+                    print(
+                        f"Building child {i}, child_total_weight = {child_total_weight}"
+                    )
 
                 child.build_tree(
                     X_child, #subsets[i][0],
@@ -846,7 +857,7 @@ None
 
             if empty_successor:
                 self.classDistribution = class_probs.copy()
-                
+
         else:
             self.attribute = -1
             self.classDistribution = class_probs.copy()
@@ -855,7 +866,7 @@ None
 
             if self.debug:
                 print("No useful split found -> leaf created")
-                
+
     def _leaf_string(self, class_names=None, num_decimal_places=2):
         """Format a leaf with class, total weight, and errors.
 
@@ -1022,8 +1033,9 @@ int
         if self.attribute == -1 or self.treeNodes is None:
             return 1
 
-        return 1 + sum(child.num_nodes() for child in self.treeNodes if child is not None)
-
+        return 1 + sum(
+            child.num_nodes() for child in self.treeNodes if child is not None
+        )
 
     def num_leaves(self):
         """Count all leaves in the fitted tree.
@@ -1130,7 +1142,7 @@ class TreeClassifier:
     feature_names: Optional[list] = field(default=None, init=False)
     weights: Optional[np.ndarray] = None
 
-    
+
     @staticmethod
     def single_variance(total_sum, total_sum_squared, total_weight):
         """Compute a weighted unnormalized variance numerator.
@@ -1238,14 +1250,14 @@ dict
                 categorical_values[j] = vals
 
         return categorical_values
-    
+
     def fit(
         self,
         X: np.ndarray,
         y: np.ndarray,
         feature_types=None,
         feature_names=None,
-        sample_weight=None    
+        sample_weight=None
     ):
         """Train the random-tree classifier.
 
@@ -1284,15 +1296,16 @@ The behavior follows this implementation and may differ from scikit-learn."""
             raise ValueError("X e y deben tener el mismo número de instancias.")
 
         ninstances, nfeatures = X.shape
-        
+
         if sample_weight is None:
             weights = np.ones(ninstances, dtype=np.float64)
         else:
             weights = np.asarray(sample_weight, dtype=np.float64)
             if weights.shape[0] != ninstances:
-                raise ValueError("sample_weight debe tener la misma longitud que X e y.")
+                raise ValueError(
+                    "sample_weight debe tener la misma longitud que X e y."
+                )
 
-        
         if self.debug:
             print("=== DEBUG fit() ===")
             print(f"X.shape = {X.shape}")
@@ -1326,7 +1339,7 @@ The behavior follows this implementation and may differ from scikit-learn."""
                     f"pero tiene longitud {len(feature_names)}."
                 )
             self.feature_names = list(feature_names)
-        
+
         if self.computeImpurityDecreasees:
             self.impurityDecreasees = np.zeros((nfeatures, 2), dtype=np.float64)
         else:
@@ -1363,15 +1376,15 @@ The behavior follows this implementation and may differ from scikit-learn."""
             weights=weights,
             minlength=nclasses
         ).astype(np.float64)
-        
+
         totalWeight = float(np.sum(weights))
 
         if self.debug:
             print(f"class_probs = {class_probs}", flush=True)
             print(f"totalWeight = {totalWeight}", flush=True)
-        
-        
-        
+
+
+
         tree = Tree(
             debug=self.debug,
             minNum=self.minNum,
@@ -1406,8 +1419,8 @@ The behavior follows this implementation and may differ from scikit-learn."""
             print("=== END DEBUG fit() ===")
 
         return self
-    
-    
+
+
     def to_string(self, feature_names=None, num_decimal_places=2):
         """Render the fitted tree as readable Weka-style text.
 
