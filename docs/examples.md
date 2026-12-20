@@ -16,6 +16,9 @@ If RFMSU is already installed in another version, use a separate environment.
 | {doc}`02_grid_search.py <auto_examples/02_grid_search>` | scikit-learn | Pipeline, stratified cross-validation, parameter selection and held-out evaluation. |
 | {doc}`03_bootstrap_and_weights.py <auto_examples/03_bootstrap_and_weights>` | scikit-learn | Wine, sample/weighted bootstrap, local/global discretization, observation weights and OOB. |
 | {doc}`04_native_mixed_data.py <auto_examples/04_native_mixed_data>` | Native | Textual categorical and numeric features using the original input interface. |
+| {doc}`05_classifier_comparison.py <auto_examples/05_classifier_comparison>` | scikit-learn | Comparison of three random forest classifiers across benchmark datasets. |
+| {doc}`06_feature_interactions.py <auto_examples/06_feature_interactions>` | scikit-learn | XOR, conditional interactions and multivariate relevance. |
+| {doc}`07_model_complexity.py <auto_examples/07_model_complexity>` | Python | Accuracy, nodes, leaves, attributes and tree depth. |
 
 ## 1. Classification
 
@@ -57,6 +60,30 @@ python examples/04_native_mixed_data.py
 Use the native API when categorical features are supplied as strings.
 Its mixed-feature procedures are retained; the scikit-learn adapter
 requires finite numerical predictors.
+
+## 5. Classifier comparison
+
+```bash
+python examples/05_classifier_comparison.py
+```
+
+The example compares three random forest classifiers using identical cross-validation partitions.
+
+## 6. Multivariate feature interactions
+
+```bash
+python examples/06_feature_interactions.py
+```
+
+The example illustrates the distinction between positive multivariate information scores and the ability of a greedy tree induction procedure to recover interactions.
+
+## 7. Predictive performance and model complexity
+
+```bash
+python examples/07_model_complexity.py
+```
+
+Accuracy, nodes, leaves, attributes and tree depth.
 
 ## Additional material
 
