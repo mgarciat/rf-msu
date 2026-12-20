@@ -25,7 +25,7 @@ dependencies = [
 
 [project.urls]
 Repository = "https://github.com/mgarciat/rf-msu"
-Documentation = "https://github.com/mgarciat/rf-msu/tree/main/docs"
+Documentation = "https://mgarciat.github.io/rf-msu/"
 "Scientific Paper" = "https://doi.org/10.1016/j.patcog.2025.111939"
 
 [project.optional-dependencies]
