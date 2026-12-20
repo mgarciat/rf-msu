@@ -81,13 +81,13 @@ compatibility.
 
 ## Installation and verification
 
-Install the wheel normally (no editable development install needed):
+The following commands refer to the development candidate, not an already published PyPI release. Install its wheel normally (no editable development install needed), or work in a separate environment:
 
 ```bash
 python -m pip install "/path/to/rfmsu-0.1.4.dev0-py3-none-any.whl[sklearn]"
 ```
 
-Or unzip the source project, install it, and execute its checks:
+Or enter the source project root (extracted distribution or checked-out development branch), install it, and execute its checks:
 
 ```bash
 cd rfmsu-0.1.4.dev0
@@ -120,20 +120,38 @@ from collections import Counter
 print(Counter(r["status"] for r in results))
 ```
 
-A proposed GitHub Actions workflow tests Python 3.10 with scikit-learn 1.7.2
-and Python 3.12 with scikit-learn 1.8.0. The local execution environment
-uses Python 3.12 and scikit-learn 1.8.0; the CI workflow is supplied but has
-not been run on GitHub.
+## Validated environments and continuous integration
+
+The complete estimator suite has been run locally with Python 3.10.19 /
+scikit-learn 1.7.2 and Python 3.12.16 / scikit-learn 1.8.0. In each
+environment, 301 checks passed, four were documented expected failures,
+and none were unexpected failures or skipped. The six integration tests
+also passed. The Python 3.10/1.7.2 and Python 3.12/1.8.0 GitHub Actions
+jobs both completed successfully on the development branch.
+
+See the [validation report](validation-report.md) for precise scope;
+[API reference](api-reference.md) for estimator parameters and methods;
+and [example gallery](examples.md) for executable examples.
 
 ## Before submission to scikit-learn-contrib
 
-- Run tests on the intended Python and dependency versions, including 1.7.2.
-- Publish the tests and CI workflow to the actual GitHub repository.
-- Verify and add the repository's actual license file. The supplied 0.1.3
-  archive declares MIT in metadata but does not contain a standalone license
-  file. No copyright statement or license owner was invented here.
-- Expand online documentation, examples, validation of biological or
-  high-dimensional benchmark data and reproducibility instructions.
-- Decide whether the candidate should become a stable release and whether
-  the existing project structure should change. No PyPI, GitHub or
-  scikit-learn-contrib publication has been performed.
+- Resolve source provenance and applicable licenses, including translated
+  or adapted Weka source, and include appropriate copyright notices and
+  license texts. The supplied 0.1.3 distribution and candidate currently
+  declare MIT in metadata; there is no standalone license file. That
+  metadata is not, by itself, confirmation that MIT applies to the whole
+  distribution.
+- Review remaining style and documentation requirements, including PEP 8,
+  and publish a navigable user guide, API reference and example gallery.
+- Decide on the stable package version only after the license review and
+  repeat the release checks against the final source and built distribution.
+- Document the sample-weight expected failures transparently when seeking
+  review. The maintainers of scikit-learn-contrib decide whether these
+  documented exceptions are acceptable.
+- Do not claim acceptance or membership until the project has been
+  reviewed. The current development branch is available in its original
+  repository; the candidate has not been published on PyPI or submitted
+  to scikit-learn-contrib.
+
+Official project criteria and procedure:
+[scikit-learn-contrib workflow](https://github.com/scikit-learn-contrib/scikit-learn-contrib/blob/master/workflow.md).
