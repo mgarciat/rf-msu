@@ -27,6 +27,7 @@ version = release
 
 extensions = [
     "myst_parser",
+    "sphinx_gallery.gen_gallery",
 ]
 
 source_suffix = {
@@ -55,3 +56,15 @@ myst_enable_extensions = [
 html_theme = "furo"
 
 html_title = "RFMSU Documentation"
+
+
+# Automatically generated example gallery.
+sphinx_gallery_conf = {
+    "examples_dirs": "../examples",
+    "gallery_dirs": "auto_examples",
+    "filename_pattern": r"[\\/][0-9]{2}_.+\.py$",
+    "within_subsection_order": "FileNameSortKey",
+    "plot_gallery": True,
+    "abort_on_example_error": True,
+    "run_stale_examples": True,
+}

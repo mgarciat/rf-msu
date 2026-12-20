@@ -12,10 +12,10 @@ If RFMSU is already installed in another version, use a separate environment.
 
 | Example | Interface | Demonstrates |
 |---|---|---|
-| [01_classification.py](../examples/01_classification.py) | scikit-learn | Iris, held-out accuracy and class probabilities. |
-| [02_grid_search.py](../examples/02_grid_search.py) | scikit-learn | Pipeline, stratified cross-validation, parameter selection and held-out evaluation. |
-| [03_bootstrap_and_weights.py](../examples/03_bootstrap_and_weights.py) | scikit-learn | Wine, sample/weighted bootstrap, local/global discretization, observation weights and OOB. |
-| [04_native_mixed_data.py](../examples/04_native_mixed_data.py) | Native | Textual categorical and numeric features using the original input interface. |
+| {doc}`01_classification.py <auto_examples/01_classification>` | scikit-learn | Iris, held-out accuracy and class probabilities. |
+| {doc}`02_grid_search.py <auto_examples/02_grid_search>` | scikit-learn | Pipeline, stratified cross-validation, parameter selection and held-out evaluation. |
+| {doc}`03_bootstrap_and_weights.py <auto_examples/03_bootstrap_and_weights>` | scikit-learn | Wine, sample/weighted bootstrap, local/global discretization, observation weights and OOB. |
+| {doc}`04_native_mixed_data.py <auto_examples/04_native_mixed_data>` | Native | Textual categorical and numeric features using the original input interface. |
 
 ## 1. Classification
 
@@ -60,7 +60,16 @@ requires finite numerical predictors.
 
 ## Additional material
 
-The [historical technical manual](../manual/manual-0.1.2.pdf) contains
+The [historical technical manual](https://github.com/mgarciat/rf-msu/blob/main/manual/manual-0.1.2.pdf) contains
 additional native examples using CSV and ARFF files. Those historical
 examples may require the original data and scripts mentioned in that
 manual. They are distinct from the self-contained examples here.
+
+
+## Interactive example gallery
+
+```{toctree}
+:maxdepth: 2
+
+auto_examples/index
+```

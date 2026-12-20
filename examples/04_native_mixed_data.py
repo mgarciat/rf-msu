@@ -1,4 +1,9 @@
-"""Use the native API for a mixed numerical and textual categorical dataset."""
+"""
+Classification with mixed numerical and categorical data
+========================================================
+
+Use the native API for a mixed numerical and textual categorical dataset.
+"""
 import numpy as np
 from rfmsu import RandomForestMSU
 
