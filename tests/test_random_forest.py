@@ -202,16 +202,47 @@ def test_missing_category_known_globally_but_empty_in_tree():
     np.testing.assert_allclose(probabilities.sum(axis=1), 1.0)
 
 
-@pytest.mark.xfail(
-    strict=True,
-    raises=AssertionError,
-    reason="RFMSU 0.2.0 native RF returns zero mass for a new category.",
-)
-def test_globally_unseen_category_has_normalized_probabilities():
+@pytest.mark.parametrize("majority_vote", [False, True])
+def test_globally_unseen_category_has_normalized_probabilities(
+    majority_vote,
+):
     X = np.array([["a"]] * 12 + [["b"]] * 12, dtype=object)
     y = np.array([0] * 12 + [1] * 12)
-    forest = rf.RandomForest(numIterations=30, seed=42, kValue=1).fit(
-        X, y, feature_types=["categorical"]
+
+    forest = rf.RandomForest(
+        numIterations=30,
+        seed=42,
+        kValue=1,
+        majority_vote=majority_vote,
+    ).fit(X, y, feature_types=["categorical"])
+
+    expected_by_tree = []
+
+    for tree, counts in zip(
+        forest.estimators_, forest.bootstrap_counts_
+    ):
+        expected = np.bincount(y, weights=counts, minlength=2)
+        expected = expected / expected.sum()
+
+        np.testing.assert_allclose(
+            tree.predict_proba([["unknown"]])[0],
+            expected,
+        )
+
+        expected_by_tree.append(expected)
+
+    if majority_vote:
+        votes = np.argmax(expected_by_tree, axis=1)
+        expected_by_tree = np.eye(2)[votes]
+
+    expected = np.mean(expected_by_tree, axis=0)
+
+    probabilities = forest.predict_proba(
+        [["a"], ["b"], ["unknown"], [None]]
     )
-    probabilities = forest.predict_proba([["unknown"]])
+
     np.testing.assert_allclose(probabilities.sum(axis=1), 1.0)
+    np.testing.assert_allclose(probabilities[0], [1.0, 0.0])
+    np.testing.assert_allclose(probabilities[1], [0.0, 1.0])
+    np.testing.assert_allclose(probabilities[2], expected)
+    np.testing.assert_allclose(probabilities[3], expected)

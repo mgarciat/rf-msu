@@ -818,7 +818,9 @@ class Tree:
             if self.debug:
                 print(f"empty_successor = {empty_successor}")
 
-            if empty_successor:
+            # Preserve class weights at categorical nodes so that
+            # unseen categories can use the current node distribution.
+            if empty_successor or self.feature_types[self.attribute] == "categorical":
                 self.classDistribution = class_probs.copy()
 
         else:
