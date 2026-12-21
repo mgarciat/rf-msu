@@ -19,6 +19,8 @@ jobs:
             sklearn: "1.7.2"
           - python: "3.12"
             sklearn: "1.8.0"
+          - python: "3.12"
+            sklearn: "1.10.0"
     env:
       OMP_NUM_THREADS: "1"
       OPENBLAS_NUM_THREADS: "1"
@@ -61,7 +63,7 @@ jobs:
             --junitxml=build/coverage/junit.xml
 
       - name: Validate optional Numba discretization
-        if: matrix.python == '3.12'
+        if: matrix.python == '3.12' && matrix.sklearn == '1.8.0'
         run: |
           python -m pip install "numba>=0.57"
           python -m pip check

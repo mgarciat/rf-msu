@@ -114,7 +114,10 @@ Accepts all parameters of `TreeClassifier`, plus:
 - `feature_names`: optional sequence of n_features names for native reports.
   String DataFrame column names are forwarded by default.
 - `sample_weight`: None or a one-dimensional array of finite,
-  non-negative weights of length n_samples.
+  non-negative weights of length n_samples. In the development
+  checkout following version 0.2.0, at least one weight must
+  be positive. An all-zero vector raises `ValueError` in the
+  scikit-learn adapters.
 
 The adapters do not support sparse matrices or nonfinite features.
 They do not support continuous regression targets or multioutput

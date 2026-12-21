@@ -124,6 +124,45 @@ class CompatibilityTests(unittest.TestCase):
                 )
                 self.assertGreater(float(weighted.mean()), float(unweighted.mean()))
 
+    def test_all_zero_sample_weights_rejected(self):
+        X, y = load_iris(return_X_y=True)
+
+        models = (
+            compatible.RandomForest(numIterations=5),
+            compatible.RandomForestMSU(
+                numIterations=5,
+                bootstrap_mode="sample",
+            ),
+            compatible.RandomForestMSU(
+                numIterations=5,
+                bootstrap_mode="weighted",
+            ),
+            compatible.TreeClassifier(),
+            compatible.TreeClassifierMSU(),
+        )
+
+        for model in models:
+            with self.subTest(model=repr(model)):
+                with self.assertRaisesRegex(
+                    ValueError, "sample_weight.*non-zero"
+                ):
+                    model.fit(
+                        X, y, sample_weight=np.zeros(len(y))
+                    )
+
+                with self.assertRaises(NotFittedError):
+                    model.predict(X)
+
+                weights = np.ones(len(y))
+                weights[::3] = 0.0
+
+                model.fit(X, y, sample_weight=weights)
+
+                probabilities = model.predict_proba(X)
+                np.testing.assert_allclose(
+                    probabilities.sum(axis=1), 1.0
+                )
+
     def test_pipeline_grid_search(self):
         X, y = load_iris(return_X_y=True)
         pipeline = Pipeline(

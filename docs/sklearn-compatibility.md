@@ -1,13 +1,18 @@
-# RFMSU 0.2.0: scikit-learn compatibility
+# RFMSU: scikit-learn compatibility
 
 ## Design
 
-The candidate adds a separate `rfmsu.sklearn` module, based on composition.
-The original implementations in `random_forest.py`, `random_forest_msu.py`,
-`random_tree.py`, `random_tree_msu.py` and the information-theory and
-discretization modules have not been edited.
+RFMSU 0.2.0 introduced a separate `rfmsu.sklearn` module based on
+composition. The native interfaces remain available.
 
-| Native API (unchanged) | New scikit-learn API |
+This guide also describes the unreleased development branch following
+0.2.0. It adds a native conventional RandomForest fallback for unseen
+categorical values and rejects all-zero weights at the adapter boundary,
+without changing the original MSU criterion, split selection or bootstrap
+algorithm. The new validation results do not refer to an updated PyPI
+distribution.
+
+| Native API | Scikit-learn API |
 | --- | --- |
 | `rfmsu.RandomForest` | `rfmsu.sklearn.RandomForest` |
 | `rfmsu.RandomForestMSU` | `rfmsu.sklearn.RandomForestMSU` (also `rfmsu.RFMSUClassifier`) |
@@ -54,9 +59,18 @@ use the fitted `native_estimator_`.
 The proxy uses the original classifier's probabilities (not a reconstructed
 or normalized replacement); `predict` selects the maximum probability in
 the original class order. Some native implementation-specific edge cases
-remain outside the scope of the API check suite.
+remain outside the scope of the API check suite. The development
+branch corrects the zero-mass fallback for unseen categorical values
+in the native conventional RandomForest.
 
 ## Sample weights
+
+In the development branch, `sample_weight` must be a one-dimensional
+vector of finite nonnegative weights of length `n_samples`, containing
+at least one positive value. A completely zero vector raises
+`ValueError` in the scikit-learn adapters. Partially zero weights
+remain accepted, but their effect on MSU is subject to the limitations
+described below.
 
 The check `check_sample_weight_equivalence_on_dense_data` compares a model
 trained with integer weights against a model trained with physical row
@@ -66,33 +80,43 @@ verifying that they influence learning.
 - The original bootstrapped forests do not guarantee this exact
   equivalence because weighting observations and changing the training
   population do not generally generate identical bootstrap samples.
-- The MSU tree explicitly uses unweighted empirical frequencies in its MSU
-  score (`random_tree_msu.py`); weights affect split distributions, not the
-  MSU score itself. Repetition and removal alter those frequencies.
+- The MSU tree uses unweighted empirical frequencies in its MSU score.
+  Observation weights influence class and split distributions, but do
+  not directly weight the MSU score or supervised discretization.
 - The same named equivalence check also fails for scikit-learn's
-  `RandomForestClassifier(bootstrap=True)` in both 1.7.2 (as observed in
-  the author's notebook) and the 1.8.0 environment used for this candidate;
-  it passes with `bootstrap=False`.
+  `RandomForestClassifier(bootstrap=True)` in local tests with versions
+  1.7.2 and 1.8.0; it passes with `bootstrap=False`.
 
-The test runner executes this check and records it as an expected failure
-for the affected model configurations. No other check is suppressed. An
-expected failure is not a passed check or a guarantee of backward/forward
-compatibility.
+The stochastic nature of the check is discussed in
+[scikit-learn issue #16298](https://github.com/scikit-learn/scikit-learn/issues/16298).
+Starting with version 1.9, [PR #31529](https://github.com/scikit-learn/scikit-learn/pull/31529)
+changed how scikit-learn's forests use weights for bootstrap sampling.
+RFMSU retains the original behavior for reproducibility. The standalone
+MSU tree failure is not explained by bootstrap randomness, and
+fully weight-aware MSU selection remains a separate development task.
+
+The test runner executes the equivalence check and records it as an
+expected failure for the four affected configurations. Expected failures
+are not passes. In scikit-learn 1.10.0, five Array API checks were
+also skipped because `SCIPY_ARRAY_API` was not configured; general
+Array API support is not claimed. See the [validation report](validation-report.md)
+for the isolated sample-weight experiments.
 
 ## Installation and verification
 
-The following commands refer to the development candidate, not an already published PyPI release. Install its wheel normally (no editable development install needed), or work in a separate environment:
+Install the published Python package with the optional compatibility
+interface:
 
 ```bash
-python -m pip install "/path/to/rfmsu-0.2.0-py3-none-any.whl[sklearn]"
+python -m pip install "rfmsu[sklearn]>=0.2.0"
 ```
 
-Or enter the source project root (extracted distribution or checked-out development branch), install it, and execute its checks:
+For validation of the current development checkout, use a separate
+environment and run the following from the source project root:
 
 ```bash
-cd rfmsu-0.2.0
-python -m pip install ".[sklearn]"
-python -m unittest discover -s tests -v
+python -m pip install ".[test]" pytest-cov
+python -m pytest tests -ra
 python scripts/check_sklearn.py --json estimator-checks.json
 ```
 
@@ -122,12 +146,23 @@ print(Counter(r["status"] for r in results))
 
 ## Validated environments and continuous integration
 
-The complete estimator suite has been run locally with Python 3.10.19 /
-scikit-learn 1.7.2 and Python 3.12.16 / scikit-learn 1.8.0. In each
-environment, 301 checks passed, four were documented expected failures,
-and none were unexpected failures or skipped. The six integration tests
-also passed. The Python 3.10/1.7.2 and Python 3.12/1.8.0 GitHub Actions
-jobs both completed successfully on the development branch.
+| Python | Scikit-learn | Passed | Xfail | Failed | Skipped |
+|---|---|---:|---:|---:|---:|
+| 3.10.19 | 1.7.2 | 301 | 4 | 0 | 0 |
+| 3.12.16 | 1.8.0 | 301 | 4 | 0 | 0 |
+| 3.12.16 | 1.10.0 | 301 | 4 | 0 | 5 |
+
+The first two rows report earlier local validation. The third row
+reports the development-branch result on 21 December 2026 following
+the all-zero weight correction. The expanded CI matrix revalidates
+all three configurations. Scikit-learn 1.10.0 requires Python 3.12
+or later.
+
+The latest local scientific and software regression suite collected
+524 tests, of which 523 passed and one was skipped because the optional
+Numba backend was not installed. Combined statement and branch
+coverage was 84%. The public coverage report uses the Python 3.12 /
+scikit-learn 1.8.0 CI configuration for continuity.
 
 See the [validation report](validation-report.md) for precise scope;
 [API reference](api-reference.md) for estimator parameters and methods;
@@ -135,23 +170,19 @@ and [example gallery](examples.md) for executable examples.
 
 ## Before submission to scikit-learn-contrib
 
-- Resolve source provenance and applicable licenses, including translated
-  or adapted Weka source, and include appropriate copyright notices and
-  license texts. The supplied 0.1.3 distribution and candidate currently
-  declare MIT in metadata; there is no standalone license file. That
-  metadata is not, by itself, confirmation that MIT applies to the whole
-  distribution.
-- Review remaining style and documentation requirements, including PEP 8,
-  and publish a navigable user guide, API reference and example gallery.
-- Decide on the stable package version only after the license review and
-  repeat the release checks against the final source and built distribution.
+- The Python distribution declares GPL-3.0-or-later and includes
+  [LICENSE](https://github.com/mgarciat/rf-msu/blob/main/LICENSE)
+  and [NOTICE.md](https://github.com/mgarciat/rf-msu/blob/main/NOTICE.md).
+  Complete the remaining provenance and license review of the Java
+  implementation and bundled legacy libraries.
+- Maintain automated style checks, tests, coverage, documentation,
+  and reproducible validation of the source and built distribution.
 - Document the sample-weight expected failures transparently when seeking
   review. The maintainers of scikit-learn-contrib decide whether these
   documented exceptions are acceptable.
 - Do not claim acceptance or membership until the project has been
-  reviewed. The current development branch is available in its original
-  repository; the candidate has not been published on PyPI or submitted
-  to scikit-learn-contrib.
+  reviewed. RFMSU 0.2.0 has been published on PyPI and GitHub; the
+  development changes described here are not a new PyPI release.
 
 Official project criteria and procedure:
 [scikit-learn-contrib workflow](https://github.com/scikit-learn-contrib/scikit-learn-contrib/blob/master/workflow.md).

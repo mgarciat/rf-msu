@@ -14,13 +14,24 @@ All notable changes to RFMSU will be documented in this file.
 - Coverage of both MSU bootstrap representations and an independent
   reconstruction of probability aggregation and out-of-bag estimates.
 - Separate CI validation of the optional Numba discretization backend.
-- Documented strict expected failure for globally unseen categorical
-  values in the native conventional RandomForest classifier (0.2.0).
+- Public coverage report integrated into GitHub Pages.
+- Local validation with Python 3.12 and scikit-learn 1.10.0, and
+  an expanded CI matrix covering scikit-learn 1.7.2, 1.8.0 and 1.10.0.
+- Regression tests for unseen categorical values and all-zero sample
+  weights.
+- Expanded documentation of the four sample-weight equivalence
+  expected failures and the independent bootstrap/MSU diagnostics.
 
 ### Fixed
 
 - Corrected the documentation of the zero-entropy convention for
-  symmetrical uncertainty. No numerical implementation changes.
+  symmetrical uncertainty without changing its numerical implementation.
+- Preserved class distributions at internal categorical nodes in the
+  native conventional RandomForest to provide valid probability estimates
+  for previously unseen categories.
+- Reject all-zero sample-weight vectors in the scikit-learn adapters,
+  while retaining partially zero weights and the original training
+  algorithm.
 
 ## [0.2.0]
 
