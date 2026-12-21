@@ -159,9 +159,11 @@ all three configurations. Scikit-learn 1.10.0 requires Python 3.12
 or later.
 
 The latest local scientific and software regression suite collected
-524 tests, of which 523 passed and one was skipped because the optional
-Numba backend was not installed. Combined statement and branch
-coverage was 84%. The public coverage report uses the Python 3.12 /
+556 tests, of which 555 passed and one was skipped because the optional
+Numba backend was not installed.
+Statement coverage was 94.04%, branch coverage 90.94%, and
+combined coverage 93.19% (93% rounded).
+The public coverage report uses the Python 3.12 /
 scikit-learn 1.8.0 CI configuration for continuity.
 
 See the [validation report](validation-report.md) for precise scope;

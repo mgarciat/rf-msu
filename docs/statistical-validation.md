@@ -198,12 +198,31 @@ NumPy 2.5.5, SciPy 1.18.1 and scikit-learn 1.10.0, without Numba.
 
 | Metric | Result |
 |---|---:|
-| Collected tests | 524 |
-| Passed | 523 |
+| Collected tests | 556 |
+| Passed | 555 |
 | Failed | 0 |
 | Expected failures | 0 |
 | Optional skip | 1 |
-| Combined line and branch coverage | 84% |
+| Statement coverage | 94.04% (2,684 / 2,854) |
+| Branch coverage | 90.94% (984 / 1,082) |
+| Combined coverage | 93.19% (93% rounded) |
+
+The previous local suite collected 524 tests (523 passed, one
+optional skip), with 86.26% statement and 78.74% branch coverage.
+The 32 additional tests cover weighted distributions, missing values,
+numeric split boundaries, induction and stopping conditions, MSU
+discretization and row alignment, depth limits, tie policies and
+diagnostic output. No classifier source code was changed.
+
+| Module | Previous statement coverage | Current statement coverage |
+|---|---:|---:|
+| `random_forest.py` | 78.23% | 92.21% |
+| `random_tree_msu.py` | 77.68% | 94.19% |
+| **Package total** | **86.26%** | **94.04%** |
+
+The two modules have 222 fewer uncovered statements in total.
+These results were measured locally on Python 3.12.16 with the
+development checkout following RFMSU 0.2.0.
 
 The previous strict expected failure for globally unseen categorical
 values is resolved in the development checkout. Additional regression

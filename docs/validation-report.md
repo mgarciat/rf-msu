@@ -31,17 +31,26 @@ SciPy 1.18.1 and scikit-learn 1.10.0.
 
 | Metric | Result |
 |---|---:|
-| Collected tests | 524 |
-| Passed | 523 |
+| Collected tests | 556 |
+| Passed | 555 |
 | Failed | 0 |
 | Skipped | 1 |
 | Expected failures | 0 |
-| Combined statement and branch coverage | 84% |
+| Statement coverage | 94.04% (2,684 / 2,854) |
+| Branch coverage | 90.94% (984 / 1,082) |
+| Combined coverage | 93.19% (93% rounded) |
 
 The skipped test requires the optional Numba backend, which is
 validated separately in CI with scikit-learn 1.8.0.
 
-The latest changes correct two edge cases:
+The previous local suite collected 524 tests (523 passed, one
+optional skip), with 86.26% statement and 78.74% branch coverage.
+The 32 additional tests cover weighted distributions, missing values,
+numeric split boundaries, induction and stopping conditions, MSU
+discretization and row alignment, depth limits, tie policies and
+diagnostic output. No classifier source code was changed.
+
+Earlier development changes corrected two edge cases:
 
 - Previously unseen categorical values in the native conventional
   RandomForest use the class distribution of the current categorical

@@ -204,8 +204,10 @@ checks concern optional Array API validation. General Array API
 support is not claimed.
 
 The latest local scientific and software regression suite under
-scikit-learn 1.10.0 collected 524 tests: 523 passed and one optional
-Numba test was skipped. Combined line and branch coverage was 84%.
+scikit-learn 1.10.0 collected 556 tests: 555 passed and one optional
+Numba test was skipped.
+Statement coverage was 94.04%, branch coverage 90.94%, and
+combined coverage 93.19% (93% rounded).
 See the [validation report](docs/validation-report.md) for precise
 scope and the [public coverage report](https://mgarciat.github.io/rf-msu/coverage/)
 for the latest published CI measurements.
