@@ -1,6 +1,7 @@
 # RFMSU: Multivariate Symmetrical Uncertainty-based Random Forest
 
 [![PyPI version](https://img.shields.io/pypi/v/rfmsu)](https://pypi.org/project/rfmsu/)
+[![Line coverage](https://mgarciat.github.io/rf-msu/coverage/badge.svg)](https://mgarciat.github.io/rf-msu/coverage/)
 [![Total Downloads](https://static.pepy.tech/badge/rfmsu)](https://pepy.tech/projects/rfmsu)
 [![Monthly Downloads](https://static.pepy.tech/badge/rfmsu/month)](https://pepy.tech/projects/rfmsu)
 [![Weekly Downloads](https://static.pepy.tech/badge/rfmsu/week)](https://pepy.tech/projects/rfmsu)

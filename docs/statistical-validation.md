@@ -204,3 +204,14 @@ checks, and is separate from the four documented exact
 sample-weight-equivalence expected failures in that suite.
 No classifier algorithm is changed by the validation patch.
 A future bug fix must remove the strict expected-failure marker.
+
+## Live coverage reports
+
+The latest successfully published coverage report for the main branch
+is available online:
+
+- [Interactive HTML coverage report](https://mgarciat.github.io/rf-msu/coverage/)
+- [Machine-readable coverage summary](https://mgarciat.github.io/rf-msu/coverage/summary.json)
+
+The published report corresponds to Python 3.12 and scikit-learn 1.8.0.
+The README coverage badge reports statement coverage.
