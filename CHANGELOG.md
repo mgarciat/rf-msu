@@ -21,6 +21,9 @@ All notable changes to RFMSU will be documented in this file.
   weights.
 - Expanded documentation of the four sample-weight equivalence
   expected failures and the independent bootstrap/MSU diagnostics.
+- Added 32 regression and scientific tests for the conventional
+  random forest and MSU tree, increasing the local suite to 556
+  tests and statement coverage to 94.04% without classifier changes.
 
 ### Fixed
 
