@@ -58,6 +58,8 @@ class _ClassifierAdapter(ClassifierMixin, BaseEstimator):
                 raise ValueError("sample_weight must contain only finite values.")
             if np.any(sample_weight < 0):
                 raise ValueError("sample_weight must be non-negative.")
+            if not np.any(sample_weight > 0):
+                raise ValueError("sample_weight must contain a non-zero value.")
 
         if feature_names is None and hasattr(self, "feature_names_in_"):
             feature_names = self.feature_names_in_.tolist()

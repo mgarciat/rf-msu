@@ -149,8 +149,10 @@ The official scikit-learn estimator checks are still run separately.
 
 ### Results and coverage
 
-The complete pytest suite was run against the installed 0.2.0 wheel,
-without Numba, in two environments on Linux (Python 3.12.16):
+The following historical measurements were obtained against the
+installed 0.2.0 wheel, without Numba, in two environments on Linux
+(Python 3.12.16). They describe the original validation suite, not
+the subsequent development checkout:
 
 | scikit-learn | NumPy | SciPy | Passed | Expected failure | Optional skip |
 |---|---|---|---:|---:|---:|
@@ -185,25 +187,55 @@ with 62% before the extended suites.
 A separate run with Numba 0.68.1 (llvmlite 0.50.0, Python 3.12.16,
 NumPy 2.3.5, scikit-learn 1.8.0) passed all 85 discretization tests.
 The CI workflow runs the base coverage matrix first and then checks
-the optional Numba route in the Python 3.12 job. The test extra
-does not require Numba; it remains an optional runtime dependency.
+the optional Numba route only in the Python 3.12 / scikit-learn 1.8.0
+job. The test extra does not require Numba; it remains an optional
+runtime dependency.
 
-### Known limitation requiring a separate fix
+### Current development results
 
-The native conventional `rfmsu.RandomForest` in 0.2.0 may return an
-all-zero probability vector when predicting a categorical value not
-observed anywhere in training. A focused strict expected-failure
-test (`test_globally_unseen_category_has_normalized_probabilities`)
-reproduces this with a deterministic binary classification example.
-The known-category and missing-value tests are ordinary passing tests.
-The corresponding native tree and MSU forest cases in these suites
-pass their normalization checks.
+Local validation after the 0.2.0 release used Python 3.12.16,
+NumPy 2.5.5, SciPy 1.18.1 and scikit-learn 1.10.0, without Numba.
 
-This does not concern the dense numeric scikit-learn estimator
-checks, and is separate from the four documented exact
-sample-weight-equivalence expected failures in that suite.
-No classifier algorithm is changed by the validation patch.
-A future bug fix must remove the strict expected-failure marker.
+| Metric | Result |
+|---|---:|
+| Collected tests | 524 |
+| Passed | 523 |
+| Failed | 0 |
+| Expected failures | 0 |
+| Optional skip | 1 |
+| Combined line and branch coverage | 84% |
+
+The previous strict expected failure for globally unseen categorical
+values is resolved in the development checkout. Additional regression
+tests cover that case and the rejection of all-zero sample weights by
+the scikit-learn adapters.
+
+The four sample-weight-equivalence expected failures belong to the separate
+official estimator checks, not the scientific pytest suite. The expanded
+CI matrix includes scikit-learn 1.10.0, while the coverage publication
+baseline remains Python 3.12 / scikit-learn 1.8.0.
+
+See the [validation report](validation-report.md) for the estimator
+check counts and the sample-weight equivalence audit.
+
+### Previously known categorical-probability limitation
+
+The published native conventional `rfmsu.RandomForest` in 0.2.0
+may return an all-zero probability vector when predicting a
+categorical value not observed anywhere in training. The original
+strict expected-failure test
+(`test_globally_unseen_category_has_normalized_probabilities`)
+documented this behavior.
+
+The development checkout corrects the fallback by preserving the
+class distribution at internal categorical nodes. The regression test
+now checks normalized probabilities in ordinary passing cases,
+including probability averaging and majority voting. The fix does
+not change the MSU criterion or the bootstrap algorithm.
+
+This correction is separate from the four documented exact
+sample-weight-equivalence expected failures in the official estimator
+checks and is not included in the published 0.2.0 wheel.
 
 ## Live coverage reports
 

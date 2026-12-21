@@ -1,8 +1,135 @@
-# Validation report — RFMSU 0.1.4.dev0
+# Validation report — RFMSU
+
+## Current development validation
+
+Validation performed on 21 December 2026 on the development branch
+following the published RFMSU 0.2.0 release. These changes have not
+yet been incorporated into a new PyPI release.
+
+### Estimator compatibility
+
+| Python | Scikit-learn | Checks | Passed | Xfail | Failed | Skipped |
+|---|---|---:|---:|---:|---:|---:|
+| 3.10.19 | 1.7.2 | 305 | 301 | 4 | 0 | 0 |
+| 3.12.16 | 1.8.0 | 305 | 301 | 4 | 0 | 0 |
+| 3.12.16 | 1.10.0 | 310 | 301 | 4 | 0 | 5 |
+
+The first two rows summarize earlier validation runs.
+The third row records the new local validation after correcting
+all-zero sample-weight handling. The CI matrix has been extended
+to revalidate all three environments; the earlier local results do
+not by themselves establish that the updated matrix has passed.
+
+The five skipped checks in scikit-learn 1.10.0 concern Array API
+validation when `SCIPY_ARRAY_API` is not configured. General Array API
+support is not claimed.
+
+### Scientific and software regression tests
+
+The latest local environment used Python 3.12.16, NumPy 2.5.5,
+SciPy 1.18.1 and scikit-learn 1.10.0.
+
+| Metric | Result |
+|---|---:|
+| Collected tests | 524 |
+| Passed | 523 |
+| Failed | 0 |
+| Skipped | 1 |
+| Expected failures | 0 |
+| Combined statement and branch coverage | 84% |
+
+The skipped test requires the optional Numba backend, which is
+validated separately in CI with scikit-learn 1.8.0.
+
+The latest changes correct two edge cases:
+
+- Previously unseen categorical values in the native conventional
+  RandomForest use the class distribution of the current categorical
+  node. Regression tests cover probability averaging and majority voting.
+- All scikit-learn adapters reject all-zero sample weights with a
+  ValueError while retaining support for partially zero weights.
+  A seventh integration test covers the five estimator configurations.
+
+Neither correction changes the MSU criterion or the bootstrap algorithm.
+The published coverage report continues to use the Python 3.12 /
+scikit-learn 1.8.0 CI artifact, rather than switching baselines.
+
+### Sample-weight equivalence audit
+
+The four expected failures remain instances of
+`check_sample_weight_equivalence_on_dense_data`. The maintainer
+reproduced the official check against scikit-learn 1.7.2:
+the conventional `RandomForestClassifier(bootstrap=True)` failed
+with 43 of 45 probability entries differing (maximum absolute
+difference 0.27), while `bootstrap=False` passed. A separate local
+check against scikit-learn 1.8.0 reproduced the same pass/fail pattern.
+
+To distinguish bootstrap effects from MSU selection, a further local
+experiment compared training with integer weights against physical
+row repetition/removal. The input was generated with
+`numpy.random.RandomState(42)`: 15 rows, 30 numerical features, three
+possible class labels, and integer weights from 0 to 4, drawn in that
+order. We used the same original observations for evaluation and
+did not shuffle the weighted input. The three weight vectors were
+the positive-weight indicator, the original weights plus one, and
+the original weights, respectively. Scikit-learn estimators used
+`random_state=0`; RFMSU tree adapters used `seed=3417`.
+
+| Classifier | Zero weights | Positive integer weights | Combined weights |
+|---|---:|---:|---:|
+| Scikit-learn DecisionTree | 0 | 0 | 0 |
+| Scikit-learn RandomForest | 0.08 | 0.34 | 0.30 |
+| Scikit-learn RandomForest without bootstrap | 0 | 0 | 0 |
+| RFMSU TreeClassifier | 0 | 0 | 0 |
+| RFMSU TreeClassifierMSU, local discretization | 1.0 | 0.95454545 | 1.0 |
+| RFMSU TreeClassifierMSU, global discretization | 1.0 | 0.83333333 | 1.0 |
+
+Entries are maximum absolute differences between predicted class
+probabilities, not accuracy differences or statistical equivalence tests.
+
+The forest results are consistent with changes in the bootstrap
+population and weight representation. The standalone MSU tree does
+not bootstrap: its unweighted empirical MSU frequencies and
+weight-independent supervised discretization are separate limitations.
+These experiments do not establish mathematical or statistical
+equivalence beyond the tested cases.
+
+Scikit-learn's [issue #16298](https://github.com/scikit-learn/scikit-learn/issues/16298)
+discusses testing sample-weight equivalence for stochastic estimators.
+In scikit-learn 1.9, [PR #31529](https://github.com/scikit-learn/scikit-learn/pull/31529)
+changed forest sampling to use observation weights as sampling
+probabilities when bootstrapping. This improves the statistical
+interpretation of weights; it does not imply exact agreement at
+a fixed random seed. RFMSU retains its original sampling and MSU
+semantics for reproducibility. A fully weight-aware MSU and
+discretization procedure would require separate methodological
+validation.
+
+For the current checkout, reproduce the software and scientific tests
+in a separate environment:
+
+```bash
+python -m pip install ".[test]" pytest-cov
+python -m pytest tests --cov=rfmsu --cov-branch -ra
+python scripts/check_sklearn.py --json estimator-checks.json
+```
+
+The [CI workflow history](https://github.com/mgarciat/rf-msu/actions/workflows/sklearn-compatibility.yml)
+provides the latest status and machine-readable artifacts. The
+[scientific validation report](statistical-validation.md) describes the
+additional tests and coverage infrastructure.
+
+## Historical validation: RFMSU 0.1.4.dev0
+
+The following records document the original adapter development
+candidate. Their version labels, local measurements and release
+conditions describe that historical stage, not the current release
+status. Use the current reproduction instructions above for the
+expanded test suite.
 
 Development candidate. Results obtained on 20 December 2026.
 
-## 1. Official estimator API checks
+### 1. Official estimator API checks
 
 The candidate wraps the original classifiers without changing the seven
 implementation modules from the supplied RFMSU 0.1.3 source archive.
@@ -42,7 +169,7 @@ currently in this directory records the local scikit-learn 1.8.0 run.
 The maintainer's 1.7.2 report is available separately. GitHub CI produces
 reports for both tested configurations as downloadable artifacts.
 
-## 2. Software regression tests
+### 2. Software regression tests
 
 All six test methods in `tests/test_sklearn_integration.py` passed
 locally in both tested environments:
@@ -62,7 +189,7 @@ locally in both tested environments:
 The maintainer's final local run in Python 3.10.19 completed six tests
 in 6.821 seconds with status OK.
 
-## 3. Cross-version algorithmic equivalence
+### 3. Cross-version algorithmic equivalence
 
 The maintainer ran the separate `compare_rfmsu_versions.py --adapter`
 program to compare the installed RFMSU 0.1.3 distribution (verified via
@@ -94,7 +221,7 @@ and is not evidence of an adaptation-induced regression.
 
 The maintainer retained the original CSV and JSON reports from this run.
 
-## 4. GitHub Actions
+### 4. GitHub Actions
 
 The workflow was executed successfully on the `sklearn-compatibility`
 branch of the original project:
@@ -118,7 +245,7 @@ python -m unittest discover -s tests -v
 python scripts/check_sklearn.py --json estimator-checks.json
 ```
 
-## 5. Scope and release readiness
+### 5. Scope and release readiness
 
 The tested code is the supplied 0.1.3-based candidate, not a separate
 RBOOT-enhanced distribution. Test outcomes do not establish all

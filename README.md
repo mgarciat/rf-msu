@@ -56,7 +56,8 @@ python -m pip install "rfmsu[sklearn]>=0.2.0"
 ```
 
 The optional `sklearn` extra requires scikit-learn >= 1.7.2.
-The compatibility suite covers scikit-learn 1.7.2 and 1.8.0.
+The development CI matrix includes scikit-learn 1.7.2, 1.8.0
+and 1.10.0. See the validation report for the tested environments.
 
 ### Installation from source
 
@@ -175,25 +176,39 @@ outputs and downloadable Jupyter notebooks in the HTML documentation.
 
 ## Validation and continuous integration
 
-RFMSU is tested through GitHub Actions using:
+The development GitHub Actions matrix includes:
 
 | Python | Scikit-learn |
 |--------|--------------|
 | 3.10 | 1.7.2 |
 | 3.12 | 1.8.0 |
+| 3.12 | 1.10.0 |
 
-The development candidate was validated with scikit-learn 1.7.2:
+Local estimator validation results:
 
-| Result | Number |
-|--------|--------|
-| Total estimator checks | 305 |
-| Passed | 301 |
-| Expected failures | 4 |
-| Unexpected failures | 0 |
+| Scikit-learn | Checks | Passed | Expected failures | Unexpected failures | Skipped |
+|---|---:|---:|---:|---:|---:|
+| 1.7.2 | 305 | 301 | 4 | 0 | 0 |
+| 1.8.0 | 305 | 301 | 4 | 0 | 0 |
+| 1.10.0 | 310 | 301 | 4 | 0 | 5 |
 
-The expected failures concern exact equivalence between sample weights
-and repeated or removed observations under the original bootstrap
-procedures or unweighted MSU selection.
+The first two rows summarize earlier validation runs. The third row
+records validation of the development checkout following RFMSU 0.2.0,
+not the published 0.2.0 wheel. The expanded CI matrix revalidates
+all three environments.
+
+The four expected failures concern exact equivalence between sample
+weights and repeated or removed observations under the original
+bootstrap procedures or unweighted MSU selection. The five skipped
+checks concern optional Array API validation. General Array API
+support is not claimed.
+
+The latest local scientific and software regression suite under
+scikit-learn 1.10.0 collected 524 tests: 523 passed and one optional
+Numba test was skipped. Combined line and branch coverage was 84%.
+See the [validation report](docs/validation-report.md) for precise
+scope and the [public coverage report](https://mgarciat.github.io/rf-msu/coverage/)
+for the latest published CI measurements.
 
 In a separate comparison against RFMSU 0.1.3, all 260 tested
 RandomForestMSU configurations had exact agreement according to the
@@ -202,7 +217,8 @@ These results do not prove equivalence for every possible input.
 
 The continuous integration infrastructure includes:
 
-- Nine unit and software integration tests.
+- Unit, scientific and software integration tests with line and
+  branch coverage.
 - Automated estimator compatibility checks.
 - Sequential and parallel training reproducibility.
 - Code quality validation using Ruff.
@@ -212,7 +228,8 @@ The continuous integration infrastructure includes:
 ### Running the tests
 
 ```bash
-python -m unittest discover -s tests -v
+python -m pip install ".[test]"
+python -m pytest tests -ra
 python scripts/check_sklearn.py --json estimator-checks.json
 ```
 
