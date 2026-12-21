@@ -2,6 +2,26 @@
 
 All notable changes to RFMSU will be documented in this file.
 
+## [Unreleased]
+
+### Added
+
+- Unit, analytical and independent-reference tests for the bivariate
+  information-theoretic utilities (`rfmsu.stat_utils`).
+- Automated line and branch coverage reports through GitHub Actions.
+- Unit, mathematical and external-reference validation of multivariate
+  statistics, discretization and all four native classifier modules.
+- Coverage of both MSU bootstrap representations and an independent
+  reconstruction of probability aggregation and out-of-bag estimates.
+- Separate CI validation of the optional Numba discretization backend.
+- Documented strict expected failure for globally unseen categorical
+  values in the native conventional RandomForest classifier (0.2.0).
+
+### Fixed
+
+- Corrected the documentation of the zero-entropy convention for
+  symmetrical uncertainty. No numerical implementation changes.
+
 ## [0.2.0]
 
 ### Added
