@@ -60,6 +60,17 @@ jobs:
             --cov-report=html:build/coverage/html \
             --junitxml=build/coverage/junit.xml
 
+      - name: Validate optional Numba discretization
+        if: matrix.python == '3.12'
+        run: |
+          python -m pip install "numba>=0.57"
+          python -m pip check
+          python -m pip freeze > build/coverage/numba-environment.txt
+          python -c "from rfmsu import disc_utils; assert disc_utils.NUMBA_AVAILABLE"
+          python -m pytest -v tests/test_disc_utils.py \
+            tests/test_disc_utils_math.py tests/test_disc_utils_ref.py \
+            --junitxml=build/coverage/numba-junit.xml
+
       - name: Upload validation reports
         if: always()
         uses: actions/upload-artifact@v6

@@ -66,10 +66,9 @@ and scikit-learn combinations. Each run produces JUnit, coverage XML, HTML
 no minimum coverage threshold is imposed on the entire package initially.
 
 Coverage quantifies executed lines and branches, not mathematical proof or
-complete coverage of the input space. These new tests concern bivariate
-statistical utilities and do not by themselves validate the multivariate
-MSU functions, discretization algorithm or classifiers against independent
-scientific references.
+complete coverage of the input space. The bivariate tests alone do not validate the multivariate MSU functions,
+discretization or classifiers. The additional validation suites below
+address these modules using complementary analytical and reference checks.
 
 ## Initial validation of the published 0.2.0 distribution
 
@@ -99,3 +98,109 @@ A second focused run on Python 3.12.16 with scikit-learn 1.7.2,
 NumPy 1.26.4 and SciPy 1.15.3 also passed all 133 statistical tests,
 with 100% line and branch coverage of the module. Python 3.10 will
 be checked separately by the CI matrix.
+
+
+## Extended scientific validation (published 0.2.0)
+
+The original eighteen files supplied for the six other modules were
+adapted to pytest discovery and to the public package structure. Each
+module has a unit, mathematical and reference-based suite:
+
+| Module | Test files (in `tests/`) | Principal checks |
+|---|---|---|
+| `mstat_utils` | `test_mstat_utils.py`, `test_mstat_utils_math.py`, `test_mstat_utils_ref.py` | Joint entropy, MSU, independence, identical variables, XOR, constant features, unused codes, fast/legacy equivalence, independent tuple counts and SciPy/scikit-learn references. |
+| `disc_utils` | `test_disc_utils.py`, `test_disc_utils_math.py`, `test_disc_utils_ref.py` | Count entropy, candidate-count MDL rule, known cutpoints, recursive splitting, permutation and positive affine invariance, fixed-bin assignment and optional acceleration. |
+| `random_tree` | `test_random_tree.py`, `test_random_tree_math.py`, `test_random_tree_ref.py` | Numerical and categorical splits, missing values, weight conservation, information gain, probability validity, and simple reference classification tasks. |
+| `random_tree_msu` | `test_random_tree_msu.py`, `test_random_tree_msu_math.py`, `test_random_tree_msu_ref.py` | Local/global discretization, externally supplied discrete matrices, MSU, splits with weights and missing values, and simple reference classification. |
+| `random_forest` | `test_random_forest.py`, `test_random_forest_math.py`, `test_random_forest_ref.py` | Bootstrap counts, probability means, majority voting, OOB reconstruction, importance statistics, reproducibility and comparison with conventional scikit-learn RF. |
+| `random_forest_msu` | `test_random_forest_msu.py`, `test_random_forest_msu_math.py`, `test_random_forest_msu_ref.py` | Sample/weighted bootstrap, probability aggregation, OOB reconstruction, discretization, parallel execution and seeded binomial bootstrap sanity checks. |
+
+### Interpretation
+
+The multivariate analytical oracle computes normalized total correlation:
+
+```{math}
+\operatorname{MSU}(Z_1,\ldots,Z_q)
+=\frac{q}{q-1}
+\frac{\sum_i H(Z_i)-H(Z_1,\ldots,Z_q)}{\sum_i H(Z_i)}.
+```
+
+Here the target is one of the variables. Zero denominator follows
+RFMSU's zero convention. The tests include the balanced XOR value
+of 0.5 and independence with zero MSU. MSU is not an isolated
+measure of synergy. Numerical checks against SciPy use bits, and
+scikit-learn mutual information is converted from nats to bits.
+
+The discretization checks compare the implemented candidate-count
+variant of the MDL stopping criterion with a direct calculation;
+comparisons with KBinsDiscretizer concern bin assignment at fixed
+boundaries, not equivalence of the two discretization algorithms.
+Forest probability means and out-of-bag estimates are reconstructed
+from the individual fitted trees without using the forest's own
+probability alignment helper. Seeded bootstrap distribution checks
+are sanity checks, not proofs of statistical correctness.
+
+Reference classifier checks concern simple prediction tasks and
+common output properties. They do not establish Java/Weka identity,
+numerical equivalence with scikit-learn forests, or predictive
+superiority. Exact equivalence between observation weights and repeated
+rows is not claimed for RFMSU's unweighted MSU selector or bootstrap.
+The official scikit-learn estimator checks are still run separately.
+
+### Results and coverage
+
+The complete pytest suite was run against the installed 0.2.0 wheel,
+without Numba, in two environments on Linux (Python 3.12.16):
+
+| scikit-learn | NumPy | SciPy | Passed | Expected failure | Optional skip |
+|---|---|---|---:|---:|---:|
+| 1.7.2 | 1.26.4 | 1.15.3 | 520 | 1 | 1 |
+| 1.8.0 | 2.3.5 | 1.17.0 | 520 | 1 | 1 |
+
+Each run also reported 31 passing subtests. Of 522 collected tests,
+142 were from the previous statistical and regression suite and 380
+from the extended validation. There were no unexpected failures.
+
+Both runs produced the following line and branch coverage with
+coverage.py 7.18.0. These measurements exclude the separate
+official estimator checks and the optional Numba execution.
+
+| Module | Lines | Branches |
+|---|---:|---:|
+| `stat_utils.py` | 100.0% | 100.0% |
+| `mstat_utils.py` | 100.0% | 100.0% |
+| `disc_utils.py` | 91.2% | 81.8% |
+| `random_tree.py` | 96.9% | 92.2% |
+| `random_tree_msu.py` | 77.7% | 72.8% |
+| `random_forest.py` | 78.3% | 67.2% |
+| `random_forest_msu.py` | 92.5% | 89.6% |
+| `sklearn.py` | 90.0% | 80.0% |
+| `__init__.py` | 75.0% | 50.0% |
+| **Package total** | **86.3%** | **78.8%** |
+
+The total is 2,461 of 2,852 executable lines and 851 of 1,080
+branches. The rounded combined coverage score is 84%, compared
+with 62% before the extended suites.
+
+A separate run with Numba 0.68.1 (llvmlite 0.50.0, Python 3.12.16,
+NumPy 2.3.5, scikit-learn 1.8.0) passed all 85 discretization tests.
+The CI workflow runs the base coverage matrix first and then checks
+the optional Numba route in the Python 3.12 job. The test extra
+does not require Numba; it remains an optional runtime dependency.
+
+### Known limitation requiring a separate fix
+
+The native conventional `rfmsu.RandomForest` in 0.2.0 may return an
+all-zero probability vector when predicting a categorical value not
+observed anywhere in training. A focused strict expected-failure
+test (`test_globally_unseen_category_has_normalized_probabilities`)
+reproduces this with a deterministic binary classification example.
+The known-category and missing-value tests are ordinary passing tests.
+The corresponding native tree and MSU forest cases in these suites
+pass their normalization checks.
+
+This does not concern the dense numeric scikit-learn estimator
+checks, and is separate from the four documented exact
+sample-weight-equivalence expected failures in that suite.
+No classifier algorithm is changed by the validation patch.
+A future bug fix must remove the strict expected-failure marker.
