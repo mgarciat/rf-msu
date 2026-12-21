@@ -22,6 +22,7 @@ jobs:
     permissions:
       contents: read
       pages: read
+      actions: read
 
     steps:
 
@@ -45,6 +46,51 @@ jobs:
           MKL_NUM_THREADS: "1"
         run: |
           python -m sphinx -W -b html docs build/docs/html
+
+      - name: Publish scientific coverage report
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          run_id=""
+
+          for attempt in $(seq 1 20); do
+            run_id=$(gh run list \
+              --repo "$GITHUB_REPOSITORY" \
+              --workflow statistical-validation.yml \
+              --commit "$GITHUB_SHA" \
+              --branch main \
+              --status success \
+              --limit 1 \
+              --json databaseId \
+              --jq '.[0].databaseId // empty')
+
+            if [ -n "$run_id" ]; then
+              break
+            fi
+
+            echo "Waiting for statistical validation..."
+            sleep 15
+          done
+
+          if [ -z "$run_id" ]; then
+            echo "No successful coverage report for $GITHUB_SHA"
+            exit 1
+          fi
+
+          report_dir=$(mktemp -d "$RUNNER_TEMP/rfmsu-coverage.XXXXXX")
+
+          gh run download "$run_id" \
+            --repo "$GITHUB_REPOSITORY" \
+            --name validation-py3.12-sklearn1.8.0 \
+            --dir "$report_dir"
+
+          python scripts/publish_coverage.py \
+            "$report_dir" \
+            build/docs/html/coverage \
+            "$GITHUB_SHA"
 
       - name: Configure GitHub Pages
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
