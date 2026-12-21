@@ -446,7 +446,7 @@ def symmetrical_uncertainty(X: Sequence[int], Y: Sequence[int]) -> float:
 
     Notes
     -----
-    The implementation yields ``nan`` when both variables are constant.
+    Returns zero when both variables have zero entropy.
     """
     xvalues = np.bincount(X).shape[0]
     yvalues = np.bincount(Y).shape[0]

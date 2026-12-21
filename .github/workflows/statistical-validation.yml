@@ -1,0 +1,68 @@
+name: Statistical validation and coverage
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - python: "3.10"
+            sklearn: "1.7.2"
+          - python: "3.12"
+            sklearn: "1.8.0"
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Install source package and test dependencies
+        run: |
+          python -m pip install ".[test]" "scikit-learn==${{ matrix.sklearn }}"
+          python -m pip check
+
+      - name: Record environment
+        run: |
+          mkdir -p build/coverage
+          python -VV > build/coverage/environment.txt
+          python -m pip freeze >> build/coverage/environment.txt
+          cat build/coverage/environment.txt
+
+      - name: Statistical utilities validation and coverage
+        run: |
+          python -m pytest -v tests/test_stat_utils.py \
+            tests/test_stat_utils_math.py tests/test_stat_utils_ref.py \
+            --cov=rfmsu --cov-branch --cov-report= \
+            --junitxml=build/coverage/stat-utils-junit.xml
+          python -m coverage report --include='*/rfmsu/stat_utils.py' -m
+          python -m coverage xml --include='*/rfmsu/stat_utils.py' \
+            -o build/coverage/stat-utils.xml
+
+      - name: Full regression and scientific suite
+        run: |
+          python -m pytest -v tests \
+            --cov=rfmsu --cov-branch --cov-report=term-missing \
+            --cov-report=xml:build/coverage/coverage.xml \
+            --cov-report=html:build/coverage/html \
+            --junitxml=build/coverage/junit.xml
+
+      - name: Upload validation reports
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: validation-py${{ matrix.python }}-sklearn${{ matrix.sklearn }}
+          path: build/coverage/

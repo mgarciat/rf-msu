@@ -30,6 +30,7 @@ examples
 
 api-reference
 validation-report
+statistical-validation
 ```
 
 ## Scientific reference

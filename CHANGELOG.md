@@ -2,6 +2,19 @@
 
 All notable changes to RFMSU will be documented in this file.
 
+## [Unreleased]
+
+### Added
+
+- Unit, analytical and independent-reference tests for the bivariate
+  information-theoretic utilities (`rfmsu.stat_utils`).
+- Automated line and branch coverage reports through GitHub Actions.
+
+### Fixed
+
+- Corrected the documentation of the zero-entropy convention for
+  symmetrical uncertainty. No numerical implementation changes.
+
 ## [0.2.0]
 
 ### Added

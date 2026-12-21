@@ -12,8 +12,8 @@ in a separate branch, leaving the historical standalone Python and Java
 implementations unchanged unless the change explicitly targets them.
 
 ```bash
-python -m pip install ".[sklearn]"
-python -m unittest discover -s tests -v
+python -m pip install ".[test]"
+python -m pytest tests -v --cov=rfmsu --cov-branch --cov-report=term-missing
 python scripts/check_sklearn.py --json estimator-checks.json
 ```
 
@@ -33,3 +33,6 @@ and Python 3.12 / scikit-learn 1.8.0.
 
 See the [compatibility guide](docs/sklearn-compatibility.md) and
 [validation report](docs/validation-report.md).
+
+For the analytical and independent-reference tests, see the
+[statistical validation guide](docs/statistical-validation.md).

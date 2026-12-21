@@ -5,6 +5,7 @@ recursive-include tests *.py
 recursive-include scripts *.py
 recursive-include examples *.py *.rst *.md *.txt
 include .github/workflows/sklearn-compatibility.yml
+include .github/workflows/statistical-validation.yml
 
 include LICENSE
 include NOTICE.md
