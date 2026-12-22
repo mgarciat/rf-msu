@@ -169,6 +169,9 @@ RFMSU provides ten reproducible examples:
 | 08 | High-dimensional classification |
 | 09 | Feature importance and feature usage |
 | 10 | Parallel execution and reproducibility |
+| 11 | Predictive performance on real high-dimensional datasets |
+| 12 | Model complexity and feature usage on real high-dimensional datasets |
+| 13 | Computational efficiency on real high-dimensional datasets |
 
 The examples cover both practical usage and illustrative scientific
 experiments. They include automatically generated figures, execution

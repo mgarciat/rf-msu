@@ -67,4 +67,5 @@ sphinx_gallery_conf = {
     "plot_gallery": True,
     "abort_on_example_error": True,
     "run_stale_examples": True,
+    "ignore_pattern": r"(__init__\.py|benchmark_real_high_dimensional_data\.py)$",
 }
