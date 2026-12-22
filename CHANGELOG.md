@@ -4,6 +4,19 @@ All notable changes to RFMSU will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- Experimental RFMSU-LD (RandomForestMSULD), a separate native and
+  scikit-learn classifier with on-demand node-local discretization.
+- TreeClassifierMSULD and TreeMSULD for individual random trees.
+- Exact-equivalence tests and a paired benchmark counting discretized
+  columns and measuring training time.
+- Retained original RFMSU and all existing constructor parameters.
+- Archived paired RFMSU/RFMSU-LD benchmark on ten small and synthetic
+  cases (100 trees, three folds), with all 30 pairs matching exactly.
+- Added three gallery entries reproducing the recorded predictive,
+  structural, timing and discretization results without new training.
+
 ## [0.2.1]
 
 ### Added

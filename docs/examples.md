@@ -22,6 +22,12 @@ If RFMSU is already installed in another version, use a separate environment.
 | {doc}`08_high_dimensional_data.py <auto_examples/08_high_dimensional_data>` | scikit-learn / RFMSU | Robustness to increasing numbers of irrelevant features. |
 | {doc}`09_feature_importance.py <auto_examples/09_feature_importance>` | scikit-learn / RFMSU | Feature importance, usage and irrelevant variables. |
 | {doc}`10_parallel_execution.py <auto_examples/10_parallel_execution>` | scikit-learn / RFMSU | Parallel execution, speedup and reproducibility. |
+| {doc}`11_real_high_dimensional_performance.py <auto_examples/11_real_high_dimensional_performance>` | Archived results | Predictive performance on four real high-dimensional datasets. |
+| {doc}`12_real_high_dimensional_complexity.py <auto_examples/12_real_high_dimensional_complexity>` | Archived results | Tree complexity and feature usage on real high-dimensional datasets. |
+| {doc}`13_real_high_dimensional_efficiency.py <auto_examples/13_real_high_dimensional_efficiency>` | Archived results | Computational efficiency on real high-dimensional datasets. |
+| {doc}`14_lazy_discretization_equivalence.py <auto_examples/14_lazy_discretization_equivalence>` | Archived results | Exact predictive and structural agreement of RFMSU and RFMSU-LD. |
+| {doc}`15_lazy_discretization_efficiency.py <auto_examples/15_lazy_discretization_efficiency>` | Archived results | Paired fit times and speedup for RFMSU-LD. |
+| {doc}`16_lazy_discretization_dimensionality.py <auto_examples/16_lazy_discretization_dimensionality>` | Archived results | Discretization counts and timing as synthetic dimensionality increases. |
 
 ## 1. Classification
 
@@ -88,6 +94,13 @@ python examples/07_model_complexity.py
 
 Accuracy, nodes, leaves, attributes and tree depth.
 
+## RFMSU-LD scientific validation
+
+Examples 14–16 reproduce the archived 0.3.0.dev0 benchmark on ten small
+and synthetic cases, with three paired folds and 100 trees per fit.
+They do not retrain the classifiers during a documentation build.
+See the {doc}`paired experiment and reproduction instructions <lazy-discretization-benchmark>`.
+
 ## Additional material
 
 The [historical technical manual](https://github.com/mgarciat/rf-msu/blob/main/manual/manual-0.1.2.pdf) contains
@@ -103,4 +116,5 @@ manual. They are distinct from the self-contained examples here.
 
 auto_examples/index
 real-high-dimensional-benchmark
+lazy-discretization-benchmark
 ```

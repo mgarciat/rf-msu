@@ -1,0 +1,161 @@
+{
+  "parameters": {
+    "numIterations": 100,
+    "kValue": 0,
+    "minNum": 1.0,
+    "maxDepth": 0,
+    "bagSizePercent": 100,
+    "bootstrap_mode": "weighted",
+    "rediscretize_msu_per_node": true,
+    "breakTiesRandomly": false,
+    "seed": 1,
+    "n_jobs": 1,
+    "debug": false,
+    "computeAttributeImportance": true
+  },
+  "cv_seed": 42,
+  "folds": 3,
+  "environment": {
+    "python": "3.10.19",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "processor": "x86_64",
+    "cpu_count": 16,
+    "rfmsu": "0.3.0.dev0",
+    "scikit_learn": "1.7.2",
+    "numba_available": true,
+    "dependencies": {
+      "numpy": "1.26.4",
+      "scipy": "1.15.2",
+      "pandas": "2.1.4",
+      "joblib": "1.6.0",
+      "numba": "0.64.0",
+      "matplotlib": "3.10.8"
+    },
+    "rfmsu_source_sha256": {
+      "__init__.py": "2ec4d812500cc3f70be888bcd5a0498780120feeb257ecb0b0868b7a8b7d8672",
+      "disc_utils.py": "9b70f46ddea1affa178012bb717873877906f18a2f3695fab083a99e9ff7e50c",
+      "mstat_utils.py": "191ff8762223603e00d11300b5482a4f4c2fbdffb14d107d544a46c26a15e00b",
+      "random_forest.py": "44ca39a858cd20d8c3c61ee9a2f90fa4082c2ca61a355a4619ad4e4652aec1c4",
+      "random_forest_msu.py": "831933731f4cd55b5915568e761cb13e807c5f8288dd9519f210a3f4ce724bc4",
+      "random_forest_msu_ld.py": "5d980b37825d41c42d437c743d84d0d3282893198c3395c178904f3923969841",
+      "random_tree.py": "8b9942d0df5bbd9ae62119c4127e6eeeb8eb52c49ff57357e2b698dcbdac5a65",
+      "random_tree_msu.py": "771c0d724484316ddba913d658c082c382ea1a9e7056be1c256509a30f4a872b",
+      "random_tree_msu_ld.py": "40b765cc9a341d63ce716fec8220076682da3a900b58cf8ef71ae68941709bd1",
+      "sklearn.py": "b7cfd44b87f3854584b05b9c28c1b0b195ccf73853bf64194870c265ffda7601",
+      "stat_utils.py": "20a54a2f17cc65ff2b82cc568c930e9bbbab6c5a7cdcdf6ef9138dce480a818f"
+    },
+    "runner_sha256": "876be43fc8cd63d5199b0e30a93f6c2f27ff389661e9c1a829f9cb156fae491d",
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "selected_datasets": [
+    "iris",
+    "wine",
+    "breast_cancer",
+    "xor_numeric",
+    "xor_categorical",
+    "conditional_numeric",
+    "conditional_categorical",
+    "synthetic_20",
+    "synthetic_100",
+    "synthetic_300"
+  ],
+  "runner_sha256": "da706adaf2f0788af5a7f55ddb3db15f23595b1597622187a64d4b6381c50e0c",
+  "protocol": "Paired sequential fits, alternating order; exact tree comparisons",
+  "datasets": {
+    "iris": {
+      "source": "scikit-learn",
+      "samples": 150,
+      "features": 4,
+      "candidate_features": 3,
+      "feature_type": "numeric"
+    },
+    "wine": {
+      "source": "scikit-learn",
+      "samples": 178,
+      "features": 13,
+      "candidate_features": 4,
+      "feature_type": "numeric"
+    },
+    "breast_cancer": {
+      "source": "scikit-learn",
+      "samples": 569,
+      "features": 30,
+      "candidate_features": 5,
+      "feature_type": "numeric"
+    },
+    "xor_numeric": {
+      "source": "example 06",
+      "data_seed": 42,
+      "signal_features": 2,
+      "noise_features": 4,
+      "samples": 200,
+      "features": 6,
+      "candidate_features": 3,
+      "feature_type": "numeric"
+    },
+    "xor_categorical": {
+      "source": "example 06",
+      "data_seed": 42,
+      "signal_features": 2,
+      "noise_features": 4,
+      "samples": 200,
+      "features": 6,
+      "candidate_features": 3,
+      "feature_type": "categorical"
+    },
+    "conditional_numeric": {
+      "source": "example 06",
+      "data_seed": 42,
+      "signal_features": 3,
+      "noise_features": 4,
+      "samples": 400,
+      "features": 7,
+      "candidate_features": 3,
+      "feature_type": "numeric"
+    },
+    "conditional_categorical": {
+      "source": "example 06",
+      "data_seed": 42,
+      "signal_features": 3,
+      "noise_features": 4,
+      "samples": 400,
+      "features": 7,
+      "candidate_features": 3,
+      "feature_type": "categorical"
+    },
+    "synthetic_20": {
+      "source": "example 08",
+      "data_seed": 42,
+      "signal_features": 10,
+      "noise_features": 10,
+      "samples": 150,
+      "features": 20,
+      "candidate_features": 5,
+      "feature_type": "numeric"
+    },
+    "synthetic_100": {
+      "source": "example 08",
+      "data_seed": 42,
+      "signal_features": 10,
+      "noise_features": 90,
+      "samples": 150,
+      "features": 100,
+      "candidate_features": 7,
+      "feature_type": "numeric"
+    },
+    "synthetic_300": {
+      "source": "example 08",
+      "data_seed": 42,
+      "signal_features": 10,
+      "noise_features": 290,
+      "samples": 150,
+      "features": 300,
+      "candidate_features": 9,
+      "feature_type": "numeric"
+    }
+  }
+}

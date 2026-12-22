@@ -29,6 +29,26 @@ documentation and estimator compatibility. It also introduces
 comparative benchmarks on four real high-dimensional datasets
 and fixes two edge cases while preserving the original MSU algorithm.
 
+## Experimental RFMSU-LD (0.3.0.dev0)
+
+This development candidate adds a separate classifier,
+`RandomForestMSULD`, using lazy (on-demand) local MSU discretization.
+The original RFMSU classifier and the 0.2.1 validation record are retained.
+
+```python
+from rfmsu.sklearn import RandomForestMSULD
+
+model = RandomForestMSULD(
+    numIterations=100, seed=1, bootstrap_mode="weighted",
+    rediscretize_msu_per_node=True,
+)
+model.fit(X_train, y_train)
+```
+
+See the [RFMSU-LD API notes](docs/api-reference.md#rfmsu-ld-experimental)
+and the [paired benchmark](examples/benchmark_lazy_discretization.py).
+Use a separate environment for experimental builds.
+
 ## Main features
 
 - Multivariate information-theoretic splitting criterion.
@@ -158,7 +178,7 @@ and implementation details may differ.
 
 ### Scientific example gallery
 
-RFMSU provides ten reproducible examples:
+RFMSU provides sixteen reproducible examples:
 
 | Example | Topic |
 |---------|-------|
@@ -175,10 +195,19 @@ RFMSU provides ten reproducible examples:
 | 11 | Predictive performance on real high-dimensional datasets |
 | 12 | Model complexity and feature usage on real high-dimensional datasets |
 | 13 | Computational efficiency on real high-dimensional datasets |
+| 14 | Predictive and structural equivalence of RFMSU and RFMSU-LD |
+| 15 | Training efficiency of RFMSU-LD |
+| 16 | Effect of dimensionality on lazy MSU discretization |
 
 The examples cover both practical usage and illustrative scientific
 experiments. They include automatically generated figures, execution
 outputs and downloadable Jupyter notebooks in the HTML documentation.
+
+The [RFMSU-LD paired benchmark](docs/lazy-discretization-benchmark.md)
+records exact predicted probabilities and checked tree state in all 30
+pairs on ten small and synthetic cases. The new gallery entries reproduce
+these archived development-candidate results without retraining. The
+real high-dimensional RFMSU-LD benchmark is pending.
 
 ## Validation and continuous integration
 
