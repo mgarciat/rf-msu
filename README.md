@@ -21,10 +21,13 @@ RFMSU aims to achieve a good trade-off between predictive performance
 and model complexity by building simpler models while maintaining
 high predictive power. The algorithm is available in Java (Weka) and Python.
 
-RFMSU **0.2.0** introduces a scikit-learn-compatible estimator
-interface while retaining the original native Python API. This release
-also extends the scientific examples, automated validation, documentation
-and software testing infrastructure.
+RFMSU 0.2.0 introduced a scikit-learn-compatible estimator
+interface while retaining the original native Python API.
+
+RFMSU **0.2.1** extends scientific validation, automated code coverage,
+documentation and estimator compatibility. It also introduces
+comparative benchmarks on four real high-dimensional datasets
+and fixes two edge cases while preserving the original MSU algorithm.
 
 ## Main features
 
@@ -46,17 +49,17 @@ RFMSU requires Python 3.10 or later.
 ### Native Python API
 
 ```bash
-python -m pip install "rfmsu>=0.2.0"
+python -m pip install "rfmsu>=0.2.1"
 ```
 
 ### Scikit-learn API
 
 ```bash
-python -m pip install "rfmsu[sklearn]>=0.2.0"
+python -m pip install "rfmsu[sklearn]>=0.2.1"
 ```
 
 The optional `sklearn` extra requires scikit-learn >= 1.7.2.
-The development CI matrix includes scikit-learn 1.7.2, 1.8.0
+The CI matrix includes scikit-learn 1.7.2, 1.8.0
 and 1.10.0. See the validation report for the tested environments.
 
 ### Installation from source
@@ -67,8 +70,8 @@ To install RFMSU from a local checkout of the source repository:
 python -m pip install ".[sklearn]"
 ```
 
-During release preparation, use the source checkout if version 0.2.0
-is not yet available on PyPI.
+To test unreleased changes, use the source checkout instead of
+the published PyPI distribution.
 
 The package is distributed through
 [PyPI](https://pypi.org/project/rfmsu/).
@@ -195,10 +198,10 @@ Local estimator validation results:
 | 1.8.0 | 305 | 301 | 4 | 0 | 0 |
 | 1.10.0 | 310 | 301 | 4 | 0 | 5 |
 
-The first two rows summarize earlier validation runs. The third row
-records validation of the development checkout following RFMSU 0.2.0,
-not the published 0.2.0 wheel. The expanded CI matrix revalidates
-all three environments.
+The scikit-learn 1.7.2 and 1.10.0 results were reproduced
+with the RFMSU 0.2.1 source checkout. The scikit-learn 1.8.0 row
+summarizes earlier validation. The CI matrix covers all three
+environments.
 
 The four expected failures concern exact equivalence between sample
 weights and repeated or removed observations under the original
