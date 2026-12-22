@@ -1,10 +1,11 @@
 # Validation report — RFMSU
 
-## Current development validation
+## RFMSU 0.2.1 source validation
 
-Validation performed on 21 December 2026 on the development branch
-following the published RFMSU 0.2.0 release. These changes have not
-yet been incorporated into a new PyPI release.
+Release-candidate validation performed on 22 December 2026
+using the RFMSU 0.2.1 source checkout. These measurements
+complement the earlier development and distribution validation
+following the RFMSU 0.2.0 release.
 
 ### Estimator compatibility
 
@@ -14,11 +15,10 @@ yet been incorporated into a new PyPI release.
 | 3.12.16 | 1.8.0 | 305 | 301 | 4 | 0 | 0 |
 | 3.12.16 | 1.10.0 | 310 | 301 | 4 | 0 | 5 |
 
-The first two rows summarize earlier validation runs.
-The third row records the new local validation after correcting
-all-zero sample-weight handling. The CI matrix has been extended
-to revalidate all three environments; the earlier local results do
-not by themselves establish that the updated matrix has passed.
+The first and third rows were reproduced locally with the
+RFMSU 0.2.1 source checkout. The second row summarizes earlier
+validation with scikit-learn 1.8.0. The CI matrix covers all
+three environments.
 
 The five skipped checks in scikit-learn 1.10.0 concern Array API
 validation when `SCIPY_ARRAY_API` is not configured. General Array API

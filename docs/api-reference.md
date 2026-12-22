@@ -1,4 +1,4 @@
-# Python API reference — RFMSU 0.2.0
+# Python API reference — RFMSU 0.2.1
 
 This reference documents the scikit-learn adapters, not the low-level
 native tree implementation. For native internals see the
@@ -114,9 +114,8 @@ Accepts all parameters of `TreeClassifier`, plus:
 - `feature_names`: optional sequence of n_features names for native reports.
   String DataFrame column names are forwarded by default.
 - `sample_weight`: None or a one-dimensional array of finite,
-  non-negative weights of length n_samples. In the development
-  checkout following version 0.2.0, at least one weight must
-  be positive. An all-zero vector raises `ValueError` in the
+  non-negative weights of length n_samples. Since version 0.2.1,
+  at least one weight must be positive. An all-zero vector raises `ValueError` in the
   scikit-learn adapters.
 
 The adapters do not support sparse matrices or nonfinite features.

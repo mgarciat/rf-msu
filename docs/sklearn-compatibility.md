@@ -5,12 +5,10 @@
 RFMSU 0.2.0 introduced a separate `rfmsu.sklearn` module based on
 composition. The native interfaces remain available.
 
-This guide also describes the unreleased development branch following
-0.2.0. It adds a native conventional RandomForest fallback for unseen
-categorical values and rejects all-zero weights at the adapter boundary,
-without changing the original MSU criterion, split selection or bootstrap
-algorithm. The new validation results do not refer to an updated PyPI
-distribution.
+RFMSU 0.2.1 adds a native conventional RandomForest fallback for
+unseen categorical values and rejects all-zero weights at the adapter
+boundary, without changing the original MSU criterion, split selection
+or bootstrap algorithm.
 
 | Native API | Scikit-learn API |
 | --- | --- |
@@ -108,7 +106,7 @@ Install the published Python package with the optional compatibility
 interface:
 
 ```bash
-python -m pip install "rfmsu[sklearn]>=0.2.0"
+python -m pip install "rfmsu[sklearn]>=0.2.1"
 ```
 
 For validation of the current development checkout, use a separate
@@ -126,7 +124,7 @@ the Jupyter kernel if an older RFMSU module has already been imported:
 
 ```python
 import sys
-sys.path.insert(0, "/path/to/rfmsu-0.2.0/src")
+sys.path.insert(0, "/path/to/rfmsu-0.2.1/src")
 import rfmsu
 print(rfmsu.__version__, rfmsu.__file__)
 from rfmsu import RFMSUClassifier
@@ -183,8 +181,8 @@ and [example gallery](examples.md) for executable examples.
   review. The maintainers of scikit-learn-contrib decide whether these
   documented exceptions are acceptable.
 - Do not claim acceptance or membership until the project has been
-  reviewed. RFMSU 0.2.0 has been published on PyPI and GitHub; the
-  development changes described here are not a new PyPI release.
+  reviewed. This guide describes RFMSU 0.2.1; publication does
+  not imply acceptance into scikit-learn-contrib.
 
 Official project criteria and procedure:
 [scikit-learn-contrib workflow](https://github.com/scikit-learn-contrib/scikit-learn-contrib/blob/master/workflow.md).

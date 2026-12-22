@@ -4,6 +4,8 @@ All notable changes to RFMSU will be documented in this file.
 
 ## [Unreleased]
 
+## [0.2.1]
+
 ### Added
 
 - Unit, analytical and independent-reference tests for the bivariate
@@ -24,6 +26,18 @@ All notable changes to RFMSU will be documented in this file.
 - Added 32 regression and scientific tests for the conventional
   random forest and MSU tree, increasing the local suite to 556
   tests and statement coverage to 94.04% without classifier changes.
+
+- Reproducible benchmarks on four real high-dimensional datasets:
+  Leukemia, Ovarian, Breast Cancer (Chin), and Crohn (Burczynski).
+- Comparative evaluation against scikit-learn Random Forest and
+  Weka-inspired Random Forest in terms of predictive performance,
+  model complexity, feature usage, and computational efficiency.
+- Three additional executable Sphinx-Gallery examples, extending
+  the gallery from 10 to 13 examples.
+- Archived benchmark results and experimental metadata, including
+  estimator parameters, environment versions, and SHA256 fingerprints.
+- Scientific documentation reproducing the benchmark figures without
+  repeating computationally expensive model training.
 
 ### Fixed
 
