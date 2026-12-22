@@ -1,0 +1,333 @@
+{
+  "protocol": "Matched stratified CV; no external feature selection",
+  "trees": 100,
+  "folds": 3,
+  "seed": 1,
+  "cv_seed": 42,
+  "jobs": 1,
+  "model_parameters": {
+    "leukemia": {
+      "RF (scikit-learn)": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "entropy",
+        "max_depth": null,
+        "max_features": 13,
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 100,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 1,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "RF (Weka-inspired)": {
+        "bagSizePercent": 100,
+        "breakTiesRandomly": false,
+        "calcOutOfBag": false,
+        "computeAttributeImportance": false,
+        "debug": false,
+        "kValue": 0,
+        "majority_vote": false,
+        "maxDepth": 0,
+        "minNum": 1.0,
+        "n_jobs": 1,
+        "numIterations": 100,
+        "parallel_backend": "loky",
+        "random_state": null,
+        "seed": 1
+      },
+      "RFMSU": {
+        "bagSizePercent": 100,
+        "bootstrap_mode": "weighted",
+        "breakTiesRandomly": false,
+        "calcOutOfBag": false,
+        "computeAttributeImportance": false,
+        "debug": false,
+        "discretization_n_jobs": -1,
+        "kValue": 0,
+        "majority_vote": false,
+        "maxDepth": 0,
+        "minNum": 1.0,
+        "n_jobs": 1,
+        "numIterations": 100,
+        "parallel_backend": "loky",
+        "random_state": null,
+        "rediscretize_msu_per_node": true,
+        "seed": 1,
+        "use_joblib_discretization": false
+      }
+    },
+    "ovarian": {
+      "RF (scikit-learn)": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "entropy",
+        "max_depth": null,
+        "max_features": 14,
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 100,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 1,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "RF (Weka-inspired)": {
+        "bagSizePercent": 100,
+        "breakTiesRandomly": false,
+        "calcOutOfBag": false,
+        "computeAttributeImportance": false,
+        "debug": false,
+        "kValue": 0,
+        "majority_vote": false,
+        "maxDepth": 0,
+        "minNum": 1.0,
+        "n_jobs": 1,
+        "numIterations": 100,
+        "parallel_backend": "loky",
+        "random_state": null,
+        "seed": 1
+      },
+      "RFMSU": {
+        "bagSizePercent": 100,
+        "bootstrap_mode": "weighted",
+        "breakTiesRandomly": false,
+        "calcOutOfBag": false,
+        "computeAttributeImportance": false,
+        "debug": false,
+        "discretization_n_jobs": -1,
+        "kValue": 0,
+        "majority_vote": false,
+        "maxDepth": 0,
+        "minNum": 1.0,
+        "n_jobs": 1,
+        "numIterations": 100,
+        "parallel_backend": "loky",
+        "random_state": null,
+        "rediscretize_msu_per_node": true,
+        "seed": 1,
+        "use_joblib_discretization": false
+      }
+    },
+    "breast_cancer_chin": {
+      "RF (scikit-learn)": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "entropy",
+        "max_depth": null,
+        "max_features": 15,
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 100,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 1,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "RF (Weka-inspired)": {
+        "bagSizePercent": 100,
+        "breakTiesRandomly": false,
+        "calcOutOfBag": false,
+        "computeAttributeImportance": false,
+        "debug": false,
+        "kValue": 0,
+        "majority_vote": false,
+        "maxDepth": 0,
+        "minNum": 1.0,
+        "n_jobs": 1,
+        "numIterations": 100,
+        "parallel_backend": "loky",
+        "random_state": null,
+        "seed": 1
+      },
+      "RFMSU": {
+        "bagSizePercent": 100,
+        "bootstrap_mode": "weighted",
+        "breakTiesRandomly": false,
+        "calcOutOfBag": false,
+        "computeAttributeImportance": false,
+        "debug": false,
+        "discretization_n_jobs": -1,
+        "kValue": 0,
+        "majority_vote": false,
+        "maxDepth": 0,
+        "minNum": 1.0,
+        "n_jobs": 1,
+        "numIterations": 100,
+        "parallel_backend": "loky",
+        "random_state": null,
+        "rediscretize_msu_per_node": true,
+        "seed": 1,
+        "use_joblib_discretization": false
+      }
+    },
+    "crohn_burczynski": {
+      "RF (scikit-learn)": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "entropy",
+        "max_depth": null,
+        "max_features": 15,
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 100,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 1,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "RF (Weka-inspired)": {
+        "bagSizePercent": 100,
+        "breakTiesRandomly": false,
+        "calcOutOfBag": false,
+        "computeAttributeImportance": false,
+        "debug": false,
+        "kValue": 0,
+        "majority_vote": false,
+        "maxDepth": 0,
+        "minNum": 1.0,
+        "n_jobs": 1,
+        "numIterations": 100,
+        "parallel_backend": "loky",
+        "random_state": null,
+        "seed": 1
+      },
+      "RFMSU": {
+        "bagSizePercent": 100,
+        "bootstrap_mode": "weighted",
+        "breakTiesRandomly": false,
+        "calcOutOfBag": false,
+        "computeAttributeImportance": false,
+        "debug": false,
+        "discretization_n_jobs": -1,
+        "kValue": 0,
+        "majority_vote": false,
+        "maxDepth": 0,
+        "minNum": 1.0,
+        "n_jobs": 1,
+        "numIterations": 100,
+        "parallel_backend": "loky",
+        "random_state": null,
+        "rediscretize_msu_per_node": true,
+        "seed": 1,
+        "use_joblib_discretization": false
+      }
+    }
+  },
+  "datasets": {
+    "leukemia": {
+      "file": "Leukemia.arff",
+      "sha256": "c47a6983ce107c067485bc28c4a679a0176eb251a5d1340bb9577b44367a6cb0",
+      "samples": 72,
+      "features": 7129,
+      "classes": {
+        "ALL": 47,
+        "AML": 25
+      },
+      "candidate_features": 13
+    },
+    "ovarian": {
+      "file": "Ovarian.arff",
+      "sha256": "277c8ffb77c7366fe15ea51f89879cd1efcaa9dedc13d0ae12ec743f39936858",
+      "samples": 253,
+      "features": 15154,
+      "classes": {
+        "Cancer": 162,
+        "Normal": 91
+      },
+      "candidate_features": 14
+    },
+    "breast_cancer_chin": {
+      "file": "breast_cancer_chin.arff",
+      "sha256": "f0d3ad7a82525e4fa5e6ab71de3b9a122e1b79defc9503622f9a8bdf766be8c4",
+      "samples": 118,
+      "features": 22215,
+      "classes": {
+        "negative": 43,
+        "positive": 75
+      },
+      "candidate_features": 15
+    },
+    "crohn_burczynski": {
+      "file": "crohn_burczynski.arff",
+      "sha256": "308289f09737d17c858fbda38002a8e8ca1f6ef6c00f1d6220ab6a473db57f6f",
+      "samples": 127,
+      "features": 22283,
+      "classes": {
+        "Crohns disease": 59,
+        "normal": 42,
+        "ulcerative colitis": 26
+      },
+      "candidate_features": 15
+    }
+  },
+  "selected_datasets": [
+    "leukemia",
+    "ovarian",
+    "breast_cancer_chin",
+    "crohn_burczynski"
+  ],
+  "environment": {
+    "python": "3.10.19",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "processor": "x86_64",
+    "cpu_count": 16,
+    "rfmsu": "0.2.0",
+    "scikit_learn": "1.7.2",
+    "numba_available": true,
+    "dependencies": {
+      "numpy": "1.26.4",
+      "scipy": "1.15.2",
+      "pandas": "2.1.4",
+      "joblib": "1.6.0",
+      "numba": "0.64.0",
+      "matplotlib": "3.10.8"
+    },
+    "rfmsu_source_sha256": {
+      "__init__.py": "2a96ccaa04e903ad621b0d6631d4fae4ab93fb1cee91e57a297658461ce82cf6",
+      "disc_utils.py": "9b70f46ddea1affa178012bb717873877906f18a2f3695fab083a99e9ff7e50c",
+      "mstat_utils.py": "191ff8762223603e00d11300b5482a4f4c2fbdffb14d107d544a46c26a15e00b",
+      "random_forest.py": "44ca39a858cd20d8c3c61ee9a2f90fa4082c2ca61a355a4619ad4e4652aec1c4",
+      "random_forest_msu.py": "98b21d08874b3893f7514003d748419b8a83b324e65a2bda0a284f09e08a9602",
+      "random_tree.py": "8b9942d0df5bbd9ae62119c4127e6eeeb8eb52c49ff57357e2b698dcbdac5a65",
+      "random_tree_msu.py": "320cd58606faf5c701ab6dd67554df701067d7b9e289a90e4303d24ca8108fa4",
+      "sklearn.py": "430f1532294ff6a7cf4e983a3c05febbebb7e0b4aef2d07ae0348eab4159ab51",
+      "stat_utils.py": "20a54a2f17cc65ff2b82cc568c930e9bbbab6c5a7cdcdf6ef9138dce480a818f"
+    },
+    "runner_sha256": "876be43fc8cd63d5199b0e30a93f6c2f27ff389661e9c1a829f9cb156fae491d",
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  }
+}

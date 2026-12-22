@@ -102,4 +102,5 @@ manual. They are distinct from the self-contained examples here.
 :maxdepth: 2
 
 auto_examples/index
+real-high-dimensional-benchmark
 ```
