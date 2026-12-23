@@ -1,0 +1,66 @@
+name: Optimized RFMSU Cython validation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compiled:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - python: "3.10"
+            sklearn: "1.7.2"
+          - python: "3.12"
+            sklearn: "1.8.0"
+          - python: "3.12"
+            sklearn: "1.10.0"
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install package and optional compiler dependencies
+        run: |
+          python -m pip install ".[test,cython]" "scikit-learn==${{ matrix.sklearn }}"
+          python -m pip check
+      - name: Build and verify extension
+        run: |
+          python -m rfmsu.build_opt_kernels
+          python -c "from rfmsu import CYTHON_AVAILABLE; assert CYTHON_AVAILABLE"
+      - name: Exact equivalence and compiled kernel tests
+        run: |
+          python -m pytest -v tests/test_rfmsuopt.py tests/test_rfmsuopt_cython.py tests/test_optimized_integration.py --junitxml=optimized-tests.xml
+      - name: Paired performance benchmark (smoke test)
+        run: |
+          python examples/benchmark_optimized_variants.py \
+            --dataset iris --dataset synthetic100 --trees 2 --folds 2 --k 3 \
+            --output optimized-benchmark/fold_results.csv
+      - name: Estimator API checks (compiled variants)
+        run: |
+          python scripts/check_sklearn.py \
+            --case RandomForestMSUOPTCY_sample \
+            --case RandomForestMSUOPTCY_weighted \
+            --case TreeClassifierMSUOPTCY \
+            --case RandomForestMSUOPTCYFast_sample \
+            --case RandomForestMSUOPTCYFast_weighted \
+            --case TreeClassifierMSUOPTCYFast \
+            --json compiled-estimator-checks.json
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: optimized-py${{ matrix.python }}-sklearn${{ matrix.sklearn }}
+          path: |
+            optimized-tests.xml
+            compiled-estimator-checks.json
+            optimized-benchmark/

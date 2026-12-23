@@ -2,6 +2,24 @@
 
 All notable changes to RFMSU will be documented in this file.
 
+## [Unreleased]
+
+### Added
+
+- Experimental separate RFMSU-OPT, RFMSU-OPT-CY and RFMSU-OPT-CY-Fast
+  forests, individual trees and scikit-learn adapters.
+- Optional Cython build command, source kernels and a compiled CI workflow.
+- Exact paired equivalence tests and reproducible performance benchmarks
+  against RFMSU-LD and the original RFMSU algorithm.
+- Gallery examples 20–21 and archived high-dimensional pilot evidence.
+
+### Compatibility
+
+- RFMSU and RFMSU-LD remain unchanged; Cython is never required for them.
+- CY keeps the original entropy calculation, whereas CY-Fast additionally
+  computes conditional split entropy in C. Its near-tie guard is a
+  heuristic; exact equivalence is tested, not guaranteed for all inputs.
+
 ## [0.3.0]
 
 ### Added

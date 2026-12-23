@@ -17,9 +17,15 @@ from rfmsu.sklearn import (
     RandomForest,
     RandomForestMSU,
     RandomForestMSULD,
+    RandomForestMSUOPT,
+    RandomForestMSUOPTCY,
+    RandomForestMSUOPTCYFast,
     TreeClassifier,
     TreeClassifierMSU,
     TreeClassifierMSULD,
+    TreeClassifierMSUOPT,
+    TreeClassifierMSUOPTCY,
+    TreeClassifierMSUOPTCYFast,
 )
 
 CHECK = "check_sample_weight_equivalence_on_dense_data"
@@ -56,21 +62,42 @@ CASES = {
 }
 
 
+for forest, tree in (
+    (RandomForestMSUOPT, TreeClassifierMSUOPT),
+    (RandomForestMSUOPTCY, TreeClassifierMSUOPTCY),
+    (RandomForestMSUOPTCYFast, TreeClassifierMSUOPTCYFast),
+):
+    for mode in ("sample", "weighted"):
+        CASES[f"{forest.__name__}_{mode}"] = (
+            forest(bootstrap_mode=mode),
+            {CHECK: BOOTSTRAP_REASON + " " + MSU_REASON},
+        )
+    CASES[tree.__name__] = (tree(), {CHECK: MSU_REASON})
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", choices=CASES, action="append")
     parser.add_argument("--json", type=Path, help="write the complete result as JSON")
     args = parser.parse_args()
+    unavailable = [
+        name for name in CASES if "OPTCY" in name and not rfmsu.CYTHON_AVAILABLE
+    ]
+    if args.case and any(name in unavailable for name in args.case):
+        parser.error("Build the Cython extension before requesting an OPTCY case")
+    selected = args.case or [name for name in CASES if name not in unavailable]
     report = {
         "python": platform.python_version(),
         "sklearn": sklearn.__version__,
         "numpy": np.__version__,
         "rfmsu": rfmsu.__version__,
+        "cython_available": rfmsu.CYTHON_AVAILABLE,
+        "unavailable_cases": unavailable,
         "cases": {},
     }
     print({k: v for k, v in report.items() if k != "cases"}, flush=True)
     failed = False
-    for name in args.case or CASES:
+    for name in selected:
         model, expected_failures = CASES[name]
         results = check_estimator(
             model,

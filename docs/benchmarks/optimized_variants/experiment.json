@@ -1,0 +1,39 @@
+{
+  "rfmsu": "0.4.0.dev0",
+  "source": "Development source checkout: src/rfmsu/__init__.py",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "numpy": "2.3.5",
+  "sklearn": "1.8.0",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cython_available": true,
+  "parameters": {
+    "arff": "Leukemia.arff",
+    "dataset": null,
+    "bootstrap": "sample",
+    "global_discretization": false,
+    "trees": 10,
+    "folds": 3,
+    "k": 13,
+    "max_depth": 4,
+    "seed": 42,
+    "data_seed": 20261222,
+    "repeat": 1,
+    "output": "fold_results.csv"
+  },
+  "datasets": [
+    "leukemia",
+    "synthetic100",
+    "synthetic500"
+  ],
+  "dataset_sha256": "c47a6983ce107c067485bc28c4a679a0176eb251a5d1340bb9577b44367a6cb0",
+  "cython": "3.3.2",
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "thread_environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "date": "2026-12-23",
+  "notes": "Paths normalized for publication. Timings are wall-clock measurements in a shared computing environment. No external dataset is included."
+}

@@ -60,3 +60,17 @@ Install the published RFMSU Python distribution with scikit-learn support:
 python -m pip install "rfmsu[sklearn]>=0.3.0"
 ```
 
+
+## Optional compiled RFMSU optimizations (development source)
+
+Install and build the optional kernels in the active environment:
+
+```bash
+python -m pip install ".[sklearn,cython]"
+python -m rfmsu.build_opt_kernels
+python -c "from rfmsu import CYTHON_AVAILABLE; assert CYTHON_AVAILABLE"
+```
+
+Install a C compiler and matching Python development headers first.
+No compiler is needed for the native RFMSU, LD or OPT variants.
+See {doc}`optimized-variants` for the full guide.

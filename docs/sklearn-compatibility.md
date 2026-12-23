@@ -19,6 +19,12 @@ forest and tree adapters; the original estimators remain available.
 | `rfmsu.TreeClassifierMSU` | `rfmsu.sklearn.TreeClassifierMSU` |
 | `rfmsu.RandomForestMSULD` | `rfmsu.sklearn.RandomForestMSULD` (also `rfmsu.RFMSULDClassifier`) |
 | `rfmsu.TreeClassifierMSULD` | `rfmsu.sklearn.TreeClassifierMSULD` |
+| `rfmsu.RandomForestMSUOPT` | `rfmsu.sklearn.RandomForestMSUOPT` |
+| `rfmsu.RandomForestMSUOPTCY` | `rfmsu.sklearn.RandomForestMSUOPTCY` |
+| `rfmsu.RandomForestMSUOPTCYFast` | `rfmsu.sklearn.RandomForestMSUOPTCYFast` |
+| `rfmsu.TreeClassifierMSUOPT` | `rfmsu.sklearn.TreeClassifierMSUOPT` |
+| `rfmsu.TreeClassifierMSUOPTCY` | `rfmsu.sklearn.TreeClassifierMSUOPTCY` |
+| `rfmsu.TreeClassifierMSUOPTCYFast` | `rfmsu.sklearn.TreeClassifierMSUOPTCYFast` |
 
 The new classes derive from `ClassifierMixin` and `BaseEstimator`, use
 explicit constructor parameters, defer validation and model construction
@@ -98,7 +104,11 @@ fully weight-aware MSU selection remains a separate development task.
 
 The test runner executes the equivalence check and records it as an
 expected failure for seven affected RFMSU 0.3.0 configurations (including
-three LD configurations). Expected failures are not passes. In the archived
+three LD configurations). The 0.4.0.dev0 runner additionally registers
+three OPT and six compiled CY/CY-Fast configurations with the same
+documented limitation. When the extension is not built, the six CY cases
+are explicitly listed as unavailable, not counted as passes. Compiled
+CI runs them separately. Expected failures are not passes. In the archived
 RFMSU 0.2.1 / scikit-learn 1.10.0 run, five Array API checks were
 also skipped because `SCIPY_ARRAY_API` was not configured; general
 Array API support is not claimed. See the [validation report](validation-report.md)

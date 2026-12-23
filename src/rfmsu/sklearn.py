@@ -23,9 +23,22 @@ from .random_tree import TreeClassifier as _NativeTree
 from .random_tree_msu import TreeClassifierMSU as _NativeTreeMSU
 from .random_tree_msu_ld import TreeClassifierMSULD as _NativeTreeMSULD
 
+from .random_forest_msu_opt import RandomForestMSUOPT as _NativeForestMSUOPT
+from .random_forest_msu_opt_cy import RandomForestMSUOPTCY as _NativeForestMSUOPTCY
+from .random_forest_msu_opt_cy import (
+    RandomForestMSUOPTCYFast as _NativeForestMSUOPTCYFast,
+)
+from .random_tree_msu_opt import TreeClassifierMSUOPT as _NativeTreeMSUOPT
+from .random_tree_msu_opt_cy import TreeClassifierMSUOPTCY as _NativeTreeMSUOPTCY
+from .random_tree_msu_opt_cy import (
+    TreeClassifierMSUOPTCYFast as _NativeTreeMSUOPTCYFast,
+)
+
 __all__ = [
     "RandomForest", "RandomForestMSU", "RandomForestMSULD",
     "TreeClassifier", "TreeClassifierMSU", "TreeClassifierMSULD",
+    "RandomForestMSUOPT", "RandomForestMSUOPTCY", "RandomForestMSUOPTCYFast",
+    "TreeClassifierMSUOPT", "TreeClassifierMSUOPTCY", "TreeClassifierMSUOPTCYFast",
 ]
 
 
@@ -330,3 +343,41 @@ class TreeClassifierMSULD(TreeClassifierMSU):
     """Scikit-learn interface to a random MSU tree with lazy discretization."""
 
     _native_class = _NativeTreeMSULD
+
+
+class RandomForestMSUOPT(RandomForestMSULD):
+    """Cached marginal entropies and column-only sorting."""
+
+    _native_class = _NativeForestMSUOPT
+
+
+class RandomForestMSUOPTCY(RandomForestMSUOPT):
+    """Cython kernels retaining the original entropy calculations."""
+
+    _native_class = _NativeForestMSUOPTCY
+    cython_available = _NativeForestMSUOPTCY.cython_available
+
+
+class RandomForestMSUOPTCYFast(RandomForestMSUOPTCY):
+    """Cython kernels with optional fast split entropy."""
+
+    _native_class = _NativeForestMSUOPTCYFast
+
+
+class TreeClassifierMSUOPT(TreeClassifierMSULD):
+    """Cached marginal entropies and column-only sorting."""
+
+    _native_class = _NativeTreeMSUOPT
+
+
+class TreeClassifierMSUOPTCY(TreeClassifierMSUOPT):
+    """Cython kernels retaining the original entropy calculations."""
+
+    _native_class = _NativeTreeMSUOPTCY
+    cython_available = _NativeTreeMSUOPTCY.cython_available
+
+
+class TreeClassifierMSUOPTCYFast(TreeClassifierMSUOPTCY):
+    """Cython kernels with optional fast split entropy."""
+
+    _native_class = _NativeTreeMSUOPTCYFast

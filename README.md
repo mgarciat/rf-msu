@@ -49,6 +49,43 @@ See the [RFMSU-LD API notes](https://mgarciat.github.io/rf-msu/api-reference.htm
 and the [paired benchmark](https://github.com/mgarciat/rf-msu/blob/main/examples/benchmark_lazy_discretization.py).
 RFMSU-LD is optional; the original RFMSU remains available unchanged in its algorithm.
 
+## Experimental optimized RFMSU variants (0.4.0.dev0)
+
+The development source adds three separate variants of RFMSU-LD.
+The original RFMSU and RFMSU-LD classifiers are unchanged.
+
+| Variant | Optimization |
+|---|---|
+| RFMSU-OPT | Node-local marginal entropy caching and column-only sorting |
+| RFMSU-OPT-CY | Compiled counting and numeric split loops; original NumPy entropy |
+| RFMSU-OPT-CY-Fast | Compiled split conditional entropy with near-tie reference fallback |
+
+```python
+from rfmsu.sklearn import RandomForestMSUOPT
+
+model = RandomForestMSUOPT(numIterations=100, random_state=42, n_jobs=1)
+model.fit(X_train, y_train)
+```
+
+OPT requires no new dependency. Both CY variants require the optional
+compiled extension. From this development checkout:
+
+```bash
+python -m pip install ".[test,cython]"
+python -m rfmsu.build_opt_kernels
+python -c "from rfmsu import CYTHON_AVAILABLE; assert CYTHON_AVAILABLE"
+```
+
+A C compiler and Python development headers are required for that
+optional build. Start a fresh Python process afterwards. The CY variants
+raise an informative error if the extension is missing. They never
+silently report Python fallback timings.
+
+See the [optimized variants guide](docs/optimized-variants.md) for
+benchmark results, reproduction commands and numerical limitations.
+The fast mode's near-tie check is a heuristic, not a proof of
+bitwise equivalence on arbitrary floating-point inputs.
+
 ## Main features
 
 - Multivariate information-theoretic splitting criterion.
@@ -58,7 +95,7 @@ RFMSU-LD is optional; the original RFMSU remains available unchanged in its algo
 - Local and global MSU discretization.
 - Two RFMSU bootstrap representations: explicit sampling and weighting.
 - Optional observation weights, out-of-bag evaluation, and parallel execution.
-- Scikit-learn adapters for six classifiers, including Pipeline,
+- Scikit-learn adapters for twelve classifiers in the development source, including Pipeline,
   cross-validation, and GridSearchCV support.
 - Original Java/Weka implementation and native Python API retained.
 
@@ -117,7 +154,7 @@ predictions = model.predict(X_test)
 print(accuracy_score(y_test, predictions))
 ```
 
-The six available scikit-learn estimators are:
+The scikit-learn estimators in the development source are:
 
 | Classifier | Native import | Scikit-learn import |
 |-----------|---------------|---------------------|
@@ -127,10 +164,17 @@ The six available scikit-learn estimators are:
 | TreeClassifierMSU | `rfmsu.TreeClassifierMSU` | `rfmsu.sklearn.TreeClassifierMSU` |
 | RandomForestMSULD | `rfmsu.RandomForestMSULD` | `rfmsu.sklearn.RandomForestMSULD` |
 | TreeClassifierMSULD | `rfmsu.TreeClassifierMSULD` | `rfmsu.sklearn.TreeClassifierMSULD` |
+| RandomForestMSUOPT | `rfmsu.RandomForestMSUOPT` | `rfmsu.sklearn.RandomForestMSUOPT` |
+| RandomForestMSUOPTCY | `rfmsu.RandomForestMSUOPTCY` | `rfmsu.sklearn.RandomForestMSUOPTCY` |
+| RandomForestMSUOPTCYFast | `rfmsu.RandomForestMSUOPTCYFast` | `rfmsu.sklearn.RandomForestMSUOPTCYFast` |
+| TreeClassifierMSUOPT | `rfmsu.TreeClassifierMSUOPT` | `rfmsu.sklearn.TreeClassifierMSUOPT` |
+| TreeClassifierMSUOPTCY | `rfmsu.TreeClassifierMSUOPTCY` | `rfmsu.sklearn.TreeClassifierMSUOPTCY` |
+| TreeClassifierMSUOPTCYFast | `rfmsu.TreeClassifierMSUOPTCYFast` | `rfmsu.sklearn.TreeClassifierMSUOPTCYFast` |
 
 `rfmsu.RFMSUClassifier` is an alias for
 `rfmsu.sklearn.RandomForestMSU`; `rfmsu.RFMSULDClassifier` is an alias for
-`rfmsu.sklearn.RandomForestMSULD`. The adapters use dense, finite numerical
+`rfmsu.sklearn.RandomForestMSULD`. The optimized aliases are `RFMSUOPTClassifier`, `RFMSUOPTCYClassifier`
+and `RFMSUOPTCYFastClassifier`. The adapters use dense, finite numerical
 predictors and classification targets. For textual categorical data or
 the original missing-value handling, use the native interface, or apply
 suitable preprocessing before using the scikit-learn interface.
@@ -181,7 +225,7 @@ and implementation details may differ.
 
 ### Scientific example gallery
 
-RFMSU provides nineteen reproducible examples:
+The development source provides twenty-one reproducible examples:
 
 | Example | Topic |
 |---------|-------|
@@ -204,6 +248,8 @@ RFMSU provides nineteen reproducible examples:
 | 17 | Predictive and structural equivalence on real high-dimensional data |
 | 18 | Computational efficiency of RFMSU-LD on real datasets |
 | 19 | Lazy discretization across synthetic and real datasets |
+| 20 | Using the optimized RFMSU variants and checking equivalence |
+| 21 | Measured performance of the optimized variants |
 
 The examples cover both practical usage and illustrative scientific
 experiments. They include automatically generated figures, execution
@@ -275,6 +321,7 @@ The continuous integration infrastructure includes:
 - Unit, scientific and software integration tests with line and
   branch coverage.
 - Automated estimator compatibility checks.
+- Independent compiled Cython equivalence and estimator-check workflow.
 - Sequential and parallel training reproducibility.
 - Code quality validation using Ruff.
 - Sphinx documentation builds.

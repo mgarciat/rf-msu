@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rfmsu"
-version = "0.3.0"
+version = "0.4.0.dev0"
 
 description = "Weka-inspired Random Forest with Multivariate Symmetrical Uncertainty"
 
@@ -29,6 +29,7 @@ Documentation = "https://mgarciat.github.io/rf-msu/"
 "Scientific Paper" = "https://doi.org/10.1016/j.patcog.2025.111939"
 
 [project.optional-dependencies]
+cython = ["Cython>=3.0,<4", "setuptools>=77.0.3"]
 fast = ["numba>=0.57", "polars>=2.0"]
 sklearn = ["scikit-learn>=1.7.2"]
 test = [
@@ -40,3 +41,6 @@ test = [
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+rfmsu = ["*.pyx"]
