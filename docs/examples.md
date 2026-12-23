@@ -108,6 +108,15 @@ Examples 17–19 extend the comparison to four real datasets and contrast
 their measured reductions with the matched synthetic series. See the
 {doc}`real high-dimensional RFMSU-LD benchmark <lazy-discretization-real-benchmark>`.
 
+## Optimized RFMSU variants
+
+Example 20 shows how to import the optimized classifiers, fit with
+identical parameters and compare exact predictions. Example 21 plots
+archived performance measurements; it requires neither private
+data nor a compiler during documentation builds.
+
+See {doc}`optimized-variants` for the optional build and paired benchmark.
+
 ## Additional material
 
 The [historical technical manual](https://github.com/mgarciat/rf-msu/blob/main/manual/manual-0.1.2.pdf) contains
@@ -125,4 +134,5 @@ auto_examples/index
 real-high-dimensional-benchmark
 lazy-discretization-benchmark
 lazy-discretization-real-benchmark
+optimized-variants
 ```

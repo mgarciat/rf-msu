@@ -16,3 +16,6 @@ include docs/requirements.txt
 prune docs/auto_examples
 prune docs/_build
 recursive-include docs/benchmarks *.csv
+
+recursive-include src/rfmsu *.pyx
+include .github/workflows/cython-validation.yml

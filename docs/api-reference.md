@@ -1,4 +1,4 @@
-# Python API reference — RFMSU 0.3.0
+# Python API reference — RFMSU 0.4.0.dev0
 
 This reference documents the scikit-learn adapters, not the low-level
 native tree implementation. For native internals see the
@@ -194,3 +194,29 @@ It does not correct the known exact sample-weight equivalence limitation.
 Run `examples/benchmark_lazy_discretization.py --help` for controlled
 comparisons. The variant targets lower training costs, particularly in
 high-dimensional problems; no unconditional speedup is claimed.
+
+## RFMSU-OPT, RFMSU-OPT-CY and RFMSU-OPT-CY-Fast (experimental)
+
+| Native and adapter class | Description |
+|---|---|
+| `RandomForestMSUOPT` | LD plus marginal entropy caching and column-only sorting. |
+| `RandomForestMSUOPTCY` | OPT with compiled numeric loops and joint row counting. |
+| `RandomForestMSUOPTCYFast` | CY with compiled split conditional entropy and near-tie fallback. |
+| `TreeClassifierMSUOPT` | Individual OPT tree. |
+| `TreeClassifierMSUOPTCY` | Individual CY tree. |
+| `TreeClassifierMSUOPTCYFast` | Individual CY-Fast tree. |
+
+All variants inherit the corresponding RFMSU-LD parameters, fitting and
+prediction methods. They preserve class label order and native reporting.
+Use the same names in `rfmsu` (native) and `rfmsu.sklearn` (adapters).
+
+The top-level aliases `RFMSUOPTClassifier`, `RFMSUOPTCYClassifier` and
+`RFMSUOPTCYFastClassifier` select the respective forest adapters.
+
+Both CY classifiers require a built extension for fitting; consult
+`rfmsu.CYTHON_AVAILABLE` or the class attribute `cython_available`.
+A saved compiled model can use the native prediction path, but the
+extension is needed for renewed training. The global discretization path
+uses the original MSU scoring rather than the node-local entropy cache.
+
+See {doc}`optimized-variants` for installation, benchmarks and limitations.
