@@ -2,7 +2,7 @@
 
 All notable changes to RFMSU will be documented in this file.
 
-## [Unreleased]
+## [0.3.0]
 
 ### Added
 
@@ -16,7 +16,6 @@ All notable changes to RFMSU will be documented in this file.
   cases (100 trees, three folds), with all 30 pairs matching exactly.
 - Added three gallery entries reproducing the recorded predictive,
   structural, timing and discretization results without new training.
-
 - Archived the real high-dimensional paired RFMSU/RFMSU-LD benchmark
   (four datasets, 12 exactly matching pairs); added examples 17–19.
 - Documented RFMSU 0.3.0.dev0 local validation: 566 passing tests,

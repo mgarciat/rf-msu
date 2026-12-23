@@ -10,7 +10,7 @@ from .random_tree_msu import TreeClassifierMSU, TreeMSU
 from .random_tree_msu_ld import TreeClassifierMSULD, TreeMSULD
 from .random_tree import TreeClassifier, Tree
 
-__version__ = "0.3.0.dev0"
+__version__ = "0.3.0"
 __all__ = [
     "RandomForestMSU",
     "RandomForestMSULD",

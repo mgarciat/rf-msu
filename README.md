@@ -29,9 +29,9 @@ documentation and estimator compatibility. It also introduces
 comparative benchmarks on four real high-dimensional datasets
 and fixes two edge cases while preserving the original MSU algorithm.
 
-## Experimental RFMSU-LD (0.3.0.dev0)
+## Experimental RFMSU-LD (0.3.0)
 
-This development candidate adds a separate classifier,
+RFMSU 0.3.0 adds a separate experimental classifier,
 `RandomForestMSULD`, using lazy (on-demand) local MSU discretization.
 The original RFMSU classifier and the 0.2.1 validation record are retained.
 
@@ -45,9 +45,9 @@ model = RandomForestMSULD(
 model.fit(X_train, y_train)
 ```
 
-See the [RFMSU-LD API notes](docs/api-reference.md#rfmsu-ld-experimental)
-and the [paired benchmark](examples/benchmark_lazy_discretization.py).
-Use a separate environment for experimental builds.
+See the [RFMSU-LD API notes](https://mgarciat.github.io/rf-msu/api-reference.html#rfmsu-ld-experimental)
+and the [paired benchmark](https://github.com/mgarciat/rf-msu/blob/main/examples/benchmark_lazy_discretization.py).
+RFMSU-LD is optional; the original RFMSU remains available unchanged in its algorithm.
 
 ## Main features
 
@@ -58,7 +58,7 @@ Use a separate environment for experimental builds.
 - Local and global MSU discretization.
 - Two RFMSU bootstrap representations: explicit sampling and weighting.
 - Optional observation weights, out-of-bag evaluation, and parallel execution.
-- Scikit-learn adapters for four classifiers, including Pipeline,
+- Scikit-learn adapters for six classifiers, including Pipeline,
   cross-validation, and GridSearchCV support.
 - Original Java/Weka implementation and native Python API retained.
 
@@ -69,13 +69,13 @@ RFMSU requires Python 3.10 or later.
 ### Native Python API
 
 ```bash
-python -m pip install "rfmsu>=0.2.1"
+python -m pip install "rfmsu>=0.3.0"
 ```
 
 ### Scikit-learn API
 
 ```bash
-python -m pip install "rfmsu[sklearn]>=0.2.1"
+python -m pip install "rfmsu[sklearn]>=0.3.0"
 ```
 
 The optional `sklearn` extra requires scikit-learn >= 1.7.2.
@@ -117,7 +117,7 @@ predictions = model.predict(X_test)
 print(accuracy_score(y_test, predictions))
 ```
 
-The four available scikit-learn estimators are:
+The six available scikit-learn estimators are:
 
 | Classifier | Native import | Scikit-learn import |
 |-----------|---------------|---------------------|
@@ -125,9 +125,12 @@ The four available scikit-learn estimators are:
 | RandomForestMSU | `rfmsu.RandomForestMSU` | `rfmsu.sklearn.RandomForestMSU` |
 | TreeClassifier | `rfmsu.TreeClassifier` | `rfmsu.sklearn.TreeClassifier` |
 | TreeClassifierMSU | `rfmsu.TreeClassifierMSU` | `rfmsu.sklearn.TreeClassifierMSU` |
+| RandomForestMSULD | `rfmsu.RandomForestMSULD` | `rfmsu.sklearn.RandomForestMSULD` |
+| TreeClassifierMSULD | `rfmsu.TreeClassifierMSULD` | `rfmsu.sklearn.TreeClassifierMSULD` |
 
 `rfmsu.RFMSUClassifier` is an alias for
-`rfmsu.sklearn.RandomForestMSU`. The adapters use dense, finite numerical
+`rfmsu.sklearn.RandomForestMSU`; `rfmsu.RFMSULDClassifier` is an alias for
+`rfmsu.sklearn.RandomForestMSULD`. The adapters use dense, finite numerical
 predictors and classification targets. For textual categorical data or
 the original missing-value handling, use the native interface, or apply
 suitable preprocessing before using the scikit-learn interface.
@@ -206,10 +209,10 @@ The examples cover both practical usage and illustrative scientific
 experiments. They include automatically generated figures, execution
 outputs and downloadable Jupyter notebooks in the HTML documentation.
 
-The [RFMSU-LD paired benchmark](docs/lazy-discretization-benchmark.md)
+The [RFMSU-LD paired benchmark](https://mgarciat.github.io/rf-msu/lazy-discretization-benchmark.html)
 records exact predicted probabilities and checked tree state in all 30
 pairs on ten small and synthetic cases. The
-[real high-dimensional RFMSU-LD benchmark](docs/lazy-discretization-real-benchmark.md)
+[real high-dimensional RFMSU-LD benchmark](https://mgarciat.github.io/rf-msu/lazy-discretization-real-benchmark.html)
 adds 12 exactly matching pairs on four datasets with 7,129–22,283
 predictors. In that experiment, measured total fit time was 52.83%
 lower and the encoded column count was 96.41% lower. All six RFMSU-LD
@@ -249,7 +252,7 @@ scikit-learn 1.10.0 collected 556 tests: 555 passed and one optional
 Numba test was skipped.
 Statement coverage was 94.04%, branch coverage 90.94%, and
 combined coverage 93.19% (93% rounded).
-See the [validation report](docs/validation-report.md) for precise
+See the [validation report](https://mgarciat.github.io/rf-msu/validation-report.html) for precise
 scope and the [public coverage report](https://mgarciat.github.io/rf-msu/coverage/)
 for the latest published CI measurements.
 
@@ -259,7 +262,8 @@ failures or skips. Statement coverage was 94.24% and combined
 statement/branch coverage was 93% (rounded). The estimator suite
 reported 481 passes and seven documented sample-weight equivalence
 expected failures, with no unexpected failures or skips.
-The remaining CI environments require development-candidate validation.
+The CI matrix also checks scikit-learn 1.8.0 and 1.10.0; see the
+workflow results for those configurations.
 
 In a separate comparison against RFMSU 0.1.3, all 260 tested
 RandomForestMSU configurations had exact agreement according to the

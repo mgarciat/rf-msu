@@ -1,4 +1,4 @@
-# Python API reference — RFMSU 0.3.0.dev0
+# Python API reference — RFMSU 0.3.0
 
 This reference documents the scikit-learn adapters, not the low-level
 native tree implementation. For native internals see the
@@ -171,7 +171,7 @@ equivalence limitations and the [examples](examples.md) for typical usage.
 
 ## RFMSU-LD (experimental)
 
-The 0.3.0.dev0 candidate adds distinct native and scikit-learn
+RFMSU 0.3.0 adds distinct native and scikit-learn
 `RandomForestMSULD` and `TreeClassifierMSULD` classes. Constructor and
 fit arguments are inherited from their original MSU counterparts. The
 optional top-level `RFMSULDClassifier` alias selects the scikit-learn

@@ -1,8 +1,9 @@
 # Example gallery
 
-The scripts below run on datasets bundled with scikit-learn or generated
-locally. No external data or network access is required after installation.
-Use the development candidate in the repository root:
+The gallery uses bundled or generated datasets and archived measurements
+from real high-dimensional experiments. No external data or network access
+is required to execute the numbered examples after installation. From the
+repository root:
 
 ```bash
 python -m pip install ".[sklearn]"

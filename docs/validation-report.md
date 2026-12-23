@@ -36,9 +36,9 @@ All 488 estimator checks completed with zero unexpected failures and
 zero skips. Each expected failure is
 `check_sample_weight_equivalence_on_dense_data`. The three new LD
 configurations reproduce the corresponding original MSU diagnostics;
-they do not introduce a new category of expected failure. The CI
-matrix must still confirm the development-candidate results on
-scikit-learn 1.8.0 and 1.10.0.
+they do not introduce a new category of expected failure. The CI matrix
+also covers scikit-learn 1.8.0 and 1.10.0; this section records only
+the detailed local results for 1.7.2.
 
 The {doc}`small and synthetic <lazy-discretization-benchmark>` and
 {doc}`real high-dimensional <lazy-discretization-real-benchmark>`
