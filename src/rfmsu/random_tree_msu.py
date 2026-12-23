@@ -312,6 +312,10 @@ class TreeMSU(Tree):
 
     msu_subset: Optional[np.ndarray] = None
 
+    def _make_child_node(self, **kwargs):
+        """Create a child of the original MSU tree."""
+        return TreeMSU(**kwargs)
+
     def _extend_msu_subset(self, msu_subset: Optional[np.ndarray]) -> np.ndarray:
         """
         Equivalent to the Java helper extendMsuSubset(int[] msuSubset):
@@ -843,6 +847,9 @@ class TreeMSU(Tree):
             # NEW CODE:
             # Split X_msu_discrete in the same way as X/y/weights so child
             # nodes can reuse the global discretization.
+            # The temporary node representation is not needed by descendants.
+            # Global mode retains its row-aligned matrix in Xd_for_split.
+            del X_msu_node
             subsets = self.split_data_msu(
                 X_for_split,
                 Xd_for_split,
@@ -863,7 +870,7 @@ class TreeMSU(Tree):
 
                 X_child, Xd_child, y_child, w_child, ids_child = subsets[i]
 
-                child = TreeMSU(
+                child = self._make_child_node(
                     debug=self.debug,
                     minNum=self.minNum,
                     maxDepth=self.maxDepth,
@@ -956,6 +963,10 @@ class TreeClassifierMSU(TreeClassifier):
     msu_encoding_: Optional[list[dict[Any, int]]] = None
     use_joblib_discretization: bool = False
     discretization_n_jobs: int = -1
+
+    def _make_root_node(self, **kwargs):
+        """Create the root of the original MSU tree."""
+        return TreeMSU(**kwargs)
 
     @staticmethod
     def _is_missing_value(v: Any) -> bool:
@@ -1325,7 +1336,7 @@ class TreeClassifierMSU(TreeClassifier):
             print(f"class_probs = {class_probs}")
             print(f"total_weight = {total_weight}")
 
-        tree = TreeMSU(
+        tree = self._make_root_node(
             debug=self.debug,
             minNum=self.minNum,
             maxDepth=self.maxDepth,

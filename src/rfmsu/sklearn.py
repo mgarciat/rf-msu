@@ -18,10 +18,15 @@ import numpy as np
 
 from .random_forest import RandomForest as _NativeForest
 from .random_forest_msu import RandomForestMSU as _NativeForestMSU
+from .random_forest_msu_ld import RandomForestMSULD as _NativeForestMSULD
 from .random_tree import TreeClassifier as _NativeTree
 from .random_tree_msu import TreeClassifierMSU as _NativeTreeMSU
+from .random_tree_msu_ld import TreeClassifierMSULD as _NativeTreeMSULD
 
-__all__ = ["RandomForest", "RandomForestMSU", "TreeClassifier", "TreeClassifierMSU"]
+__all__ = [
+    "RandomForest", "RandomForestMSU", "RandomForestMSULD",
+    "TreeClassifier", "TreeClassifierMSU", "TreeClassifierMSULD",
+]
 
 
 class _ClassifierAdapter(ClassifierMixin, BaseEstimator):
@@ -313,3 +318,15 @@ class TreeClassifierMSU(TreeClassifier):
         self.categorical_values_ = self.native_estimator_.categorical_values
         self.impurity_decreases_ = self.native_estimator_.impurityDecreasees
         return self
+
+
+class RandomForestMSULD(RandomForestMSU):
+    """Scikit-learn interface to RFMSU with node-local lazy discretization."""
+
+    _native_class = _NativeForestMSULD
+
+
+class TreeClassifierMSULD(TreeClassifierMSU):
+    """Scikit-learn interface to a random MSU tree with lazy discretization."""
+
+    _native_class = _NativeTreeMSULD

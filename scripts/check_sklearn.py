@@ -16,8 +16,10 @@ import rfmsu
 from rfmsu.sklearn import (
     RandomForest,
     RandomForestMSU,
+    RandomForestMSULD,
     TreeClassifier,
     TreeClassifierMSU,
+    TreeClassifierMSULD,
 )
 
 CHECK = "check_sample_weight_equivalence_on_dense_data"
@@ -40,6 +42,15 @@ CASES = {
         RandomForestMSU(bootstrap_mode="weighted"),
         {CHECK: BOOTSTRAP_REASON + " " + MSU_REASON},
     ),
+    "RandomForestMSULD_sample": (
+        RandomForestMSULD(bootstrap_mode="sample"),
+        {CHECK: BOOTSTRAP_REASON + " " + MSU_REASON},
+    ),
+    "RandomForestMSULD_weighted": (
+        RandomForestMSULD(bootstrap_mode="weighted"),
+        {CHECK: BOOTSTRAP_REASON + " " + MSU_REASON},
+    ),
+    "TreeClassifierMSULD": (TreeClassifierMSULD(), {CHECK: MSU_REASON}),
     "TreeClassifier": (TreeClassifier(), {}),
     "TreeClassifierMSU": (TreeClassifierMSU(), {CHECK: MSU_REASON}),
 }

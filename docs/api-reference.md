@@ -1,4 +1,4 @@
-# Python API reference — RFMSU 0.2.1
+# Python API reference — RFMSU 0.3.0.dev0
 
 This reference documents the scikit-learn adapters, not the low-level
 native tree implementation. For native internals see the
@@ -13,6 +13,8 @@ adapters from `rfmsu.sklearn` after installing the `sklearn` extra.
 | `RandomForestMSU` | Random forest with MSU-based feature selection at tree nodes. |
 | `TreeClassifier` | A single random tree. |
 | `TreeClassifierMSU` | A single random tree with MSU-based feature selection. |
+| `RandomForestMSULD` | Experimental forest with lazy MSU discretization. |
+| `TreeClassifierMSULD` | Experimental tree with lazy MSU discretization. |
 
 `from rfmsu import RFMSUClassifier` imports the same class as
 `from rfmsu.sklearn import RandomForestMSU`.
@@ -165,3 +167,30 @@ The estimator methods delegate to the native classifier; the probability
 estimates are not recalibrated by the adapter. See the
 [compatibility guide](sklearn-compatibility.md) for exact sample-weight
 equivalence limitations and the [examples](examples.md) for typical usage.
+
+
+## RFMSU-LD (experimental)
+
+The 0.3.0.dev0 candidate adds distinct native and scikit-learn
+`RandomForestMSULD` and `TreeClassifierMSULD` classes. Constructor and
+fit arguments are inherited from their original MSU counterparts. The
+optional top-level `RFMSULDClassifier` alias selects the scikit-learn
+forest adapter; the original `RFMSUClassifier` still selects RFMSU.
+
+With `rediscretize_msu_per_node=True`, a node discretizes only the
+columns in MSU trial subsets, reusing each encoded column in that node.
+The original order and repetition of path attributes, Fayyad-Irani
+algorithm, bootstrap, scoring, candidate search and splits are retained.
+The temporary cache is not stored in fitted trees or shared with children.
+Native LD nodes expose `n_msu_columns_discretized_` and
+`n_msu_numeric_discretizations_` as diagnostic counters. These count
+local work only, and are zero for nodes in global mode.
+
+With `rediscretize_msu_per_node=False`, LD delegates to the original
+global/precomputed discretization path. The local variant retains the
+original module-level discretizer defaults, including optional Numba.
+It does not correct the known exact sample-weight equivalence limitation.
+
+Run `examples/benchmark_lazy_discretization.py --help` for controlled
+comparisons. The variant targets lower training costs, particularly in
+high-dimensional problems; no unconditional speedup is claimed.
