@@ -178,7 +178,7 @@ and implementation details may differ.
 
 ### Scientific example gallery
 
-RFMSU provides sixteen reproducible examples:
+RFMSU provides nineteen reproducible examples:
 
 | Example | Topic |
 |---------|-------|
@@ -198,6 +198,9 @@ RFMSU provides sixteen reproducible examples:
 | 14 | Predictive and structural equivalence of RFMSU and RFMSU-LD |
 | 15 | Training efficiency of RFMSU-LD |
 | 16 | Effect of dimensionality on lazy MSU discretization |
+| 17 | Predictive and structural equivalence on real high-dimensional data |
+| 18 | Computational efficiency of RFMSU-LD on real datasets |
+| 19 | Lazy discretization across synthetic and real datasets |
 
 The examples cover both practical usage and illustrative scientific
 experiments. They include automatically generated figures, execution
@@ -205,9 +208,12 @@ outputs and downloadable Jupyter notebooks in the HTML documentation.
 
 The [RFMSU-LD paired benchmark](docs/lazy-discretization-benchmark.md)
 records exact predicted probabilities and checked tree state in all 30
-pairs on ten small and synthetic cases. The new gallery entries reproduce
-these archived development-candidate results without retraining. The
-real high-dimensional RFMSU-LD benchmark is pending.
+pairs on ten small and synthetic cases. The
+[real high-dimensional RFMSU-LD benchmark](docs/lazy-discretization-real-benchmark.md)
+adds 12 exactly matching pairs on four datasets with 7,129–22,283
+predictors. In that experiment, measured total fit time was 52.83%
+lower and the encoded column count was 96.41% lower. All six RFMSU-LD
+gallery entries reproduce archived measurements without retraining.
 
 ## Validation and continuous integration
 
@@ -219,7 +225,7 @@ The development GitHub Actions matrix includes:
 | 3.12 | 1.8.0 |
 | 3.12 | 1.10.0 |
 
-Local estimator validation results:
+RFMSU 0.2.1 estimator validation results:
 
 | Scikit-learn | Checks | Passed | Expected failures | Unexpected failures | Skipped |
 |---|---:|---:|---:|---:|---:|
@@ -238,7 +244,7 @@ bootstrap procedures or unweighted MSU selection. The five skipped
 checks concern optional Array API validation. General Array API
 support is not claimed.
 
-The latest local scientific and software regression suite under
+The RFMSU 0.2.1 local scientific and software regression suite under
 scikit-learn 1.10.0 collected 556 tests: 555 passed and one optional
 Numba test was skipped.
 Statement coverage was 94.04%, branch coverage 90.94%, and
@@ -246,6 +252,14 @@ combined coverage 93.19% (93% rounded).
 See the [validation report](docs/validation-report.md) for precise
 scope and the [public coverage report](https://mgarciat.github.io/rf-msu/coverage/)
 for the latest published CI measurements.
+
+For the RFMSU 0.3.0.dev0 development candidate, the local Python 3.10.19 /
+scikit-learn 1.7.2 run passed 566 tests and 110 subtests, with no
+failures or skips. Statement coverage was 94.24% and combined
+statement/branch coverage was 93% (rounded). The estimator suite
+reported 481 passes and seven documented sample-weight equivalence
+expected failures, with no unexpected failures or skips.
+The remaining CI environments require development-candidate validation.
 
 In a separate comparison against RFMSU 0.1.3, all 260 tested
 RandomForestMSU configurations had exact agreement according to the

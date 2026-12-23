@@ -17,6 +17,12 @@ All notable changes to RFMSU will be documented in this file.
 - Added three gallery entries reproducing the recorded predictive,
   structural, timing and discretization results without new training.
 
+- Archived the real high-dimensional paired RFMSU/RFMSU-LD benchmark
+  (four datasets, 12 exactly matching pairs); added examples 17–19.
+- Documented RFMSU 0.3.0.dev0 local validation: 566 passing tests,
+  110 passing subtests, and 481 passing estimator checks with seven
+  expected sample-weight equivalence failures on scikit-learn 1.7.2.
+
 ## [0.2.1]
 
 ### Added

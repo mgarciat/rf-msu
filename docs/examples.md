@@ -28,6 +28,9 @@ If RFMSU is already installed in another version, use a separate environment.
 | {doc}`14_lazy_discretization_equivalence.py <auto_examples/14_lazy_discretization_equivalence>` | Archived results | Exact predictive and structural agreement of RFMSU and RFMSU-LD. |
 | {doc}`15_lazy_discretization_efficiency.py <auto_examples/15_lazy_discretization_efficiency>` | Archived results | Paired fit times and speedup for RFMSU-LD. |
 | {doc}`16_lazy_discretization_dimensionality.py <auto_examples/16_lazy_discretization_dimensionality>` | Archived results | Discretization counts and timing as synthetic dimensionality increases. |
+| {doc}`17_lazy_real_equivalence.py <auto_examples/17_lazy_real_equivalence>` | Archived results | Predictive and structural equivalence on four real datasets. |
+| {doc}`18_lazy_real_efficiency.py <auto_examples/18_lazy_real_efficiency>` | Archived results | Paired fit times and column counts for real datasets. |
+| {doc}`19_lazy_synthetic_real_comparison.py <auto_examples/19_lazy_synthetic_real_comparison>` | Archived results | Descriptive comparison across synthetic and real datasets. |
 
 ## 1. Classification
 
@@ -100,6 +103,9 @@ Examples 14–16 reproduce the archived 0.3.0.dev0 benchmark on ten small
 and synthetic cases, with three paired folds and 100 trees per fit.
 They do not retrain the classifiers during a documentation build.
 See the {doc}`paired experiment and reproduction instructions <lazy-discretization-benchmark>`.
+Examples 17–19 extend the comparison to four real datasets and contrast
+their measured reductions with the matched synthetic series. See the
+{doc}`real high-dimensional RFMSU-LD benchmark <lazy-discretization-real-benchmark>`.
 
 ## Additional material
 
@@ -117,4 +123,5 @@ manual. They are distinct from the self-contained examples here.
 auto_examples/index
 real-high-dimensional-benchmark
 lazy-discretization-benchmark
+lazy-discretization-real-benchmark
 ```

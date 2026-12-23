@@ -111,8 +111,8 @@ for i, dimension in enumerate(DIMENSIONS):
 # %%
 # For this series the column-count reduction rises with dimensionality,
 # from about 47% to 81%, while the training-time reduction rises from
-# about 8% to 29%. These observations motivate the pending experiment
-# on real high-dimensional data; they do not establish universal scaling.
+# about 8% to 29%. Example 19 compares these observations with four
+# real high-dimensional datasets; they do not establish universal scaling.
 
 if plt.get_backend().lower() != "agg":
     plt.show()

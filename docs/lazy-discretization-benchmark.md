@@ -4,8 +4,8 @@ This report records an experiment with the **RFMSU 0.3.0.dev0** development
 candidate. RFMSU-LD (`RandomForestMSULD`) is an additional classifier,
 not a replacement for `RandomForestMSU`. The two share tree induction,
 bootstrap and MSU computation; local discretization is performed on demand
-in LD. The four external high-dimensional ARFF datasets are reserved for a
-separate experiment. The historical RFMSU 0.2.1 validation record is unchanged.
+in LD. The four external high-dimensional ARFF datasets are recorded in the
+separate {doc}`real high-dimensional benchmark <lazy-discretization-real-benchmark>`. The historical RFMSU 0.2.1 validation record is unchanged.
 
 ## Experimental protocol
 

@@ -1,5 +1,52 @@
 # Validation report — RFMSU
 
+## RFMSU 0.3.0.dev0 source validation
+
+Local development-candidate validation reported by the maintainer on
+23 December 2026 used Python 3.10.19, NumPy 1.26.4 and scikit-learn 1.7.2.
+These results do not replace the historical 0.2.1 validation below.
+
+| Metric | Result |
+|---|---:|
+| Collected tests | 566 |
+| Passed | 566 |
+| Passing subtests (reported separately) | 110 |
+| Failed / skipped / expected failures in pytest | 0 / 0 / 0 |
+| Statement coverage | 94.24% (2,766 / 2,935) |
+| Combined statement and branch coverage (rounded) | 93% |
+| Combined coverage, `random_forest_msu_ld.py` | 83% |
+| Combined coverage, `random_tree_msu_ld.py` | 95% |
+
+The coverage console summary does not give the exact overall branch
+coverage percentage; only the rounded combined score is recorded here.
+
+| Estimator configuration | Passed | Expected failures |
+|---|---:|---:|
+| RandomForest | 60 | 1 |
+| RandomForestMSU (sample) | 60 | 1 |
+| RandomForestMSU (weighted) | 60 | 1 |
+| RandomForestMSULD (sample) | 60 | 1 |
+| RandomForestMSULD (weighted) | 60 | 1 |
+| TreeClassifier | 61 | 0 |
+| TreeClassifierMSU | 60 | 1 |
+| TreeClassifierMSULD | 60 | 1 |
+| **Total** | **481** | **7** |
+
+All 488 estimator checks completed with zero unexpected failures and
+zero skips. Each expected failure is
+`check_sample_weight_equivalence_on_dense_data`. The three new LD
+configurations reproduce the corresponding original MSU diagnostics;
+they do not introduce a new category of expected failure. The CI
+matrix must still confirm the development-candidate results on
+scikit-learn 1.8.0 and 1.10.0.
+
+The {doc}`small and synthetic <lazy-discretization-benchmark>` and
+{doc}`real high-dimensional <lazy-discretization-real-benchmark>`
+benchmarks report 42 exactly matching pairs in total (100 trees per fit).
+The paired checks cover predictions, class probabilities, bootstrap
+state and recursively checked tree state; they are not a general proof
+of implementation equivalence.
+
 ## RFMSU 0.2.1 source validation
 
 Release-candidate validation performed on 22 December 2026
