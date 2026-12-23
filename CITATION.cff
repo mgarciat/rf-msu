@@ -4,7 +4,7 @@ message: "If you use RFMSU in your research, please cite the software and its as
 title: "RFMSU: Multivariate Symmetrical Uncertainty-based Random Forest (Python implementation)"
 
 type: software
-version: "0.3.0.dev0"
+version: "0.3.0"
 
 authors:
   - family-names: "García-Torres"

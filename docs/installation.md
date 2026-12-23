@@ -12,7 +12,7 @@ scikit-learn compatibility interface.
 
 ## Installation from source
 
-To install the development version with scikit-learn support:
+To install the source checkout with scikit-learn support:
 
 ```bash
 git clone https://github.com/mgarciat/rf-msu.git
@@ -49,12 +49,14 @@ classifier.fit(X, y)
 predictions = classifier.predict(X)
 ```
 
+To use experimental local lazy MSU discretization instead, import
+`RFMSULDClassifier` from `rfmsu`. The original alias remains unchanged.
+
 ## PyPI installation
 
-Once the scikit-learn-compatible release has been published
-on PyPI, it will be available using:
+Install the published RFMSU Python distribution with scikit-learn support:
 
 ```bash
-pip install "rfmsu[sklearn]"
+python -m pip install "rfmsu[sklearn]>=0.3.0"
 ```
 

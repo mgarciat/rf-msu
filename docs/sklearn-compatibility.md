@@ -8,7 +8,8 @@ composition. The native interfaces remain available.
 RFMSU 0.2.1 adds a native conventional RandomForest fallback for
 unseen categorical values and rejects all-zero weights at the adapter
 boundary, without changing the original MSU criterion, split selection
-or bootstrap algorithm.
+or bootstrap algorithm. RFMSU 0.3.0 adds separate experimental lazy MSU
+forest and tree adapters; the original estimators remain available.
 
 | Native API | Scikit-learn API |
 | --- | --- |
@@ -16,6 +17,8 @@ or bootstrap algorithm.
 | `rfmsu.RandomForestMSU` | `rfmsu.sklearn.RandomForestMSU` (also `rfmsu.RFMSUClassifier`) |
 | `rfmsu.TreeClassifier` | `rfmsu.sklearn.TreeClassifier` |
 | `rfmsu.TreeClassifierMSU` | `rfmsu.sklearn.TreeClassifierMSU` |
+| `rfmsu.RandomForestMSULD` | `rfmsu.sklearn.RandomForestMSULD` (also `rfmsu.RFMSULDClassifier`) |
+| `rfmsu.TreeClassifierMSULD` | `rfmsu.sklearn.TreeClassifierMSULD` |
 
 The new classes derive from `ClassifierMixin` and `BaseEstimator`, use
 explicit constructor parameters, defer validation and model construction
@@ -57,13 +60,13 @@ use the fitted `native_estimator_`.
 The proxy uses the original classifier's probabilities (not a reconstructed
 or normalized replacement); `predict` selects the maximum probability in
 the original class order. Some native implementation-specific edge cases
-remain outside the scope of the API check suite. The development
-branch corrects the zero-mass fallback for unseen categorical values
+remain outside the scope of the API check suite. RFMSU 0.2.1
+corrected the zero-mass fallback for unseen categorical values
 in the native conventional RandomForest.
 
 ## Sample weights
 
-In the development branch, `sample_weight` must be a one-dimensional
+Since RFMSU 0.2.1, `sample_weight` must be a one-dimensional
 vector of finite nonnegative weights of length `n_samples`, containing
 at least one positive value. A completely zero vector raises
 `ValueError` in the scikit-learn adapters. Partially zero weights
@@ -94,8 +97,9 @@ MSU tree failure is not explained by bootstrap randomness, and
 fully weight-aware MSU selection remains a separate development task.
 
 The test runner executes the equivalence check and records it as an
-expected failure for the four affected configurations. Expected failures
-are not passes. In scikit-learn 1.10.0, five Array API checks were
+expected failure for seven affected RFMSU 0.3.0 configurations (including
+three LD configurations). Expected failures are not passes. In the archived
+RFMSU 0.2.1 / scikit-learn 1.10.0 run, five Array API checks were
 also skipped because `SCIPY_ARRAY_API` was not configured; general
 Array API support is not claimed. See the [validation report](validation-report.md)
 for the isolated sample-weight experiments.
@@ -106,7 +110,7 @@ Install the published Python package with the optional compatibility
 interface:
 
 ```bash
-python -m pip install "rfmsu[sklearn]>=0.2.1"
+python -m pip install "rfmsu[sklearn]>=0.3.0"
 ```
 
 For validation of the current development checkout, use a separate
@@ -124,7 +128,7 @@ the Jupyter kernel if an older RFMSU module has already been imported:
 
 ```python
 import sys
-sys.path.insert(0, "/path/to/rfmsu-0.2.1/src")
+sys.path.insert(0, "/path/to/rfmsu-0.3.0/src")
 import rfmsu
 print(rfmsu.__version__, rfmsu.__file__)
 from rfmsu import RFMSUClassifier
@@ -144,6 +148,16 @@ print(Counter(r["status"] for r in results))
 
 ## Validated environments and continuous integration
 
+The RFMSU 0.3.0.dev0 source validation on Python 3.10.19 / scikit-learn
+1.7.2 reports 481 passing estimator checks, seven expected failures,
+zero unexpected failures and zero skips. The local regression suite
+reports 566 passing tests and 110 passing subtests, with 94.24%
+statement coverage and 93% combined statement/branch coverage
+(rounded). The CI matrix also covers scikit-learn 1.8.0 and 1.10.0.
+See the validation report and workflow logs for precise scope.
+
+### Historical RFMSU 0.2.1 validation
+
 | Python | Scikit-learn | Passed | Xfail | Failed | Skipped |
 |---|---|---:|---:|---:|---:|
 | 3.10.19 | 1.7.2 | 301 | 4 | 0 | 0 |
@@ -156,7 +170,7 @@ the all-zero weight correction. The expanded CI matrix revalidates
 all three configurations. Scikit-learn 1.10.0 requires Python 3.12
 or later.
 
-The latest local scientific and software regression suite collected
+The RFMSU 0.2.1 local scientific and software regression suite collected
 556 tests, of which 555 passed and one was skipped because the optional
 Numba backend was not installed.
 Statement coverage was 94.04%, branch coverage 90.94%, and
@@ -181,8 +195,7 @@ and [example gallery](examples.md) for executable examples.
   review. The maintainers of scikit-learn-contrib decide whether these
   documented exceptions are acceptable.
 - Do not claim acceptance or membership until the project has been
-  reviewed. This guide describes RFMSU 0.2.1; publication does
-  not imply acceptance into scikit-learn-contrib.
+  reviewed. Publication does not imply acceptance into scikit-learn-contrib.
 
 Official project criteria and procedure:
 [scikit-learn-contrib workflow](https://github.com/scikit-learn-contrib/scikit-learn-contrib/blob/master/workflow.md).
