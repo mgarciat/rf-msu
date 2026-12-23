@@ -121,6 +121,10 @@ class RandomForestMSU(RandomForest):
         if self.bootstrap_mode not in {"sample", "weighted"}:
             raise ValueError("bootstrap_mode debe ser 'sample' o 'weighted'.")
 
+    # Factory hook for RFMSU variants; the original forest still creates
+    # precisely the same native classifier.
+    _tree_classifier_class = TreeClassifierMSU
+
     def _make_tree(self, tree_seed: int) -> TreeClassifierMSU:
         """
         Create the MSU tree used by each forest iteration.
@@ -128,7 +132,7 @@ class RandomForestMSU(RandomForest):
         Equivalent in spirit to the Java constructor of RandomForestMSU, which
         creates a RandomTreeMSU and installs it as the base classifier.
         """
-        return TreeClassifierMSU(
+        return self._tree_classifier_class(
             debug=self.debug,
             minNum=self.minNum,
             maxDepth=self.maxDepth,
