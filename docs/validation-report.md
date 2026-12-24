@@ -1,5 +1,20 @@
 # Validation report — RFMSU
 
+## RFMSU 0.4.0.dev0 optimized variants
+
+The {doc}`optimized-variants` guide describes the focused scientific
+and regression tests, optional compiled-kernel validation and
+numerical restrictions of the three additional classifiers.
+
+The completed {doc}`optimized-variants-100-benchmark` archives the
+maintainer's six-dataset experiment reported on 24 December 2026.
+It used 100 trees per fit and three paired folds per dataset.
+The archive audit confirms 72 fits, 54/54 exact variant-versus-LD
+comparisons and zero recorded maximum probability differences,
+including agreement of the recorded structural fingerprints.
+These results verify the archived records rather than recomputing
+the fitted estimators. Earlier validation records below are retained.
+
 ## RFMSU 0.3.0.dev0 source validation
 
 Local development-candidate validation reported by the maintainer on

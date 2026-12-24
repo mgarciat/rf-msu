@@ -32,6 +32,11 @@ If RFMSU is already installed in another version, use a separate environment.
 | {doc}`17_lazy_real_equivalence.py <auto_examples/17_lazy_real_equivalence>` | Archived results | Predictive and structural equivalence on four real datasets. |
 | {doc}`18_lazy_real_efficiency.py <auto_examples/18_lazy_real_efficiency>` | Archived results | Paired fit times and column counts for real datasets. |
 | {doc}`19_lazy_synthetic_real_comparison.py <auto_examples/19_lazy_synthetic_real_comparison>` | Archived results | Descriptive comparison across synthetic and real datasets. |
+| {doc}`20_optimized_classifiers.py <auto_examples/20_optimized_classifiers>` | scikit-learn | Fit and compare optimized classifiers. |
+| {doc}`21_optimized_efficiency.py <auto_examples/21_optimized_efficiency>` | Archived results | 10-tree pilot timing comparison. |
+| {doc}`22_optimized_100_efficiency.py <auto_examples/22_optimized_100_efficiency>` | Archived results | 100-tree timing and speedups across six datasets. |
+| {doc}`23_optimized_100_equivalence.py <auto_examples/23_optimized_100_equivalence>` | Archived results | Exact agreement and shared predictive performance. |
+| {doc}`24_optimized_100_savings.py <auto_examples/24_optimized_100_savings>` | Archived results | Aggregate time savings on real datasets. |
 
 ## 1. Classification
 
@@ -115,7 +120,12 @@ identical parameters and compare exact predictions. Example 21 plots
 archived performance measurements; it requires neither private
 data nor a compiler during documentation builds.
 
-See {doc}`optimized-variants` for the optional build and paired benchmark.
+Examples 22–24 reproduce the completed 100-tree experiment on six
+datasets, covering timing, exact agreement and aggregate time savings.
+They use archived numerical results only.
+
+See {doc}`optimized-variants` for the optional build and paired benchmark,
+and {doc}`optimized-variants-100-benchmark` for the completed experiment.
 
 ## Additional material
 
@@ -135,4 +145,5 @@ real-high-dimensional-benchmark
 lazy-discretization-benchmark
 lazy-discretization-real-benchmark
 optimized-variants
+optimized-variants-100-benchmark
 ```

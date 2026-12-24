@@ -86,6 +86,14 @@ benchmark results, reproduction commands and numerical limitations.
 The fast mode's near-tie check is a heuristic, not a proof of
 bitwise equivalence on arbitrary floating-point inputs.
 
+The [100-tree benchmark](https://mgarciat.github.io/rf-msu/optimized-variants-100-benchmark.html)
+records 54/54 exact optimized-versus-LD comparisons on two synthetic
+and four real datasets (three paired folds). In the four real
+experiments CY-Fast reduced the total fit time from 8.12 to 1.15 hours
+(7.07x aggregate speedup; 85.85% reduction). The archived comparisons
+record zero maximum probability difference; timings are
+environment-dependent.
+
 ## Main features
 
 - Multivariate information-theoretic splitting criterion.
@@ -225,7 +233,7 @@ and implementation details may differ.
 
 ### Scientific example gallery
 
-The development source provides twenty-one reproducible examples:
+The development source provides twenty-four reproducible examples:
 
 | Example | Topic |
 |---------|-------|
@@ -249,7 +257,10 @@ The development source provides twenty-one reproducible examples:
 | 18 | Computational efficiency of RFMSU-LD on real datasets |
 | 19 | Lazy discretization across synthetic and real datasets |
 | 20 | Using the optimized RFMSU variants and checking equivalence |
-| 21 | Measured performance of the optimized variants |
+| 21 | Measured performance of the optimized variants (10-tree pilot) |
+| 22 | Training efficiency on six datasets with 100 trees |
+| 23 | Exact predictive and structural agreement of optimized variants |
+| 24 | Aggregate training-time savings on four real datasets |
 
 The examples cover both practical usage and illustrative scientific
 experiments. They include automatically generated figures, execution

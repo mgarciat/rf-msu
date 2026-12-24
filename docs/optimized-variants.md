@@ -137,7 +137,15 @@ previously used real datasets, specify `--data-dir` and repeat
 the earlier RFMSU-LD protocol, and `--max-depth 0` for unlimited depth.
 Choose new result paths for repeated experiments.
 
-## Recorded development-source results
+## Definitive 100-tree benchmark
+
+The {doc}`optimized-variants-100-benchmark` report archives the six
+larger experiments: 54/54 exact optimized-versus-LD comparisons,
+zero recorded probability difference, and a 7.07x aggregate
+CY-Fast speedup on the four real datasets. Examples 22–24 reproduce
+these measurements without training or requiring the external data.
+
+## Recorded development-source results (10-tree pilot)
 
 On 23 December 2026, the benchmark was run on Python 3.12.16,
 NumPy 2.3.5, scikit-learn 1.8.0, Cython 3.3.2 and GCC 14.2.0
