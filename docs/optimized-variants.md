@@ -1,6 +1,6 @@
 # Optimized RFMSU variants (experimental)
 
-The RFMSU 0.4.0.dev0 development source adds three classifiers without
+RFMSU 0.4.0 adds three experimental classifiers without
 replacing the original RFMSU or RFMSU-LD. They use the same MSU
 selection criterion, bootstrap and tree prediction algorithms.
 
@@ -44,9 +44,27 @@ is inherited. Neither variant changes the original bootstrap or makes
 MSU selection weight-aware. With global discretization, the original
 global MSU path is still used.
 
-## Installation from source
+## Installation from PyPI or source
 
-OPT requires no compiler or additional library.
+OPT requires no compiler or additional library. To install the
+published distribution with the scikit-learn adapters:
+
+```bash
+python -m pip install "rfmsu[sklearn]>=0.4.0"
+```
+
+For the optional compiled variants, install a C compiler and Python
+development headers, then build the extension inside the installed
+package:
+
+```bash
+python -m pip install "rfmsu[sklearn,cython]>=0.4.0"
+python -m rfmsu.build_opt_kernels
+python -c "from rfmsu import CYTHON_AVAILABLE; assert CYTHON_AVAILABLE"
+```
+
+To work directly from a source checkout, use the editable installation
+commands below.
 
 ```bash
 python -m pip install -e ".[test]"
@@ -145,7 +163,7 @@ zero recorded probability difference, and a 7.07x aggregate
 CY-Fast speedup on the four real datasets. Examples 22–24 reproduce
 these measurements without training or requiring the external data.
 
-## Recorded development-source results (10-tree pilot)
+## Recorded development-source results (0.4.0.dev0, 10-tree pilot)
 
 On 23 December 2026, the benchmark was run on Python 3.12.16,
 NumPy 2.3.5, scikit-learn 1.8.0, Cython 3.3.2 and GCC 14.2.0

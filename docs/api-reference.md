@@ -1,4 +1,4 @@
-# Python API reference — RFMSU 0.4.0.dev0
+# Python API reference — RFMSU 0.4.0
 
 This reference documents the scikit-learn adapters, not the low-level
 native tree implementation. For native internals see the
@@ -15,6 +15,12 @@ adapters from `rfmsu.sklearn` after installing the `sklearn` extra.
 | `TreeClassifierMSU` | A single random tree with MSU-based feature selection. |
 | `RandomForestMSULD` | Experimental forest with lazy MSU discretization. |
 | `TreeClassifierMSULD` | Experimental tree with lazy MSU discretization. |
+| `RandomForestMSUOPT` | Experimental forest with cached marginal entropy and column-only sorting. |
+| `TreeClassifierMSUOPT` | Individual optimized tree. |
+| `RandomForestMSUOPTCY` | Experimental optimized forest with optional compiled kernels. |
+| `TreeClassifierMSUOPTCY` | Individual optimized tree with compiled kernels. |
+| `RandomForestMSUOPTCYFast` | Experimental optimized forest with compiled split entropy. |
+| `TreeClassifierMSUOPTCYFast` | Individual optimized tree with compiled split entropy. |
 
 `from rfmsu import RFMSUClassifier` imports the same class as
 `from rfmsu.sklearn import RandomForestMSU`.

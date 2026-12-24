@@ -49,9 +49,9 @@ See the [RFMSU-LD API notes](https://mgarciat.github.io/rf-msu/api-reference.htm
 and the [paired benchmark](https://github.com/mgarciat/rf-msu/blob/main/examples/benchmark_lazy_discretization.py).
 RFMSU-LD is optional; the original RFMSU remains available unchanged in its algorithm.
 
-## Experimental optimized RFMSU variants (0.4.0.dev0)
+## Experimental optimized RFMSU variants (0.4.0)
 
-The development source adds three separate variants of RFMSU-LD.
+RFMSU 0.4.0 adds three separate variants of RFMSU-LD.
 The original RFMSU and RFMSU-LD classifiers are unchanged.
 
 | Variant | Optimization |
@@ -68,10 +68,11 @@ model.fit(X_train, y_train)
 ```
 
 OPT requires no new dependency. Both CY variants require the optional
-compiled extension. From this development checkout:
+compiled extension. Install the optional dependencies and build the
+extension in the active Python environment:
 
 ```bash
-python -m pip install ".[test,cython]"
+python -m pip install "rfmsu[sklearn,cython]>=0.4.0"
 python -m rfmsu.build_opt_kernels
 python -c "from rfmsu import CYTHON_AVAILABLE; assert CYTHON_AVAILABLE"
 ```
@@ -81,7 +82,7 @@ optional build. Start a fresh Python process afterwards. The CY variants
 raise an informative error if the extension is missing. They never
 silently report Python fallback timings.
 
-See the [optimized variants guide](docs/optimized-variants.md) for
+See the [optimized variants guide](https://mgarciat.github.io/rf-msu/optimized-variants.html) for
 benchmark results, reproduction commands and numerical limitations.
 The fast mode's near-tie check is a heuristic, not a proof of
 bitwise equivalence on arbitrary floating-point inputs.
@@ -103,7 +104,7 @@ environment-dependent.
 - Local and global MSU discretization.
 - Two RFMSU bootstrap representations: explicit sampling and weighting.
 - Optional observation weights, out-of-bag evaluation, and parallel execution.
-- Scikit-learn adapters for twelve classifiers in the development source, including Pipeline,
+- Scikit-learn adapters for twelve classifiers, including Pipeline,
   cross-validation, and GridSearchCV support.
 - Original Java/Weka implementation and native Python API retained.
 
@@ -114,13 +115,13 @@ RFMSU requires Python 3.10 or later.
 ### Native Python API
 
 ```bash
-python -m pip install "rfmsu>=0.3.0"
+python -m pip install "rfmsu>=0.4.0"
 ```
 
 ### Scikit-learn API
 
 ```bash
-python -m pip install "rfmsu[sklearn]>=0.3.0"
+python -m pip install "rfmsu[sklearn]>=0.4.0"
 ```
 
 The optional `sklearn` extra requires scikit-learn >= 1.7.2.
@@ -162,7 +163,7 @@ predictions = model.predict(X_test)
 print(accuracy_score(y_test, predictions))
 ```
 
-The scikit-learn estimators in the development source are:
+The scikit-learn estimators are:
 
 | Classifier | Native import | Scikit-learn import |
 |-----------|---------------|---------------------|
@@ -233,7 +234,7 @@ and implementation details may differ.
 
 ### Scientific example gallery
 
-The development source provides twenty-four reproducible examples:
+RFMSU provides twenty-four reproducible examples:
 
 | Example | Topic |
 |---------|-------|
@@ -277,7 +278,7 @@ gallery entries reproduce archived measurements without retraining.
 
 ## Validation and continuous integration
 
-The development GitHub Actions matrix includes:
+The GitHub Actions matrix includes:
 
 | Python | Scikit-learn |
 |--------|--------------|

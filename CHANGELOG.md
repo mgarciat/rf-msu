@@ -2,7 +2,7 @@
 
 All notable changes to RFMSU will be documented in this file.
 
-## [Unreleased]
+## [0.4.0]
 
 ### Added
 
