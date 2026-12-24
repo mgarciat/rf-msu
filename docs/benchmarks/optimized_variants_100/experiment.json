@@ -1,0 +1,255 @@
+{
+  "description": "Maintainer-provided 100-tree benchmark of optimized RFMSU variants",
+  "rfmsu": "0.4.0.dev0",
+  "reported_completion_date": "2026-12-24",
+  "source_archive_sha256": "62e92663c635efe5c6c1baf52fac3ed9c8d7f0083d14530482dff3820002441e",
+  "archive_sha256": {
+    "fold_results.csv": "41d0067b190e09e9673a40e8872226269cfd394caf3a78fe65d52a3054f77db6",
+    "summary.csv": "aeedfa24867bc082b9c3310be7cce11b17240f8149eee96d9788cfa26a48580e"
+  },
+  "notes": [
+    "Five input runs combined in their original row order; CSV records preserved, LF line endings.",
+    "Personal absolute paths in metadata replaced by documented placeholders.",
+    "Dataset hashes and original input-file SHA-256 digests are retained.",
+    "No external training dataset, source data, or model object is redistributed.",
+    "Exact agreement is a recorded benchmark observation, not a proof for all inputs.",
+    "The archive does not record an exact CPU model or an explicit source commit hash."
+  ],
+  "runs": [
+    {
+      "run": "opt-synthetic-100",
+      "original_file_sha256": {
+        "fold_results.csv": "44292c855336d53ebd0db19461dee6e015320509a9d2cd8c7ebf123460cd0668",
+        "fold_results_summary.csv": "3b0f84c6c54376acd91a7fec0fa35661d72db6c93505a8e3c8e82a378f672aba",
+        "fold_results.json": "bccc61a20623ca577e2ff49b878f63145c06ab0fb1d04cf9846f909e4524a96c"
+      },
+      "metadata": {
+        "rfmsu": "0.4.0.dev0",
+        "source": "src/rfmsu/__init__.py (development source checkout)",
+        "python": "3.10.19 | packaged by conda-forge | (main, Jan 26 2026, 23:45:08) [GCC 14.3.0]",
+        "numpy": "2.2.6",
+        "sklearn": "1.7.2",
+        "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+        "processor": "x86_64",
+        "cython": "3.3.2",
+        "thread_environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1"
+        },
+        "cython_available": true,
+        "parameters": {
+          "arff": null,
+          "data_dir": null,
+          "dataset": [
+            "synthetic100",
+            "synthetic500"
+          ],
+          "bootstrap": "sample",
+          "global_discretization": false,
+          "trees": 100,
+          "folds": 3,
+          "k": 13,
+          "max_depth": 4,
+          "seed": 42,
+          "data_seed": 20261222,
+          "repeat": 1,
+          "output": "<results-directory>/opt-synthetic-100/fold_results.csv"
+        },
+        "datasets": [
+          "synthetic100",
+          "synthetic500"
+        ],
+        "dataset_sha256": {}
+      }
+    },
+    {
+      "run": "opt-leukemia-100",
+      "original_file_sha256": {
+        "fold_results.csv": "ecaacc7593acd63bbc6abc0a57368a690e136a089e8c70460b5cf804f8b1a840",
+        "fold_results_summary.csv": "3197b34c80cddaf3474aacf95124c1eb5a209e3b4d96d915f0d34eeba5c3f496",
+        "fold_results.json": "18e65a7652f6097a96a1c65a07e7446238d23d852f902a46c28e2ba5b32ab8b4"
+      },
+      "metadata": {
+        "rfmsu": "0.4.0.dev0",
+        "source": "src/rfmsu/__init__.py (development source checkout)",
+        "python": "3.10.19 | packaged by conda-forge | (main, Jan 26 2026, 23:45:08) [GCC 14.3.0]",
+        "numpy": "2.2.6",
+        "sklearn": "1.7.2",
+        "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+        "processor": "x86_64",
+        "cython": "3.3.2",
+        "thread_environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1"
+        },
+        "cython_available": true,
+        "parameters": {
+          "arff": null,
+          "data_dir": "<external-dataset-directory>",
+          "dataset": [
+            "leukemia"
+          ],
+          "bootstrap": "weighted",
+          "global_discretization": false,
+          "trees": 100,
+          "folds": 3,
+          "k": 13,
+          "max_depth": 0,
+          "seed": 1,
+          "data_seed": 20261222,
+          "repeat": 1,
+          "output": "<results-directory>/opt-leukemia-100/fold_results.csv"
+        },
+        "datasets": [
+          "leukemia"
+        ],
+        "dataset_sha256": {
+          "leukemia": "c47a6983ce107c067485bc28c4a679a0176eb251a5d1340bb9577b44367a6cb0"
+        }
+      }
+    },
+    {
+      "run": "opt-ovarian-100",
+      "original_file_sha256": {
+        "fold_results.csv": "4a7079e0b09513a56ebc1f2ab55c0d5c64a13d9235c5ae17d5dc12c1db9e44ec",
+        "fold_results_summary.csv": "cd560a6a0b92164eb3b9ef8baafce2d0cdfda629c9a4898991908ecf544a1029",
+        "fold_results.json": "98d7a033bc467bba50c7b410a8714cbb7c92464161140e606f024019f7b59bfb"
+      },
+      "metadata": {
+        "rfmsu": "0.4.0.dev0",
+        "source": "src/rfmsu/__init__.py (development source checkout)",
+        "python": "3.10.19 | packaged by conda-forge | (main, Jan 26 2026, 23:45:08) [GCC 14.3.0]",
+        "numpy": "2.2.6",
+        "sklearn": "1.7.2",
+        "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+        "processor": "x86_64",
+        "cython": "3.3.2",
+        "thread_environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1"
+        },
+        "cython_available": true,
+        "parameters": {
+          "arff": null,
+          "data_dir": "<external-dataset-directory>",
+          "dataset": [
+            "ovarian"
+          ],
+          "bootstrap": "weighted",
+          "global_discretization": false,
+          "trees": 100,
+          "folds": 3,
+          "k": 14,
+          "max_depth": 0,
+          "seed": 1,
+          "data_seed": 20261222,
+          "repeat": 1,
+          "output": "<results-directory>/opt-ovarian-100/fold_results.csv"
+        },
+        "datasets": [
+          "ovarian"
+        ],
+        "dataset_sha256": {
+          "ovarian": "277c8ffb77c7366fe15ea51f89879cd1efcaa9dedc13d0ae12ec743f39936858"
+        }
+      }
+    },
+    {
+      "run": "opt-breast_cancer_chin-100",
+      "original_file_sha256": {
+        "fold_results.csv": "65a72320b2ead10e095eec9df6ff5a3cbd74085e8dd9f53642e80a5a9a38dedd",
+        "fold_results_summary.csv": "ebaf472ff34e183fe6a19999b017b1efe261b816d22d8e99474237233c49942e",
+        "fold_results.json": "90676c8c6d560e77826044aad1c27cd5502ac546f834f6dae4cc14aaa57d28e1"
+      },
+      "metadata": {
+        "rfmsu": "0.4.0.dev0",
+        "source": "src/rfmsu/__init__.py (development source checkout)",
+        "python": "3.10.19 | packaged by conda-forge | (main, Jan 26 2026, 23:45:08) [GCC 14.3.0]",
+        "numpy": "2.2.6",
+        "sklearn": "1.7.2",
+        "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+        "processor": "x86_64",
+        "cython": "3.3.2",
+        "thread_environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1"
+        },
+        "cython_available": true,
+        "parameters": {
+          "arff": null,
+          "data_dir": "<external-dataset-directory>",
+          "dataset": [
+            "breast_cancer_chin"
+          ],
+          "bootstrap": "weighted",
+          "global_discretization": false,
+          "trees": 100,
+          "folds": 3,
+          "k": 15,
+          "max_depth": 0,
+          "seed": 1,
+          "data_seed": 20261222,
+          "repeat": 1,
+          "output": "<results-directory>/opt-breast_cancer_chin-100/fold_results.csv"
+        },
+        "datasets": [
+          "breast_cancer_chin"
+        ],
+        "dataset_sha256": {
+          "breast_cancer_chin": "f0d3ad7a82525e4fa5e6ab71de3b9a122e1b79defc9503622f9a8bdf766be8c4"
+        }
+      }
+    },
+    {
+      "run": "opt-crohn_burczynski-100",
+      "original_file_sha256": {
+        "fold_results.csv": "1b640931cf4e61da3bebb908937b9c8cb1c98e0c0951e3ee3252a15cba6a844a",
+        "fold_results_summary.csv": "d907fc08e88979974021067ec0301cdbd4d6dc67c7e14e5b4d18639d02a3bb0c",
+        "fold_results.json": "a207bcd1e39a100e1cfeffb9b11070a238d91a5c7d96877296884ff7a5f82d6e"
+      },
+      "metadata": {
+        "rfmsu": "0.4.0.dev0",
+        "source": "src/rfmsu/__init__.py (development source checkout)",
+        "python": "3.10.19 | packaged by conda-forge | (main, Jan 26 2026, 23:45:08) [GCC 14.3.0]",
+        "numpy": "2.2.6",
+        "sklearn": "1.7.2",
+        "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+        "processor": "x86_64",
+        "cython": "3.3.2",
+        "thread_environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1"
+        },
+        "cython_available": true,
+        "parameters": {
+          "arff": null,
+          "data_dir": "<external-dataset-directory>",
+          "dataset": [
+            "crohn_burczynski"
+          ],
+          "bootstrap": "weighted",
+          "global_discretization": false,
+          "trees": 100,
+          "folds": 3,
+          "k": 15,
+          "max_depth": 0,
+          "seed": 1,
+          "data_seed": 20261222,
+          "repeat": 1,
+          "output": "<results-directory>/opt-crohn_burczynski-100/fold_results.csv"
+        },
+        "datasets": [
+          "crohn_burczynski"
+        ],
+        "dataset_sha256": {
+          "crohn_burczynski": "308289f09737d17c858fbda38002a8e8ca1f6ef6c00f1d6220ab6a473db57f6f"
+        }
+      }
+    }
+  ]
+}

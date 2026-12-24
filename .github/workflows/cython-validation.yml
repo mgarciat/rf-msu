@@ -30,6 +30,8 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
+      - name: Verify archived 100-tree benchmark
+        run: python scripts/check_optimized_benchmark_archive.py
       - name: Install package and optional compiler dependencies
         run: |
           python -m pip install ".[test,cython]" "scikit-learn==${{ matrix.sklearn }}"

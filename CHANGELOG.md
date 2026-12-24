@@ -12,6 +12,9 @@ All notable changes to RFMSU will be documented in this file.
 - Exact paired equivalence tests and reproducible performance benchmarks
   against RFMSU-LD and the original RFMSU algorithm.
 - Gallery examples 20–21 and archived high-dimensional pilot evidence.
+- Archived 100-tree benchmark on two synthetic and four real datasets
+  (72 fits, 54/54 exact optimized-versus-LD comparisons), with
+  gallery examples 22–24 and an archive integrity/equivalence audit.
 
 ### Compatibility
 
