@@ -57,20 +57,24 @@ To use experimental local lazy MSU discretization instead, import
 Install the published RFMSU Python distribution with scikit-learn support:
 
 ```bash
-python -m pip install "rfmsu[sklearn]>=0.3.0"
+python -m pip install "rfmsu[sklearn]>=0.4.0"
 ```
 
 
-## Optional compiled RFMSU optimizations (development source)
+## Optional compiled RFMSU optimizations
 
 Install and build the optional kernels in the active environment:
 
 ```bash
-python -m pip install ".[sklearn,cython]"
+python -m pip install "rfmsu[sklearn,cython]>=0.4.0"
 python -m rfmsu.build_opt_kernels
 python -c "from rfmsu import CYTHON_AVAILABLE; assert CYTHON_AVAILABLE"
 ```
 
 Install a C compiler and matching Python development headers first.
+The package includes the Cython kernel source, not a precompiled
+platform-specific extension. Build it once in the active environment,
+then start a fresh Python process. From a source checkout, use
+`python -m pip install ".[sklearn,cython]"` before the build command.
 No compiler is needed for the native RFMSU, LD or OPT variants.
 See {doc}`optimized-variants` for the full guide.

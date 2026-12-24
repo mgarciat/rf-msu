@@ -9,7 +9,8 @@ RFMSU 0.2.1 adds a native conventional RandomForest fallback for
 unseen categorical values and rejects all-zero weights at the adapter
 boundary, without changing the original MSU criterion, split selection
 or bootstrap algorithm. RFMSU 0.3.0 adds separate experimental lazy MSU
-forest and tree adapters; the original estimators remain available.
+forest and tree adapters; RFMSU 0.4.0 also adds OPT, CY and CY-Fast
+forest and tree adapters. The original estimators remain available.
 
 | Native API | Scikit-learn API |
 | --- | --- |
@@ -104,7 +105,7 @@ fully weight-aware MSU selection remains a separate development task.
 
 The test runner executes the equivalence check and records it as an
 expected failure for seven affected RFMSU 0.3.0 configurations (including
-three LD configurations). The 0.4.0.dev0 runner additionally registers
+three LD configurations). The 0.4.0 runner additionally registers
 three OPT and six compiled CY/CY-Fast configurations with the same
 documented limitation. When the extension is not built, the six CY cases
 are explicitly listed as unavailable, not counted as passes. Compiled
@@ -120,7 +121,7 @@ Install the published Python package with the optional compatibility
 interface:
 
 ```bash
-python -m pip install "rfmsu[sklearn]>=0.3.0"
+python -m pip install "rfmsu[sklearn]>=0.4.0"
 ```
 
 For validation of the current development checkout, use a separate
@@ -138,7 +139,7 @@ the Jupyter kernel if an older RFMSU module has already been imported:
 
 ```python
 import sys
-sys.path.insert(0, "/path/to/rfmsu-0.3.0/src")
+sys.path.insert(0, "/path/to/rfmsu-0.4.0/src")
 import rfmsu
 print(rfmsu.__version__, rfmsu.__file__)
 from rfmsu import RFMSUClassifier
