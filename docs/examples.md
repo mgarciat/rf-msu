@@ -37,6 +37,10 @@ If RFMSU is already installed in another version, use a separate environment.
 | {doc}`22_optimized_100_efficiency.py <auto_examples/22_optimized_100_efficiency>` | Archived results | 100-tree timing and speedups across six datasets. |
 | {doc}`23_optimized_100_equivalence.py <auto_examples/23_optimized_100_equivalence>` | Archived results | Exact agreement and shared predictive performance. |
 | {doc}`24_optimized_100_savings.py <auto_examples/24_optimized_100_savings>` | Archived results | Aggregate time savings on real datasets. |
+| {doc}`25_fast2_numeric.py <auto_examples/25_fast2_numeric>` | Archived results | Fast2 pilot comparison. |
+| {doc}`26_fast2_real_efficiency.py <auto_examples/26_fast2_real_efficiency>` | Archived results | 100-tree real-data fit time and speedup. |
+| {doc}`27_fast2_exact_equivalence.py <auto_examples/27_fast2_exact_equivalence>` | Archived results | Exact recorded agreement and shared scores. |
+| {doc}`28_rfmsu_optimization_evolution.py <auto_examples/28_rfmsu_optimization_evolution>` | Archived results | Historical improvements within each independent benchmark. |
 
 ## 1. Classification
 
@@ -127,6 +131,12 @@ They use archived numerical results only.
 See {doc}`optimized-variants` for the optional build and paired benchmark,
 and {doc}`optimized-variants-100-benchmark` for the completed experiment.
 
+Example 25 plots the archived Fast2 pilot. See {doc}`fast2` for
+training, reproducible comparisons, and the finite-numeric route.
+Examples 26–28 plot the completed maintainer benchmark and the
+historical comparisons, without retraining. See {doc}`fast2-benchmark`
+for the archive and audit.
+
 ## Additional material
 
 The [historical technical manual](https://github.com/mgarciat/rf-msu/blob/main/manual/manual-0.1.2.pdf) contains
@@ -146,4 +156,6 @@ lazy-discretization-benchmark
 lazy-discretization-real-benchmark
 optimized-variants
 optimized-variants-100-benchmark
+fast2
+fast2-benchmark
 ```

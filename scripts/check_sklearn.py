@@ -20,12 +20,14 @@ from rfmsu.sklearn import (
     RandomForestMSUOPT,
     RandomForestMSUOPTCY,
     RandomForestMSUOPTCYFast,
+    RandomForestMSUOPTCYFast2,
     TreeClassifier,
     TreeClassifierMSU,
     TreeClassifierMSULD,
     TreeClassifierMSUOPT,
     TreeClassifierMSUOPTCY,
     TreeClassifierMSUOPTCYFast,
+    TreeClassifierMSUOPTCYFast2,
 )
 
 CHECK = "check_sample_weight_equivalence_on_dense_data"
@@ -66,6 +68,7 @@ for forest, tree in (
     (RandomForestMSUOPT, TreeClassifierMSUOPT),
     (RandomForestMSUOPTCY, TreeClassifierMSUOPTCY),
     (RandomForestMSUOPTCYFast, TreeClassifierMSUOPTCYFast),
+    (RandomForestMSUOPTCYFast2, TreeClassifierMSUOPTCYFast2),
 ):
     for mode in ("sample", "weighted"):
         CASES[f"{forest.__name__}_{mode}"] = (

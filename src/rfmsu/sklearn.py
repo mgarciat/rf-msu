@@ -33,6 +33,13 @@ from .random_tree_msu_opt_cy import TreeClassifierMSUOPTCY as _NativeTreeMSUOPTC
 from .random_tree_msu_opt_cy import (
     TreeClassifierMSUOPTCYFast as _NativeTreeMSUOPTCYFast,
 )
+from .random_forest_msu_opt_cy_fast2 import (
+    RandomForestMSUOPTCYFast2 as _NativeForestMSUOPTCYFast2,
+)
+from .random_tree_msu_opt_cy_fast2 import (
+    TreeClassifierMSUOPTCYFast2 as _NativeTreeMSUOPTCYFast2,
+)
+
 
 __all__ = [
     "RandomForest", "RandomForestMSU", "RandomForestMSULD",
@@ -381,3 +388,14 @@ class TreeClassifierMSUOPTCYFast(TreeClassifierMSUOPTCY):
     """Cython kernels with optional fast split entropy."""
 
     _native_class = _NativeTreeMSUOPTCYFast
+
+class RandomForestMSUOPTCYFast2(RandomForestMSUOPTCYFast):
+    """Fast2 finite numeric training views and cached MSU prefixes."""
+
+    _native_class = _NativeForestMSUOPTCYFast2
+
+
+class TreeClassifierMSUOPTCYFast2(TreeClassifierMSUOPTCYFast):
+    """Individual Fast2 tree, with original Fast fallback."""
+
+    _native_class = _NativeTreeMSUOPTCYFast2

@@ -7,6 +7,8 @@ from .random_forest_msu import RandomForestMSU
 from .random_forest_msu_ld import RandomForestMSULD
 from .random_forest_msu_opt import RandomForestMSUOPT
 from .random_forest_msu_opt_cy import RandomForestMSUOPTCY, RandomForestMSUOPTCYFast
+from .random_forest_msu_opt_cy_fast2 import RandomForestMSUOPTCYFast2
+from .random_tree_msu_opt_cy_fast2 import TreeClassifierMSUOPTCYFast2, TreeMSUOPTCYFast2
 from .random_forest import RandomForest
 from .random_tree_msu import TreeClassifierMSU, TreeMSU
 from .random_tree_msu_ld import TreeClassifierMSULD, TreeMSULD
@@ -17,19 +19,22 @@ from .random_tree_msu_opt_cy import (
 )
 from .random_tree import TreeClassifier, Tree
 
-__version__ = "0.4.0"
+__version__ = "0.5.0.dev0"
 __all__ = [
     "RandomForestMSU",
     "RandomForestMSULD",
     "RandomForestMSUOPT",
     "RandomForestMSUOPTCY",
     "RandomForestMSUOPTCYFast",
+    "RandomForestMSUOPTCYFast2",
     "TreeClassifierMSUOPT",
     "TreeClassifierMSUOPTCY",
     "TreeClassifierMSUOPTCYFast",
+    "TreeClassifierMSUOPTCYFast2",
     "TreeMSUOPT",
     "TreeMSUOPTCY",
     "TreeMSUOPTCYFast",
+    "TreeMSUOPTCYFast2",
     "CYTHON_AVAILABLE",
     "RandomForest",
     "TreeClassifierMSU",
@@ -49,6 +54,7 @@ def __getattr__(name):
         "RFMSUOPTClassifier": "RandomForestMSUOPT",
         "RFMSUOPTCYClassifier": "RandomForestMSUOPTCY",
         "RFMSUOPTCYFastClassifier": "RandomForestMSUOPTCYFast",
+        "RFMSUOPTCYFast2Classifier": "RandomForestMSUOPTCYFast2",
     }
     if name in aliases:
         try:

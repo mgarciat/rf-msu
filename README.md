@@ -95,6 +95,19 @@ experiments CY-Fast reduced the total fit time from 8.12 to 1.15 hours
 record zero maximum probability difference; timings are
 environment-dependent.
 
+## Experimental Fast2 (development source)
+
+The 0.5.0.dev0 branch introduces a separate
+`RandomForestMSUOPTCYFast2` and corresponding tree classifier. Fast2
+uses indexed finite-numeric training data, faster Fayyad–Irani,
+and cached ordered MSU path ranks, with Fast fallback for unsupported
+inputs. The published 0.4.0 remains unchanged. See the
+[Fast2 development guide](docs/fast2.md) and
+[completed paired benchmark](docs/fast2-benchmark.md). The maintainer's
+39/39 exact paired comparisons include a 100-tree experiment on four
+real high-dimensional datasets: Fast2 reduced aggregate fit time
+by 48.95% (1.96x) relative to Fast in that experiment.
+
 ## Main features
 
 - Multivariate information-theoretic splitting criterion.
@@ -234,7 +247,7 @@ and implementation details may differ.
 
 ### Scientific example gallery
 
-RFMSU provides twenty-four reproducible examples:
+The development source provides twenty-eight reproducible examples:
 
 | Example | Topic |
 |---------|-------|
@@ -262,6 +275,10 @@ RFMSU provides twenty-four reproducible examples:
 | 22 | Training efficiency on six datasets with 100 trees |
 | 23 | Exact predictive and structural agreement of optimized variants |
 | 24 | Aggregate training-time savings on four real datasets |
+| 25 | Fast2 pilot: finite numeric training efficiency |
+| 26 | Fast2 training efficiency on four real datasets |
+| 27 | Exact Fast/Fast2 agreement in 39 paired comparisons |
+| 28 | Historical optimization evolution across independent studies |
 
 The examples cover both practical usage and illustrative scientific
 experiments. They include automatically generated figures, execution

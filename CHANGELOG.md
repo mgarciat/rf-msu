@@ -2,6 +2,19 @@
 
 All notable changes to RFMSU will be documented in this file.
 
+## [Unreleased]
+
+### Added
+
+- Experimental Fast2 native and scikit-learn forest/tree variants using
+  shared numeric row views, cached Fayyad–Irani cut positions and
+  ordered MSU path ranks. Original Fast fallback for unsupported inputs.
+- Paired Fast/Fast2 benchmark, equivalence regressions, and gallery
+  example 25. Preliminary local benchmark: 15 exact pairs.
+- Archived the maintainer's completed Fast2 benchmark: 39/39 exact
+  comparisons across seven runs, with 48.95% lower aggregate fit time
+  on four real datasets; archive audit and gallery examples 26–28.
+
 ## [0.4.0]
 
 ### Added

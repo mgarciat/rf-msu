@@ -1,0 +1,313 @@
+{
+  "description": "Maintainer-provided Fast/Fast2 paired benchmark",
+  "rfmsu": "0.5.0.dev0",
+  "reported_completion_date": "2026-12-25",
+  "source_archive_sha256": "78863a67ec06b87cf808328d3d572b58679a2eb52f01c786c31bffd916e4900d",
+  "notes": [
+    "Seven original runs combined, retaining every CSV record value and adding a run column; LF line endings.",
+    "Personal absolute paths in metadata replaced by placeholders.",
+    "Original input-file hashes and external dataset SHA-256 digests retained.",
+    "No external training datasets, fitted models or full probability arrays redistributed.",
+    "The archive does not record an exact CPU model, Cython version or explicit source commit hash."
+  ],
+  "runs": [
+    {
+      "run": "fast2-pilot",
+      "original_file_sha256": {
+        "fold_results.csv": "3b367fc9f8a4871fb6a4f99163c5dfb02ac6b727d68ea643282182e473945de0",
+        "summary.csv": "bab6bf5ac831c1c14a1fac04a84eeb1028376ba459edeac37e3adaf14887be46",
+        "experiment.json": "d9ddf6142f7337eb284f982685c9a4dfc0a6e854c6eb437cfade5bcb810b5962"
+      },
+      "metadata": {
+        "rfmsu": "0.5.0.dev0",
+        "python": "3.10.19 | packaged by conda-forge | (main, Jan 26 2026, 23:45:08) [GCC 14.3.0]",
+        "numpy": "1.26.4",
+        "sklearn": "1.7.2",
+        "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+        "cython_available": true,
+        "parameters": {
+          "dataset": null,
+          "data_dir": null,
+          "trees": 3,
+          "folds": 3,
+          "repeat": 1,
+          "k": 13,
+          "max_depth": 4,
+          "bootstrap": "sample",
+          "seed": 42,
+          "data_seed": 20261222,
+          "output_dir": "<results-directory>/fast2-pilot"
+        },
+        "datasets": [
+          "iris",
+          "wine",
+          "breast_cancer",
+          "synthetic100",
+          "synthetic500"
+        ],
+        "dataset_sha256": {},
+        "thread_environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1"
+        }
+      }
+    },
+    {
+      "run": "fast2-synthetic-100",
+      "original_file_sha256": {
+        "fold_results.csv": "670261cefbb16e6d8ee5209ae7a79b2d5571b3f11faceb62a56fbc094c3106ff",
+        "summary.csv": "c65366f6de9babfeb2b13a98d79c05789d2f39a0d8317f9ecf3302b3df589602",
+        "experiment.json": "73dd3847a62656985cf2a03750fe7c08e2e07a54d11532a28a85519184264fb9"
+      },
+      "metadata": {
+        "rfmsu": "0.5.0.dev0",
+        "python": "3.10.19 | packaged by conda-forge | (main, Jan 26 2026, 23:45:08) [GCC 14.3.0]",
+        "numpy": "1.26.4",
+        "sklearn": "1.7.2",
+        "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+        "cython_available": true,
+        "parameters": {
+          "dataset": [
+            "synthetic100",
+            "synthetic500"
+          ],
+          "data_dir": null,
+          "trees": 100,
+          "folds": 3,
+          "repeat": 1,
+          "k": 13,
+          "max_depth": 4,
+          "bootstrap": "sample",
+          "seed": 42,
+          "data_seed": 20261222,
+          "output_dir": "<results-directory>/fast2-synthetic-100"
+        },
+        "datasets": [
+          "synthetic100",
+          "synthetic500"
+        ],
+        "dataset_sha256": {},
+        "thread_environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1"
+        }
+      }
+    },
+    {
+      "run": "fast2-synthetic-weighted-100",
+      "original_file_sha256": {
+        "fold_results.csv": "77ce26a3033de90d047601a9e27b6f3d17368d49ababb34fbbfd42992ddcc1c7",
+        "summary.csv": "6c8f034ddaea51a2ec87bb77d1b12e53a0975d4131ecce1f95b00436e74786d1",
+        "experiment.json": "ae8e676f3b424d03feb2177423d7b40964299dbfbceecc4c0c5638d7a90d63c6"
+      },
+      "metadata": {
+        "rfmsu": "0.5.0.dev0",
+        "python": "3.10.19 | packaged by conda-forge | (main, Jan 26 2026, 23:45:08) [GCC 14.3.0]",
+        "numpy": "1.26.4",
+        "sklearn": "1.7.2",
+        "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+        "cython_available": true,
+        "parameters": {
+          "dataset": [
+            "synthetic100",
+            "synthetic500"
+          ],
+          "data_dir": null,
+          "trees": 100,
+          "folds": 3,
+          "repeat": 1,
+          "k": 13,
+          "max_depth": 0,
+          "bootstrap": "weighted",
+          "seed": 1,
+          "data_seed": 20261222,
+          "output_dir": "<results-directory>/fast2-synthetic-weighted-100"
+        },
+        "datasets": [
+          "synthetic100",
+          "synthetic500"
+        ],
+        "dataset_sha256": {},
+        "thread_environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1"
+        }
+      }
+    },
+    {
+      "run": "fast2-leukemia-100",
+      "original_file_sha256": {
+        "fold_results.csv": "2164b43534b1240ed82f318d004ee5795f9132dfddab01f527dd74196582c093",
+        "summary.csv": "9168cc2b8be9fc8a9ee8431a1188eb64857e4d0bb18588519f351b7654fbc132",
+        "experiment.json": "b7a437115100b7ce94812a9bf38cce8dc5f63edaf9577b4c3f9a90f0401309f5"
+      },
+      "metadata": {
+        "rfmsu": "0.5.0.dev0",
+        "python": "3.10.19 | packaged by conda-forge | (main, Jan 26 2026, 23:45:08) [GCC 14.3.0]",
+        "numpy": "1.26.4",
+        "sklearn": "1.7.2",
+        "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+        "cython_available": true,
+        "parameters": {
+          "dataset": [
+            "leukemia"
+          ],
+          "data_dir": "<external-dataset-directory>",
+          "trees": 100,
+          "folds": 3,
+          "repeat": 1,
+          "k": 13,
+          "max_depth": 0,
+          "bootstrap": "weighted",
+          "seed": 1,
+          "data_seed": 20261222,
+          "output_dir": "<results-directory>/fast2-leukemia-100"
+        },
+        "datasets": [
+          "leukemia"
+        ],
+        "dataset_sha256": {
+          "leukemia": "c47a6983ce107c067485bc28c4a679a0176eb251a5d1340bb9577b44367a6cb0"
+        },
+        "thread_environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1"
+        }
+      }
+    },
+    {
+      "run": "fast2-ovarian-100",
+      "original_file_sha256": {
+        "fold_results.csv": "a93c7e791a6d38c65446cfbf0c97ee2ae87014103ce31c136a2d410b4622d6c2",
+        "summary.csv": "f837ca7bd4885b055ec18aad44be49e4765fadfd9298bff991cb707cf92ce05d",
+        "experiment.json": "b6b1a1ad2dc1f0aa96cf9bde8a5c95c41d1ab6fb5d08b784bc059affc79bceba"
+      },
+      "metadata": {
+        "rfmsu": "0.5.0.dev0",
+        "python": "3.10.19 | packaged by conda-forge | (main, Jan 26 2026, 23:45:08) [GCC 14.3.0]",
+        "numpy": "1.26.4",
+        "sklearn": "1.7.2",
+        "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+        "cython_available": true,
+        "parameters": {
+          "dataset": [
+            "ovarian"
+          ],
+          "data_dir": "<external-dataset-directory>",
+          "trees": 100,
+          "folds": 3,
+          "repeat": 1,
+          "k": 14,
+          "max_depth": 0,
+          "bootstrap": "weighted",
+          "seed": 1,
+          "data_seed": 20261222,
+          "output_dir": "<results-directory>/fast2-ovarian-100"
+        },
+        "datasets": [
+          "ovarian"
+        ],
+        "dataset_sha256": {
+          "ovarian": "277c8ffb77c7366fe15ea51f89879cd1efcaa9dedc13d0ae12ec743f39936858"
+        },
+        "thread_environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1"
+        }
+      }
+    },
+    {
+      "run": "fast2-breast_cancer_chin-100",
+      "original_file_sha256": {
+        "fold_results.csv": "a4cf9eeeb43ee0704fba6983090cd9bf047f2765816173bddbb39b1276368684",
+        "summary.csv": "eeef744abe25845555f9e78d36d15dadf63412a327f74cea060e956b32d5ca42",
+        "experiment.json": "9f6fe0f23a37c0ca33dd63f62cb82defc686ec84a19c5abc75a16fa1da1670e4"
+      },
+      "metadata": {
+        "rfmsu": "0.5.0.dev0",
+        "python": "3.10.19 | packaged by conda-forge | (main, Jan 26 2026, 23:45:08) [GCC 14.3.0]",
+        "numpy": "1.26.4",
+        "sklearn": "1.7.2",
+        "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+        "cython_available": true,
+        "parameters": {
+          "dataset": [
+            "breast_cancer_chin"
+          ],
+          "data_dir": "<external-dataset-directory>",
+          "trees": 100,
+          "folds": 3,
+          "repeat": 1,
+          "k": 15,
+          "max_depth": 0,
+          "bootstrap": "weighted",
+          "seed": 1,
+          "data_seed": 20261222,
+          "output_dir": "<results-directory>/fast2-breast_cancer_chin-100"
+        },
+        "datasets": [
+          "breast_cancer_chin"
+        ],
+        "dataset_sha256": {
+          "breast_cancer_chin": "f0d3ad7a82525e4fa5e6ab71de3b9a122e1b79defc9503622f9a8bdf766be8c4"
+        },
+        "thread_environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1"
+        }
+      }
+    },
+    {
+      "run": "fast2-crohn_burczynski-100",
+      "original_file_sha256": {
+        "fold_results.csv": "009f4c47efa40124dcf8d3957d08ad0f32e86f23741df3b4926b1a3fe421343e",
+        "summary.csv": "ae127bb48b68bdd36ac9b4f0ef93cfe75e7b0bd71ea2b94ae767c6e8e616abca",
+        "experiment.json": "83826ae00689ea0d7d513ea60c1ccff90746ae6e663dd22c38e56acedc2fb2a1"
+      },
+      "metadata": {
+        "rfmsu": "0.5.0.dev0",
+        "python": "3.10.19 | packaged by conda-forge | (main, Jan 26 2026, 23:45:08) [GCC 14.3.0]",
+        "numpy": "1.26.4",
+        "sklearn": "1.7.2",
+        "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+        "cython_available": true,
+        "parameters": {
+          "dataset": [
+            "crohn_burczynski"
+          ],
+          "data_dir": "<external-dataset-directory>",
+          "trees": 100,
+          "folds": 3,
+          "repeat": 1,
+          "k": 15,
+          "max_depth": 0,
+          "bootstrap": "weighted",
+          "seed": 1,
+          "data_seed": 20261222,
+          "output_dir": "<results-directory>/fast2-crohn_burczynski-100"
+        },
+        "datasets": [
+          "crohn_burczynski"
+        ],
+        "dataset_sha256": {
+          "crohn_burczynski": "308289f09737d17c858fbda38002a8e8ca1f6ef6c00f1d6220ab6a473db57f6f"
+        },
+        "thread_environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1"
+        }
+      }
+    }
+  ],
+  "archive_sha256": {
+    "fold_results.csv": "c8d09c2cade300598ac710853bd4d9409a1e3b0aa8a16a88582142f40616c195",
+    "summary.csv": "c2f9871c207b484ec6694aed731ba7c9298ee041f82cb954f5d839d1cdfa28ae"
+  }
+}

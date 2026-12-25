@@ -480,6 +480,10 @@ class TreeMSU(Tree):
         return subsets
 
 
+    def _coerce_node_X(self, X):
+        """Default node representation; specialized variants may use row views."""
+        return np.asarray(X, dtype=object)
+
     def build_tree_msu(
         self,
         X: np.ndarray,
@@ -546,7 +550,7 @@ class TreeMSU(Tree):
         if row_ids.shape[0] != X.shape[0]:
             raise ValueError("row_ids debe tener la misma longitud que X.")
 
-        X = np.asarray(X, dtype=object)
+        X = self._coerce_node_X(X)
         y = np.asarray(y, dtype=np.int64)
         weights = np.asarray(weights, dtype=np.float64)
         class_probs = np.asarray(class_probs, dtype=np.float64)
@@ -1139,6 +1143,10 @@ class TreeClassifierMSU(TreeClassifier):
             n_jobs=n_jobs,
         )
 
+    def _coerce_fit_X(self, X):
+        """Default training representation (legacy mixed-data behavior)."""
+        return np.asarray(X, dtype=object)
+
     def fit(
         self,
         X: np.ndarray,
@@ -1181,7 +1189,7 @@ class TreeClassifierMSU(TreeClassifier):
         TreeClassifierMSU
             Fitted estimator with a ``TreeMSU`` root stored in ``tree``.
         """
-        X = np.asarray(X, dtype=object)
+        X = self._coerce_fit_X(X)
         y = np.asarray(y)
 
 

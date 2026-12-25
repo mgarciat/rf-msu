@@ -1,5 +1,19 @@
 # Validation report — RFMSU
 
+## RFMSU 0.5.0.dev0 Fast2 development validation
+
+The {doc}`fast2` guide reports exact-equivalence tests, preliminary
+paired timing measurements, three new estimator-check configurations,
+and the finite numeric route restrictions. These local results are
+development validation; no new PyPI release is implied.
+
+The {doc}`fast2-benchmark` report archives seven maintainer runs
+reported on 25 December 2026. Its audit confirms 39/39 exact recorded
+pairs, 78 fits, all Fast2 numeric paths active and zero maximum
+probability differences. The 12 real-data pairs reduced aggregate
+fit time by 48.95% (1.96x) relative to Fast; archive checks verify the
+recorded evidence, not an independent rerun.
+
 ## RFMSU 0.4.0.dev0 optimized variants
 
 The {doc}`optimized-variants` guide describes the focused scientific
