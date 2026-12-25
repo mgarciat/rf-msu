@@ -72,7 +72,7 @@ compiled extension. Install the optional dependencies and build the
 extension in the active Python environment:
 
 ```bash
-python -m pip install "rfmsu[sklearn,cython]>=0.4.0"
+python -m pip install "rfmsu[sklearn,cython]>=0.5.0"
 python -m rfmsu.build_opt_kernels
 python -c "from rfmsu import CYTHON_AVAILABLE; assert CYTHON_AVAILABLE"
 ```
@@ -95,13 +95,13 @@ experiments CY-Fast reduced the total fit time from 8.12 to 1.15 hours
 record zero maximum probability difference; timings are
 environment-dependent.
 
-## Experimental Fast2 (development source)
+## Experimental Fast2 (0.5.0)
 
-The 0.5.0.dev0 branch introduces a separate
+RFMSU 0.5.0 introduces a separate
 `RandomForestMSUOPTCYFast2` and corresponding tree classifier. Fast2
 uses indexed finite-numeric training data, faster Fayyad–Irani,
 and cached ordered MSU path ranks, with Fast fallback for unsupported
-inputs. The published 0.4.0 remains unchanged. See the
+inputs. All previously available classifiers are retained. See the
 [Fast2 development guide](docs/fast2.md) and
 [completed paired benchmark](docs/fast2-benchmark.md). The maintainer's
 39/39 exact paired comparisons include a 100-tree experiment on four
@@ -117,7 +117,7 @@ by 48.95% (1.96x) relative to Fast in that experiment.
 - Local and global MSU discretization.
 - Two RFMSU bootstrap representations: explicit sampling and weighting.
 - Optional observation weights, out-of-bag evaluation, and parallel execution.
-- Scikit-learn adapters for twelve classifiers, including Pipeline,
+- Scikit-learn adapters for fourteen classifiers, including Pipeline,
   cross-validation, and GridSearchCV support.
 - Original Java/Weka implementation and native Python API retained.
 
@@ -128,13 +128,13 @@ RFMSU requires Python 3.10 or later.
 ### Native Python API
 
 ```bash
-python -m pip install "rfmsu>=0.4.0"
+python -m pip install "rfmsu>=0.5.0"
 ```
 
 ### Scikit-learn API
 
 ```bash
-python -m pip install "rfmsu[sklearn]>=0.4.0"
+python -m pip install "rfmsu[sklearn]>=0.5.0"
 ```
 
 The optional `sklearn` extra requires scikit-learn >= 1.7.2.
@@ -247,7 +247,7 @@ and implementation details may differ.
 
 ### Scientific example gallery
 
-The development source provides twenty-eight reproducible examples:
+RFMSU provides twenty-eight reproducible examples:
 
 | Example | Topic |
 |---------|-------|

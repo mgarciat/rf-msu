@@ -1,9 +1,9 @@
-# RFMSU-Fast2 (experimental development variant)
+# RFMSU-Fast2 (experimental variant)
 
-RFMSU 0.5.0.dev0 introduces `RandomForestMSUOPTCYFast2`,
+RFMSU 0.5.0 introduces `RandomForestMSUOPTCYFast2`,
 `TreeClassifierMSUOPTCYFast2` and `TreeMSUOPTCYFast2` as separate
 classes. RFMSU 0.4.0 and every existing classifier remain available.
-This development branch is not a new PyPI release.
+Fast2 is available as an optional Cython-accelerated classifier.
 
 ## Implementation
 
