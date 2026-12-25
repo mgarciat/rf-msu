@@ -31,7 +31,9 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - name: Verify archived 100-tree benchmark
-        run: python scripts/check_optimized_benchmark_archive.py
+        run: |
+          python scripts/check_optimized_benchmark_archive.py
+          python scripts/check_fast2_benchmark_archive.py
       - name: Install package and optional compiler dependencies
         run: |
           python -m pip install ".[test,cython]" "scikit-learn==${{ matrix.sklearn }}"
@@ -42,12 +44,14 @@ jobs:
           python -c "from rfmsu import CYTHON_AVAILABLE; assert CYTHON_AVAILABLE"
       - name: Exact equivalence and compiled kernel tests
         run: |
-          python -m pytest -v tests/test_rfmsuopt.py tests/test_rfmsuopt_cython.py tests/test_optimized_integration.py --junitxml=optimized-tests.xml
+          python -m pytest -v tests/test_rfmsuopt.py tests/test_rfmsuopt_cython.py tests/test_optimized_integration.py tests/test_fast2.py --junitxml=optimized-tests.xml
       - name: Paired performance benchmark (smoke test)
         run: |
           python examples/benchmark_optimized_variants.py \
             --dataset iris --dataset synthetic100 --trees 2 --folds 2 --k 3 \
             --output optimized-benchmark/fold_results.csv
+          python examples/benchmark_fast2.py --dataset iris --trees 2 \
+            --folds 2 --k 3 --output-dir fast2-benchmark
       - name: Estimator API checks (compiled variants)
         run: |
           python scripts/check_sklearn.py \
@@ -57,6 +61,9 @@ jobs:
             --case RandomForestMSUOPTCYFast_sample \
             --case RandomForestMSUOPTCYFast_weighted \
             --case TreeClassifierMSUOPTCYFast \
+            --case RandomForestMSUOPTCYFast2_sample \
+            --case RandomForestMSUOPTCYFast2_weighted \
+            --case TreeClassifierMSUOPTCYFast2 \
             --json compiled-estimator-checks.json
       - uses: actions/upload-artifact@v6
         if: always()
@@ -66,3 +73,4 @@ jobs:
             optimized-tests.xml
             compiled-estimator-checks.json
             optimized-benchmark/
+            fast2-benchmark/

@@ -1,8 +1,9 @@
-# Python API reference — RFMSU 0.4.0
+# Python API reference — RFMSU 0.5.0.dev0
 
 This reference documents the scikit-learn adapters, not the low-level
 native tree implementation. For native internals see the
-[historical technical manual](../manual/manual-0.1.2.pdf). Import the
+[historical technical manual](https://github.com/mgarciat/rf-msu/blob/main/manual/manual-0.1.2.pdf).
+Import the
 adapters from `rfmsu.sklearn` after installing the `sklearn` extra.
 
 ## Class index
@@ -226,3 +227,12 @@ extension is needed for renewed training. The global discretization path
 uses the original MSU scoring rather than the node-local entropy cache.
 
 See {doc}`optimized-variants` for installation, benchmarks and limitations.
+
+## RFMSU-OPT-CY-Fast2 (experimental)
+
+`RandomForestMSUOPTCYFast2` and `TreeClassifierMSUOPTCYFast2`
+inherit the corresponding Fast API and require the same compiled
+Cython extension. The new branch accelerates local, finite numeric
+training; other inputs follow the original Fast path. The alias
+`RFMSUOPTCYFast2Classifier` selects the scikit-learn forest adapter.
+See {doc}`fast2` for implementation, limitations and the paired benchmark.
