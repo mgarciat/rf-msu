@@ -5,6 +5,14 @@ RFMSU 0.5.0 introduces `RandomForestMSUOPTCYFast2`,
 classes. RFMSU 0.4.0 and every existing classifier remain available.
 Fast2 is available as an optional Cython-accelerated classifier.
 
+Starting with RFMSU 0.6.0, the public forest aliases `rfmsu.RandomForestMSU`
+and `rfmsu.RFMSUClassifier` select Fast2 when the compiled Cython kernels
+are available, and OPT otherwise. The original implementation remains
+available as `RandomForestMSUBase` and `RFMSUBaseClassifier`, respectively.
+Selection occurs at import time; restart Python after compiling the kernels.
+Use explicit variant names for reproducible experiments. Fast2 retains its
+experimental status and its internal Fast fallback for unsupported inputs.
+
 ## Implementation
 
 - **Fayyad–Irani:** fit and transform a single column directly using
@@ -139,6 +147,13 @@ study, using a distinct software environment, is documented in
 - {download}`Fold results <benchmarks/fast2_pilot/fold_results.csv>`
 - {download}`Summary <benchmarks/fast2_pilot/summary.csv>`
 - {download}`Experiment metadata <benchmarks/fast2_pilot/experiment.json>`
+
+## RFMSU 0.6.0 benchmark
+
+The archived 0.6.0 benchmark covers six datasets, two bootstrap modes, 396 fits and 324 exact paired comparisons. Fast2 achieved a 37.89x aggregate training speedup over Base with Cython (97.36% reduction); without Cython, OPT achieved 12.43x (91.96% reduction). These are measured results for the tested configurations, not universal guarantees.
+
+Fast2 also reduced aggregate training time by 45.54% relative to Fast.
+See the [benchmark report](rfmsu-060-benchmark.md).
 
 ## Regression validation
 

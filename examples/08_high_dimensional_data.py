@@ -12,7 +12,7 @@ noise features are appended to the same original data.
 All experiments use identical class labels and cross-validation
 partitions.
 
-RFMSU uses a Weka-inspired configuration with weighted bootstrap
+RFMSU-Base uses a Weka-inspired configuration with weighted bootstrap
 representation and node-level rediscretization.
 
 The experiment is illustrative and does not establish statistical
@@ -28,7 +28,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, balanced_accuracy_score
 from sklearn.model_selection import StratifiedKFold
 
-from rfmsu.sklearn import RandomForest, RandomForestMSU
+from rfmsu.sklearn import RandomForest, RandomForestMSUBase
 
 
 MODEL_SEED = 1
@@ -45,7 +45,7 @@ DIMENSIONS = [20, 100, 300]
 model_names = [
     "RF (scikit-learn)",
     "RF (Weka-inspired)",
-    "RFMSU",
+    "RFMSU-Base",
 ]
 
 colors = [
@@ -133,7 +133,7 @@ def build_classifiers(n_features):
         "RF (Weka-inspired)": RandomForest(
             **common,
         ),
-        "RFMSU": RandomForestMSU(
+        "RFMSU-Base": RandomForestMSUBase(
             **common,
             bootstrap_mode="weighted",
             rediscretize_msu_per_node=True,

@@ -5,11 +5,11 @@ Multivariate feature interactions
 This example illustrates the distinction between marginal relevance,
 multivariate interactions and the effect of feature representation.
 
-RFMSU is evaluated with numerical and categorical predictors using
+RFMSU-Base is evaluated with numerical and categorical predictors using
 the same native classifier and identical model parameters.
 
 The classifiers use a Weka-inspired configuration with 100 trees.
-RFMSU uses weighted bootstrap representation and rediscretization
+RFMSU-Base uses weighted bootstrap representation and rediscretization
 at each node.
 
 The experiments illustrate model behaviour rather than establishing
@@ -25,7 +25,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import balanced_accuracy_score
 from sklearn.model_selection import StratifiedKFold
 
-from rfmsu import RandomForestMSU
+from rfmsu import RandomForestMSUBase
 from rfmsu.sklearn import RandomForest
 from rfmsu.stat_utils import symmetrical_uncertainty
 from rfmsu.mstat_utils import msuXy
@@ -115,14 +115,14 @@ def build_classifiers(n_features):
             RandomForest(**common),
             {},
         ),
-        "RFMSU (numeric)": (
-            RandomForestMSU(**msu_params),
+        "RFMSU-Base (numeric)": (
+            RandomForestMSUBase(**msu_params),
             {
                 "feature_types": ["numeric"] * n_features
             },
         ),
-        "RFMSU (categorical)": (
-            RandomForestMSU(**msu_params),
+        "RFMSU-Base (categorical)": (
+            RandomForestMSUBase(**msu_params),
             {
                 "feature_types": ["categorical"] * n_features
             },
@@ -206,14 +206,14 @@ fig.suptitle("Marginal relevance versus multivariate interactions")
 # %%
 # **Classification and tree induction**
 #
-# The two RFMSU configurations use identical parameters.
+# The two RFMSU-Base configurations use identical parameters.
 # Only the declared numerical or categorical feature type changes.
 
 model_names = [
     "RF (scikit-learn)",
     "RF (Weka-inspired)",
-    "RFMSU (numeric)",
-    "RFMSU (categorical)",
+    "RFMSU-Base (numeric)",
+    "RFMSU-Base (categorical)",
 ]
 
 scores = {}
@@ -258,7 +258,7 @@ for name, data in datasets.items():
 
             scores[(name, model_name)].append(score)
 
-            if model_name.startswith("RFMSU"):
+            if model_name.startswith("RFMSU-Base"):
 
                 n_empty = sum(
                     len(tree.used_attributes()) == 0
@@ -279,7 +279,7 @@ for name, data in datasets.items():
             f"+/- {values.std(ddof=1):.3f}"
         )
 
-        if model_name.startswith("RFMSU"):
+        if model_name.startswith("RFMSU-Base"):
 
             mean_empty = np.mean(
                 empty_trees[(name, model_name)]
@@ -295,7 +295,7 @@ for name, data in datasets.items():
 # **Visual comparison**
 #
 # The first panel shows predictive performance. The second shows
-# the mean number of RFMSU trees without splits.
+# the mean number of RFMSU-Base trees without splits.
 
 fig, axes = plt.subplots(
     1,
@@ -377,7 +377,7 @@ for i, model_name in enumerate(model_names[2:]):
 ax.set_xticks(positions, list(datasets))
 ax.set_ylabel("Mean number of trees")
 ax.set_ylim(0, N_TREES + 10)
-ax.set_title("RFMSU trees without splits")
+ax.set_title("RFMSU-Base trees without splits")
 ax.grid(axis="y", alpha=0.2)
 ax.set_axisbelow(True)
 
@@ -387,7 +387,7 @@ fig.legend(
     ncols=2,
 )
 
-fig.suptitle("Effect of feature representation on RFMSU")
+fig.suptitle("Effect of feature representation on RFMSU-Base")
 
 if plt.get_backend().lower() != "agg":
     plt.show()

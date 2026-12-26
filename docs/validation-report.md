@@ -1,5 +1,25 @@
 # Validation report — RFMSU
 
+## RFMSU 0.6.0 development validation
+
+Local source-checkout validation with compiled Cython kernels passed 697
+pytest tests and 637 subtests, including 27 new public API tests.
+Separate alias checks covered 144 paired comparisons across compiled and
+uncompiled environments, with exact agreement within each environment.
+Serialization checks recovered 44 pickle/joblib model instances from
+0.5.0 with identical predictions and probabilities in the tested compatible
+environments. These checks do not establish universal numerical equivalence
+or cross-version dependency compatibility. Historical reports below retain
+their original version labels.
+
+Without compiled kernels, 638 tests passed, 59 were skipped and 116 subtests passed.
+All 28 gallery examples ran successfully in each environment, both independently
+and during strict Sphinx builds. The final targeted scikit-learn checks passed
+120 checks with two documented expected failures and no unexpected failures.
+The archived benchmark contains 396 fits and 324 exact comparisons. Complete-run
+checkpoint recovery preserved all six result files byte for byte.
+See the [0.6.0 benchmark report](rfmsu-060-benchmark.md).
+
 ## RFMSU 0.5.0.dev0 Fast2 development validation
 
 The {doc}`fast2` guide reports exact-equivalence tests, preliminary

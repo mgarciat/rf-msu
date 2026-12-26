@@ -3,12 +3,12 @@ Comparing random forest classifiers
 ===================================
 
 This example compares three random forest classifiers using a
-configuration close to the original Weka-based RFMSU implementation.
+configuration close to the original Weka-based RFMSU-Base implementation.
 
 All classifiers use 100 trees, identical cross-validation partitions
 and a common heuristic for the number of candidate features.
 
-RFMSU uses weighted bootstrap representation and node-level
+RFMSU-Base uses weighted bootstrap representation and node-level
 rediscretization.
 
 The experiment is illustrative and does not establish statistical
@@ -22,7 +22,7 @@ from sklearn.datasets import load_breast_cancer, load_iris, load_wine
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import StratifiedKFold, cross_validate
 
-from rfmsu.sklearn import RandomForest, RandomForestMSU
+from rfmsu.sklearn import RandomForest, RandomForestMSUBase
 
 
 MODEL_SEED = 1
@@ -39,7 +39,7 @@ datasets = {
 model_names = [
     "RF (scikit-learn)",
     "RF (Weka-inspired)",
-    "RFMSU",
+    "RFMSU-Base",
 ]
 
 
@@ -75,7 +75,7 @@ def build_classifiers(n_features):
         "RF (Weka-inspired)": RandomForest(
             **common,
         ),
-        "RFMSU": RandomForestMSU(
+        "RFMSU-Base": RandomForestMSUBase(
             **common,
             bootstrap_mode="weighted",
             rediscretize_msu_per_node=True,

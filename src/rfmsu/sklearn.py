@@ -399,3 +399,20 @@ class TreeClassifierMSUOPTCYFast2(TreeClassifierMSUOPTCYFast):
     """Individual Fast2 tree, with original Fast fallback."""
 
     _native_class = _NativeTreeMSUOPTCYFast2
+
+
+# Public aliases for the original and default RFMSU implementations.
+RandomForestMSUBase = RandomForestMSU
+
+RandomForestMSUDefault = (
+    RandomForestMSUOPTCYFast2
+    if RandomForestMSUOPTCYFast2.cython_available
+    else RandomForestMSUOPT
+)
+
+__all__ += [
+    "RandomForestMSUBase",
+    "RandomForestMSUDefault",
+    "RandomForestMSUOPTCYFast2",
+    "TreeClassifierMSUOPTCYFast2",
+]

@@ -6,6 +6,14 @@ RFMSU is a machine learning library for classification
 that incorporates multivariate feature interactions
 during decision tree induction.
 
+Starting with RFMSU 0.6.0, the public forest aliases `rfmsu.RandomForestMSU`
+and `rfmsu.RFMSUClassifier` select Fast2 when the compiled Cython kernels
+are available, and OPT otherwise. The original implementation remains
+available as `RandomForestMSUBase` and `RFMSUBaseClassifier`, respectively.
+Selection occurs at import time; restart Python after compiling the kernels.
+Use explicit variant names for reproducible experiments. Fast2 retains its
+experimental status and its internal Fast fallback for unsupported inputs.
+
 ## Main features
 
 - Multivariate information-theoretic splitting criterion.
@@ -20,6 +28,7 @@ during decision tree induction.
 :caption: User Guide
 
 installation
+migration-060
 sklearn-compatibility
 examples
 ```
@@ -30,6 +39,7 @@ examples
 
 api-reference
 validation-report
+rfmsu-060-benchmark
 statistical-validation
 ```
 

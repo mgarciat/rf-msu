@@ -1,0 +1,128 @@
+{
+  "environment": {
+    "python": "3.10.19",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "processor": "x86_64",
+    "cpu_count": 16,
+    "rfmsu": "0.5.0",
+    "scikit_learn": "1.7.2",
+    "numba_available": true,
+    "dependencies": {
+      "numpy": "1.26.4",
+      "scipy": "1.15.2",
+      "pandas": "2.1.4",
+      "joblib": "1.6.0",
+      "numba": "0.64.0",
+      "matplotlib": "3.10.8"
+    },
+    "rfmsu_source_sha256": {
+      "__init__.py": "6895e08907160556802574cf7d18f993a860c55b433e63506e28a1c92268f51b",
+      "build_opt_kernels.py": "673ccad9ebf694f51491ae41970c4a0b27172af92f00f41605761034e89b54a2",
+      "disc_utils.py": "9b70f46ddea1affa178012bb717873877906f18a2f3695fab083a99e9ff7e50c",
+      "disc_utils_fast2.py": "cd98552fbd2e2b3ed58e3db0c54ea0b500131a209532c0dd9c865c58928e351f",
+      "mstat_utils.py": "191ff8762223603e00d11300b5482a4f4c2fbdffb14d107d544a46c26a15e00b",
+      "random_forest.py": "44ca39a858cd20d8c3c61ee9a2f90fa4082c2ca61a355a4619ad4e4652aec1c4",
+      "random_forest_msu.py": "831933731f4cd55b5915568e761cb13e807c5f8288dd9519f210a3f4ce724bc4",
+      "random_forest_msu_ld.py": "5d980b37825d41c42d437c743d84d0d3282893198c3395c178904f3923969841",
+      "random_forest_msu_opt.py": "26a816e7b8ee491711956402c658342f8f501776f80d0e1fbdef7825325ef8ef",
+      "random_forest_msu_opt_cy.py": "51c3634a100cd09333c48e24688a76c662d3029f24d5ca36869f160ecb06dcdb",
+      "random_forest_msu_opt_cy_fast2.py": "7f9a916fb45bad5d0ab2f55a4ac1839299915810917c5412faa1cdf8b4389c96",
+      "random_tree.py": "8b9942d0df5bbd9ae62119c4127e6eeeb8eb52c49ff57357e2b698dcbdac5a65",
+      "random_tree_msu.py": "8dec9e70feef07d2e62002f6e5bd760c7dce87fc63f4c3b87ad4e9e8f326eb65",
+      "random_tree_msu_ld.py": "40b765cc9a341d63ce716fec8220076682da3a900b58cf8ef71ae68941709bd1",
+      "random_tree_msu_opt.py": "8a48996c28a84f1bfff05f1b516b648b07b8d091b58730d2c60a05055d250521",
+      "random_tree_msu_opt_cy.py": "3727c04220a5c11d42ee08ee294286a010ad0918c2ebf64ddb40fb62bd417054",
+      "random_tree_msu_opt_cy_fast2.py": "6b65b474812a030325acb6c596422343f45571ef4eb3d9bb778943d0e52412db",
+      "sklearn.py": "99ed28438d6e88e115fff5056a5fd747db5aa8813a579998b0b2687e6825d892",
+      "stat_utils.py": "20a54a2f17cc65ff2b82cc568c930e9bbbab6c5a7cdcdf6ef9138dce480a818f"
+    },
+    "runner_sha256": "263ecf4b71821e2e95c70167dc7aafae8c4d590bbfdc5885ccb7bfff0bba8555",
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "helpers": {
+      "benchmark_real_high_dimensional_data.py": "b329c673f17c87816370e417a40127fae9393dad21f6660526ebe3a91ac1f3ff",
+      "benchmark_optimized_variants.py": "3539eab24a12c2a81e285d2c3fc2dee9ae8928c395751d743f7723a2530d8d3f"
+    },
+    "extensions": {
+      "_opt_kernels.cpython-310-x86_64-linux-gnu.so": "8ec6b5565729601452c4af5cb23dc9ba8f97f9726ef9b8a33b89840b712153cb",
+      "_opt_kernels.pyx": "bfa8e5d25473ca66ca13340f9da6422eb8a32cbd90cbd7964c456d29047fb5ca"
+    }
+  },
+  "datasets": {
+    "leukemia": {
+      "shape": [
+        72,
+        7129
+      ],
+      "file_sha256": "c47a6983ce107c067485bc28c4a679a0176eb251a5d1340bb9577b44367a6cb0",
+      "array_sha256": "719a702618fe3ce21148bdc221d79afd24e844779cab9207cc5b3a9bdf5ce32b"
+    },
+    "ovarian": {
+      "shape": [
+        253,
+        15154
+      ],
+      "file_sha256": "277c8ffb77c7366fe15ea51f89879cd1efcaa9dedc13d0ae12ec743f39936858",
+      "array_sha256": "f9dc7ad605a96812e90658db12746b7cc44e35e8ea5cb5e2a1c2f9c3461717c4"
+    },
+    "breast_cancer_chin": {
+      "shape": [
+        118,
+        22215
+      ],
+      "file_sha256": "f0d3ad7a82525e4fa5e6ab71de3b9a122e1b79defc9503622f9a8bdf766be8c4",
+      "array_sha256": "f134b05f835fdbddfbbd11c88891d7564a4e979c113b263ddd01886ba25b3402"
+    },
+    "crohn_burczynski": {
+      "shape": [
+        127,
+        22283
+      ],
+      "file_sha256": "308289f09737d17c858fbda38002a8e8ca1f6ef6c00f1d6220ab6a473db57f6f",
+      "array_sha256": "5cce003f0d5206ce14676a597f960690c1bcfc7b0ed9715c3c0afe82174e8fd5"
+    },
+    "synthetic100": {
+      "shape": [
+        100,
+        500
+      ],
+      "file_sha256": null,
+      "array_sha256": "9fd828d3462875b4de2d308ad19d5bf9eff08e5f4de2a776656ef2e696339299"
+    },
+    "synthetic500": {
+      "shape": [
+        500,
+        1000
+      ],
+      "file_sha256": null,
+      "array_sha256": "d9cf7a8ab22207126aeeae347dc4e4b5afe34767a54da1da2c37bf030f731e0e"
+    }
+  },
+  "seeds": [
+    42
+  ],
+  "bootstrap": [
+    "sample"
+  ],
+  "trees": 10,
+  "folds": 3,
+  "k": 13,
+  "max_depth": 4,
+  "data_seed": 20261222,
+  "model_classes": {
+    "RFMSU-Base": "RandomForestMSU",
+    "RFMSU-LD": "RandomForestMSULD",
+    "RFMSU-OPT": "RandomForestMSUOPT",
+    "RFMSU-OPTCY": "RandomForestMSUOPTCY",
+    "RFMSU-Fast": "RandomForestMSUOPTCYFast",
+    "RFMSU-Fast2": "RandomForestMSUOPTCYFast2",
+    "RFMSU": "RandomForestMSUOPTCYFast2"
+  },
+  "n_jobs": 1,
+  "local_discretization": true,
+  "importance": true,
+  "oob": true
+}

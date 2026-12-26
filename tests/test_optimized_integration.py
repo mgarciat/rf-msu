@@ -85,7 +85,7 @@ def test_forest_against_original(name, mode, local, dataset):
         computeAttributeImportance=True,
         calcOutOfBag=True,
     )
-    ref = adapters.RandomForestMSU(**params).fit(Xtr, ytr, sample_weight=weights)
+    ref = adapters.RandomForestMSUBase(**params).fit(Xtr, ytr, sample_weight=weights)
     model = clone(getattr(adapters, name)(**params))
     assert model.fit(Xtr, ytr, sample_weight=weights) is model
     restored = pickle.loads(pickle.dumps(model))

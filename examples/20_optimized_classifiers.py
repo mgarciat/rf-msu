@@ -2,7 +2,8 @@
 Using the optimized RFMSU classifiers
 =====================================
 
-Compare the scientific output under identical train/test partitions.
+Compare the original RFMSU-Base and its five optimized variants
+under identical train/test partitions.
 The optional compiled variants run only when the Cython kernels are
 installed; the example never substitutes an uncompiled model for one.
 """
@@ -18,17 +19,18 @@ from sklearn.model_selection import train_test_split
 
 from rfmsu import CYTHON_AVAILABLE
 from rfmsu.sklearn import (
-    RandomForestMSU,
+    RandomForestMSUBase,
     RandomForestMSULD,
     RandomForestMSUOPT,
     RandomForestMSUOPTCY,
     RandomForestMSUOPTCYFast,
+    RandomForestMSUOPTCYFast2,
 )
 
 X, y = load_iris(return_X_y=True)
 Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.3, stratify=y, random_state=42)
 models = {
-    "RFMSU": RandomForestMSU,
+    "RFMSU-Base": RandomForestMSUBase,
     "RFMSU-LD": RandomForestMSULD,
     "RFMSU-OPT": RandomForestMSUOPT,
 }
@@ -37,6 +39,7 @@ if CYTHON_AVAILABLE:
         {
             "RFMSU-OPT-CY": RandomForestMSUOPTCY,
             "RFMSU-OPT-CY-Fast": RandomForestMSUOPTCYFast,
+            "RFMSU-OPT-CY-Fast2": RandomForestMSUOPTCYFast2,
         }
     )
 else:
@@ -70,9 +73,10 @@ for name, cls in models.items():
         f"fit={elapsed:.4f}s, exact equivalence"
     )
 
-fig, ax = plt.subplots(figsize=(8, 3.4), layout="constrained")
+fig, ax = plt.subplots(figsize=(9, 4.5), layout="constrained")
 ax.barh(list(models), times, color="#3775a3")
 ax.invert_yaxis()
 ax.set_xlabel("Training time (seconds)")
 ax.set_title("Iris: identical predictions; illustrative single-split timings")
-plt.show()
+if plt.get_backend().lower() != "agg":
+    plt.show()

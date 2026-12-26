@@ -42,6 +42,8 @@ If RFMSU is already installed in another version, use a separate environment.
 | {doc}`27_fast2_exact_equivalence.py <auto_examples/27_fast2_exact_equivalence>` | Archived results | Exact recorded agreement and shared scores. |
 | {doc}`28_rfmsu_optimization_evolution.py <auto_examples/28_rfmsu_optimization_evolution>` | Archived results | Historical improvements within each independent benchmark. |
 
+Examples 01–04 and 10 use the automatic RFMSU forest aliases. Examples 05–09 explicitly use RFMSU-Base for scientific comparisons. Example 20 compares Base and all available explicit optimized variants. Historical archived figures retain their original labels; RFMSU in those older comparisons denotes the original implementation.
+
 ## 1. Classification
 
 ```bash

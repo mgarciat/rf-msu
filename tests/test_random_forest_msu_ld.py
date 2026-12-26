@@ -13,11 +13,11 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from rfmsu import (
-    RandomForestMSU, RandomForestMSULD, TreeClassifierMSU, TreeClassifierMSULD,
-    TreeMSU, TreeMSULD, RFMSUClassifier, RFMSULDClassifier,
+    RandomForestMSUBase, RandomForestMSULD, TreeClassifierMSU, TreeClassifierMSULD,
+    TreeMSU, TreeMSULD, RFMSUBaseClassifier, RFMSULDClassifier,
 )
 from rfmsu.sklearn import (
-    RandomForestMSU as SklearnMSU,
+    RandomForestMSUBase as SklearnMSU,
     RandomForestMSULD as SklearnMSULD,
     TreeClassifierMSULD as SklearnTreeMSULD,
 )
@@ -145,7 +145,7 @@ class LazyDiscretizationTests(unittest.TestCase):
                         bootstrap_mode=mode, calcOutOfBag=True,
                         computeAttributeImportance=True,
                     )
-                    a, b = RandomForestMSU(**common), RandomForestMSULD(**common)
+                    a, b = RandomForestMSUBase(**common), RandomForestMSULD(**common)
                     a.fit(X[train], y[train])
                     b.fit(X[train], y[train])
                     assert_forests_equal(a, b, X[test])
@@ -165,7 +165,7 @@ class LazyDiscretizationTests(unittest.TestCase):
                         majority_vote=majority, bagSizePercent=80, maxDepth=3,
                         computeAttributeImportance=True,
                     )
-                    a, b = RandomForestMSU(**common), RandomForestMSULD(**common)
+                    a, b = RandomForestMSUBase(**common), RandomForestMSULD(**common)
                     a.fit(X, y, sample_weight=weights)
                     b.fit(X, y, sample_weight=weights)
                     assert_forests_equal(a, b, X)
@@ -185,7 +185,7 @@ class LazyDiscretizationTests(unittest.TestCase):
                     numIterations=6, seed=5, kValue=2,
                     bootstrap_mode=mode, computeAttributeImportance=True,
                 )
-                a, b = RandomForestMSU(**common), RandomForestMSULD(**common)
+                a, b = RandomForestMSUBase(**common), RandomForestMSULD(**common)
                 a.fit(X, y, feature_types=types)
                 b.fit(X, y, feature_types=types)
                 assert_forests_equal(a, b, np.vstack([X, test]))
@@ -201,7 +201,7 @@ class LazyDiscretizationTests(unittest.TestCase):
                         rediscretize_msu_per_node=False,
                         computeAttributeImportance=True,
                     )
-                    a, b = RandomForestMSU(**common), RandomForestMSULD(**common)
+                    a, b = RandomForestMSUBase(**common), RandomForestMSULD(**common)
                     a.fit(X, y, X_msu_discrete=supplied)
                     with patch.object(
                         TreeMSULD, "_discretize_msu_for_node",
@@ -231,7 +231,7 @@ class LazyDiscretizationTests(unittest.TestCase):
                         )
 
     def test_sklearn_interface_clone_pipeline_refit_and_pickle(self):
-        self.assertIs(RFMSUClassifier, SklearnMSU)
+        self.assertIs(RFMSUBaseClassifier, SklearnMSU)
         self.assertIs(RFMSULDClassifier, SklearnMSULD)
         X, y = load_iris(return_X_y=True)
         old = SklearnMSU(numIterations=5, seed=3).fit(X, y)
