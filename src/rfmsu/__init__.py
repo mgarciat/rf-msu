@@ -3,7 +3,7 @@
 # See LICENSE and NOTICE.md for further information.
 
 """RFMSU — Random Forest with Multivariate Symmetrical Uncertainty."""
-from .random_forest_msu import RandomForestMSU
+from .random_forest_msu import RandomForestMSU as RandomForestMSUBase
 from .random_forest_msu_ld import RandomForestMSULD
 from .random_forest_msu_opt import RandomForestMSUOPT
 from .random_forest_msu_opt_cy import RandomForestMSUOPTCY, RandomForestMSUOPTCYFast
@@ -19,9 +19,17 @@ from .random_tree_msu_opt_cy import (
 )
 from .random_tree import TreeClassifier, Tree
 
-__version__ = "0.5.0"
+# Select the fastest available default implementation.
+RandomForestMSU = (
+    RandomForestMSUOPTCYFast2
+    if CYTHON_AVAILABLE
+    else RandomForestMSUOPT
+)
+
+__version__ = "0.6.0"
 __all__ = [
     "RandomForestMSU",
+    "RandomForestMSUBase",
     "RandomForestMSULD",
     "RandomForestMSUOPT",
     "RandomForestMSUOPTCY",
@@ -49,7 +57,8 @@ __all__ = [
 def __getattr__(name):
     """Provide an opt-in sklearn alias without importing sklearn for native users."""
     aliases = {
-        "RFMSUClassifier": "RandomForestMSU",
+        "RFMSUClassifier": "RandomForestMSUDefault",
+        "RFMSUBaseClassifier": "RandomForestMSUBase",
         "RFMSULDClassifier": "RandomForestMSULD",
         "RFMSUOPTClassifier": "RandomForestMSUOPT",
         "RFMSUOPTCYClassifier": "RandomForestMSUOPTCY",

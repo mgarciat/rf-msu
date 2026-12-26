@@ -3,7 +3,7 @@ Parallel execution and reproducibility
 ======================================
 
 Compare sequential and parallel training for the Weka-inspired RandomForest
-and RandomForestMSU implementations. Both use the same fixed train/test split,
+and the default RFMSU implementation. Both use the same fixed train/test split,
 100 trees and random seed. RFMSU uses weighted bootstrap and node-level
 rediscretization, following the Weka-inspired experimental configuration.
 
@@ -28,7 +28,8 @@ from sklearn.metrics import accuracy_score, balanced_accuracy_score
 from sklearn.model_selection import train_test_split
 from threadpoolctl import threadpool_limits
 
-from rfmsu.sklearn import RandomForest, RandomForestMSU
+from rfmsu import RFMSUClassifier, CYTHON_AVAILABLE
+from rfmsu.sklearn import RandomForest
 
 
 N_TREES = 100
@@ -62,7 +63,7 @@ def make_model(name, n_jobs, backend):
         computeAttributeImportance=False,
     )
     if name == "RFMSU":
-        return RandomForestMSU(
+        return RFMSUClassifier(
             **params,
             bootstrap_mode="weighted",
             rediscretize_msu_per_node=True,
@@ -220,6 +221,8 @@ def main():
         (n, backend) for backend in BACKENDS for n in workers if n > 1
     )
     print("Dataset: Wine")
+    print("RFMSU implementation:", RFMSUClassifier.__name__)
+    print("Cython available:", CYTHON_AVAILABLE)
     print(f"Training samples: {len(y_train)}")
     print(f"Test samples: {len(y_test)}")
     print(f"Features: {X.shape[1]}")

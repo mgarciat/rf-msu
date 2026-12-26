@@ -29,6 +29,22 @@ documentation and estimator compatibility. It also introduces
 comparative benchmarks on four real high-dimensional datasets
 and fixes two edge cases while preserving the original MSU algorithm.
 
+## Automatic RFMSU implementation (0.6.0)
+
+Starting with RFMSU 0.6.0, the public forest aliases `rfmsu.RandomForestMSU`
+and `rfmsu.RFMSUClassifier` select Fast2 when the compiled Cython kernels
+are available, and OPT otherwise. The original implementation remains
+available as `RandomForestMSUBase` and `RFMSUBaseClassifier`, respectively.
+Selection occurs at import time; restart Python after compiling the kernels.
+Use explicit variant names for reproducible experiments. Fast2 retains its
+experimental status and its internal Fast fallback for unsupported inputs.
+
+See the [migration guide](docs/migration-060.md).
+
+The archived 0.6.0 benchmark covers six datasets, two bootstrap modes, 396 fits and 324 exact paired comparisons. Fast2 achieved a 37.89x aggregate training speedup over Base with Cython (97.36% reduction); without Cython, OPT achieved 12.43x (91.96% reduction). These are measured results for the tested configurations, not universal guarantees.
+
+See the [0.6.0 benchmark report](docs/rfmsu-060-benchmark.md).
+
 ## Experimental RFMSU-LD (0.3.0)
 
 RFMSU 0.3.0 adds a separate experimental classifier,
@@ -72,7 +88,7 @@ compiled extension. Install the optional dependencies and build the
 extension in the active Python environment:
 
 ```bash
-python -m pip install "rfmsu[sklearn,cython]>=0.5.0"
+python -m pip install "rfmsu[sklearn,cython]>=0.6.0"
 python -m rfmsu.build_opt_kernels
 python -c "from rfmsu import CYTHON_AVAILABLE; assert CYTHON_AVAILABLE"
 ```
@@ -128,13 +144,13 @@ RFMSU requires Python 3.10 or later.
 ### Native Python API
 
 ```bash
-python -m pip install "rfmsu>=0.5.0"
+python -m pip install "rfmsu>=0.6.0"
 ```
 
 ### Scikit-learn API
 
 ```bash
-python -m pip install "rfmsu[sklearn]>=0.5.0"
+python -m pip install "rfmsu[sklearn]>=0.6.0"
 ```
 
 The optional `sklearn` extra requires scikit-learn >= 1.7.2.
@@ -176,27 +192,27 @@ predictions = model.predict(X_test)
 print(accuracy_score(y_test, predictions))
 ```
 
-The scikit-learn estimators are:
+## Public classifier API
 
-| Classifier | Native import | Scikit-learn import |
-|-----------|---------------|---------------------|
-| RandomForest | `rfmsu.RandomForest` | `rfmsu.sklearn.RandomForest` |
-| RandomForestMSU | `rfmsu.RandomForestMSU` | `rfmsu.sklearn.RandomForestMSU` |
-| TreeClassifier | `rfmsu.TreeClassifier` | `rfmsu.sklearn.TreeClassifier` |
-| TreeClassifierMSU | `rfmsu.TreeClassifierMSU` | `rfmsu.sklearn.TreeClassifierMSU` |
-| RandomForestMSULD | `rfmsu.RandomForestMSULD` | `rfmsu.sklearn.RandomForestMSULD` |
-| TreeClassifierMSULD | `rfmsu.TreeClassifierMSULD` | `rfmsu.sklearn.TreeClassifierMSULD` |
-| RandomForestMSUOPT | `rfmsu.RandomForestMSUOPT` | `rfmsu.sklearn.RandomForestMSUOPT` |
-| RandomForestMSUOPTCY | `rfmsu.RandomForestMSUOPTCY` | `rfmsu.sklearn.RandomForestMSUOPTCY` |
-| RandomForestMSUOPTCYFast | `rfmsu.RandomForestMSUOPTCYFast` | `rfmsu.sklearn.RandomForestMSUOPTCYFast` |
-| TreeClassifierMSUOPT | `rfmsu.TreeClassifierMSUOPT` | `rfmsu.sklearn.TreeClassifierMSUOPT` |
-| TreeClassifierMSUOPTCY | `rfmsu.TreeClassifierMSUOPTCY` | `rfmsu.sklearn.TreeClassifierMSUOPTCY` |
-| TreeClassifierMSUOPTCYFast | `rfmsu.TreeClassifierMSUOPTCYFast` | `rfmsu.sklearn.TreeClassifierMSUOPTCYFast` |
+| Variant | Native (`rfmsu`) | Adapter (`rfmsu`) |
+|---|---|---|
+| Default | `RandomForestMSU` | `RFMSUClassifier` |
+| Original (Base) | `RandomForestMSUBase` | `RFMSUBaseClassifier` |
+| LD | `RandomForestMSULD` | `RFMSULDClassifier` |
+| OPT | `RandomForestMSUOPT` | `RFMSUOPTClassifier` |
+| CY | `RandomForestMSUOPTCY` | `RFMSUOPTCYClassifier` |
+| Fast | `RandomForestMSUOPTCYFast` | `RFMSUOPTCYFastClassifier` |
+| Fast2 | `RandomForestMSUOPTCYFast2` | `RFMSUOPTCYFast2Classifier` |
 
-`rfmsu.RFMSUClassifier` is an alias for
-`rfmsu.sklearn.RandomForestMSU`; `rfmsu.RFMSULDClassifier` is an alias for
-`rfmsu.sklearn.RandomForestMSULD`. The optimized aliases are `RFMSUOPTClassifier`, `RFMSUOPTCYClassifier`
-and `RFMSUOPTCYFastClassifier`. The adapters use dense, finite numerical
+The historical imports `rfmsu.random_forest_msu.RandomForestMSU` and
+`rfmsu.sklearn.RandomForestMSU` still identify the original implementation.
+Within `rfmsu.sklearn`, `RandomForestMSUBase` is the original adapter and
+`RandomForestMSUDefault` is the automatic alias. These names are aliases,
+not additional estimator classes. Individual tree names are unchanged.
+
+Conventional RandomForest and all seven individual tree classifier classes remain available in the native and scikit-learn namespaces.
+
+The adapters use dense, finite numerical
 predictors and classification targets. For textual categorical data or
 the original missing-value handling, use the native interface, or apply
 suitable preprocessing before using the scikit-learn interface.
@@ -213,9 +229,9 @@ For a configuration similar to that used in the original paper, use the
 native interface and the following parameters:
 
 ```python
-from rfmsu import RandomForestMSU
+from rfmsu import RandomForestMSUBase
 
-rf = RandomForestMSU(
+rf = RandomForestMSUBase(
     numIterations=100,
     kValue=0,
     minNum=1.0,

@@ -20,7 +20,7 @@ from sklearn.metrics import accuracy_score, balanced_accuracy_score
 from sklearn.model_selection import StratifiedKFold
 
 from rfmsu import TreeMSU, TreeMSULD
-from rfmsu.sklearn import RandomForestMSU, RandomForestMSULD
+from rfmsu.sklearn import RandomForestMSUBase, RandomForestMSULD
 
 from benchmark_real_high_dimensional_data import (
     DATASETS, candidate_features, csv_write, environment, forest_complexity,
@@ -127,7 +127,7 @@ def fit_counted(model, X, y, feature_types=None):
 
 
 def compare_fold(X, y, train, test, params, reverse=False, feature_types=None):
-    a = RandomForestMSU(**params)
+    a = RandomForestMSUBase(**params)
     b = RandomForestMSULD(**params)
     models = [a, b]
     if reverse:
@@ -146,7 +146,7 @@ def compare_fold(X, y, train, test, params, reverse=False, feature_types=None):
             np.testing.assert_array_equal(left, right)
     for left, right in zip(a.estimators_, b.estimators_):
         compare_nodes(left.tree, right.tree)
-    eager_time, eager_columns = stats[RandomForestMSU]
+    eager_time, eager_columns = stats[RandomForestMSUBase]
     lazy_time, lazy_columns = stats[RandomForestMSULD]
     if lazy_columns > eager_columns:
         raise AssertionError("LD encoded more columns than original RFMSU")
@@ -202,7 +202,7 @@ def main():
 
     # Warm the numerical backend before the timed runs, including optional Numba.
     X_warm, y_warm = load_iris(return_X_y=True)
-    for cls in (RandomForestMSU, RandomForestMSULD):
+    for cls in (RandomForestMSUBase, RandomForestMSULD):
         cls(numIterations=1, seed=args.seed).fit(X_warm, y_warm)
 
     inventory = {}

@@ -14,6 +14,16 @@ The class names are identical in the native `rfmsu` namespace and
 in the optional `rfmsu.sklearn` namespace. The native tree nodes
 `TreeMSUOPT`, `TreeMSUOPTCY` and `TreeMSUOPTCYFast` are also public.
 
+Starting with RFMSU 0.6.0, the public forest aliases `rfmsu.RandomForestMSU`
+and `rfmsu.RFMSUClassifier` select Fast2 when the compiled Cython kernels
+are available, and OPT otherwise. The original implementation remains
+available as `RandomForestMSUBase` and `RFMSUBaseClassifier`, respectively.
+Selection occurs at import time; restart Python after compiling the kernels.
+Use explicit variant names for reproducible experiments. Fast2 retains its
+experimental status and its internal Fast fallback for unsupported inputs.
+
+See {doc}`fast2` for the later Fast2 variant.
+
 ## Implementation and numerical behavior
 
 OPT caches H(Y) and H(X_j) for the observations at a given node;
@@ -195,6 +205,12 @@ The compiled full pytest suite in this environment reported
 and no failures. The new focused regression and integration tests
 account for 76 passes. A separate CI matrix is included to
 revalidate additional supported environments.
+
+## RFMSU 0.6.0 benchmark
+
+The archived 0.6.0 benchmark covers six datasets, two bootstrap modes, 396 fits and 324 exact paired comparisons. Fast2 achieved a 37.89x aggregate training speedup over Base with Cython (97.36% reduction); without Cython, OPT achieved 12.43x (91.96% reduction). These are measured results for the tested configurations, not universal guarantees.
+
+See the [benchmark report](rfmsu-060-benchmark.md).
 
 ## Automated validation
 

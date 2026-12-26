@@ -5,7 +5,7 @@ Feature importance and feature usage
 Compare the use of informative, redundant and irrelevant variables in
 three random forest classifiers on a synthetic classification problem.
 
-The RFMSU configuration follows the Weka-inspired experimental setup.
+The RFMSU-Base configuration follows the Weka-inspired experimental setup.
 Permutation importance is evaluated on held-out cross-validation folds.
 The internal split scores are shown separately because the classifiers
 use different criteria and aggregation rules.
@@ -22,7 +22,7 @@ from sklearn.inspection import permutation_importance
 from sklearn.metrics import accuracy_score, balanced_accuracy_score
 from sklearn.model_selection import StratifiedKFold
 
-from rfmsu.sklearn import RandomForest, RandomForestMSU
+from rfmsu.sklearn import RandomForest, RandomForestMSUBase
 
 
 N_SAMPLES = 150
@@ -89,7 +89,7 @@ def make_models(n_features):
             n_jobs=1,
         ),
         "RF (Weka-inspired)": RandomForest(**native_params),
-        "RFMSU": RandomForestMSU(
+        "RFMSU-Base": RandomForestMSUBase(
             **native_params,
             bootstrap_mode="weighted",
             rediscretize_msu_per_node=True,

@@ -31,7 +31,7 @@ import numpy as np
 import rfmsu
 import sklearn
 from rfmsu.disc_utils import NUMBA_AVAILABLE
-from rfmsu.sklearn import RandomForest, RandomForestMSU
+from rfmsu.sklearn import RandomForest, RandomForestMSUBase
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, balanced_accuracy_score
 from sklearn.model_selection import StratifiedKFold
@@ -176,7 +176,7 @@ def make_model(name, p, trees, seed, jobs):
     if name == MODELS[1]:
         return RandomForest(**common)
     if name == MODELS[2]:
-        return RandomForestMSU(
+        return RandomForestMSUBase(
             **common,
             bootstrap_mode="weighted",
             rediscretize_msu_per_node=True,

@@ -6,7 +6,7 @@ This example compares the predictive performance and structural
 complexity of three random forest classifiers.
 
 All models use 100 trees and identical stratified cross-validation
-partitions. RFMSU uses a Weka-inspired configuration with weighted
+partitions. RFMSU-Base uses a Weka-inspired configuration with weighted
 bootstrap representation and node-level rediscretization.
 
 Structural metrics include the number of nodes, number of leaves,
@@ -25,7 +25,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, balanced_accuracy_score
 from sklearn.model_selection import StratifiedKFold
 
-from rfmsu.sklearn import RandomForest, RandomForestMSU
+from rfmsu.sklearn import RandomForest, RandomForestMSUBase
 
 
 MODEL_SEED = 1
@@ -43,7 +43,7 @@ datasets = {
 model_names = [
     "RF (scikit-learn)",
     "RF (Weka-inspired)",
-    "RFMSU",
+    "RFMSU-Base",
 ]
 
 colors = [
@@ -94,7 +94,7 @@ def build_classifiers(n_features):
         "RF (Weka-inspired)": RandomForest(
             **common,
         ),
-        "RFMSU": RandomForestMSU(
+        "RFMSU-Base": RandomForestMSUBase(
             **common,
             bootstrap_mode="weighted",
             rediscretize_msu_per_node=True,

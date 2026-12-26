@@ -2,6 +2,29 @@
 
 All notable changes to RFMSU will be documented in this file.
 
+## [0.6.0]
+
+### Changed
+
+- The public forest aliases select Fast2 with compiled Cython kernels and OPT otherwise.
+- Scientific examples explicitly select the original implementation where required.
+
+### Added
+
+- `RandomForestMSUBase`, `RFMSUBaseClassifier` and the adapter alias `RandomForestMSUDefault`.
+- Public API regression tests and a migration guide.
+
+### Validation
+
+- Archived 396 fits and 324 exact comparisons across six datasets.
+- Added public API checks, benchmark smoke tests and archive auditing to CI.
+- Validated complete-run checkpoint recovery with identical output files.
+
+### Compatibility
+
+- Historical class paths and explicit optimized variant names are retained.
+- Constructor parameters and individual tree names are unchanged.
+
 ## [0.5.0]
 
 ### Added

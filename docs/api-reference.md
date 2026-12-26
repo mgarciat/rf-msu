@@ -1,4 +1,4 @@
-# Python API reference — RFMSU 0.5.0
+# Python API reference — RFMSU 0.6.0
 
 This reference documents the scikit-learn adapters, not the low-level
 native tree implementation. For native internals see the
@@ -22,9 +22,32 @@ adapters from `rfmsu.sklearn` after installing the `sklearn` extra.
 | `TreeClassifierMSUOPTCY` | Individual optimized tree with compiled kernels. |
 | `RandomForestMSUOPTCYFast` | Experimental optimized forest with compiled split entropy. |
 | `TreeClassifierMSUOPTCYFast` | Individual optimized tree with compiled split entropy. |
+| `RandomForestMSUOPTCYFast2` | Fast2 forest. |
+| `TreeClassifierMSUOPTCYFast2` | Fast2 tree. |
 
-`from rfmsu import RFMSUClassifier` imports the same class as
-`from rfmsu.sklearn import RandomForestMSU`.
+Starting with RFMSU 0.6.0, the public forest aliases `rfmsu.RandomForestMSU`
+and `rfmsu.RFMSUClassifier` select Fast2 when the compiled Cython kernels
+are available, and OPT otherwise. The original implementation remains
+available as `RandomForestMSUBase` and `RFMSUBaseClassifier`, respectively.
+Selection occurs at import time; restart Python after compiling the kernels.
+Use explicit variant names for reproducible experiments. Fast2 retains its
+experimental status and its internal Fast fallback for unsupported inputs.
+
+| Variant | Native (`rfmsu`) | Adapter (`rfmsu`) |
+|---|---|---|
+| Default | `RandomForestMSU` | `RFMSUClassifier` |
+| Original (Base) | `RandomForestMSUBase` | `RFMSUBaseClassifier` |
+| LD | `RandomForestMSULD` | `RFMSULDClassifier` |
+| OPT | `RandomForestMSUOPT` | `RFMSUOPTClassifier` |
+| CY | `RandomForestMSUOPTCY` | `RFMSUOPTCYClassifier` |
+| Fast | `RandomForestMSUOPTCYFast` | `RFMSUOPTCYFastClassifier` |
+| Fast2 | `RandomForestMSUOPTCYFast2` | `RFMSUOPTCYFast2Classifier` |
+
+The historical imports `rfmsu.random_forest_msu.RandomForestMSU` and
+`rfmsu.sklearn.RandomForestMSU` still identify the original implementation.
+Within `rfmsu.sklearn`, `RandomForestMSUBase` is the original adapter and
+`RandomForestMSUDefault` is the automatic alias. These names are aliases,
+not additional estimator classes. Individual tree names are unchanged.
 
 ## Forest constructors
 
@@ -182,7 +205,7 @@ RFMSU 0.3.0 adds distinct native and scikit-learn
 `RandomForestMSULD` and `TreeClassifierMSULD` classes. Constructor and
 fit arguments are inherited from their original MSU counterparts. The
 optional top-level `RFMSULDClassifier` alias selects the scikit-learn
-forest adapter; the original `RFMSUClassifier` still selects RFMSU.
+forest adapter; use `RFMSUBaseClassifier` for the original forest.
 
 With `rediscretize_msu_per_node=True`, a node discretizes only the
 columns in MSU trial subsets, reusing each encoded column in that node.

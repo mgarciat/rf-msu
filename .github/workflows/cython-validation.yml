@@ -34,6 +34,7 @@ jobs:
         run: |
           python scripts/check_optimized_benchmark_archive.py
           python scripts/check_fast2_benchmark_archive.py
+          python scripts/check_rfmsu_060_benchmark_archive.py
       - name: Install package and optional compiler dependencies
         run: |
           python -m pip install ".[test,cython]" "scikit-learn==${{ matrix.sklearn }}"
@@ -44,7 +45,7 @@ jobs:
           python -c "from rfmsu import CYTHON_AVAILABLE; assert CYTHON_AVAILABLE"
       - name: Exact equivalence and compiled kernel tests
         run: |
-          python -m pytest -v tests/test_rfmsuopt.py tests/test_rfmsuopt_cython.py tests/test_optimized_integration.py tests/test_fast2.py --junitxml=optimized-tests.xml
+          python -m pytest -v tests/test_rfmsuopt.py tests/test_rfmsuopt_cython.py tests/test_optimized_integration.py tests/test_fast2.py tests/test_public_api.py --junitxml=optimized-tests.xml
       - name: Paired performance benchmark (smoke test)
         run: |
           python examples/benchmark_optimized_variants.py \
@@ -52,6 +53,17 @@ jobs:
             --output optimized-benchmark/fold_results.csv
           python examples/benchmark_fast2.py --dataset iris --trees 2 \
             --folds 2 --k 3 --output-dir fast2-benchmark
+      - name: RFMSU 0.6.0 benchmark smoke test
+        env:
+          MPLBACKEND: Agg
+        run: |
+          python -c "import rfmsu; assert rfmsu.CYTHON_AVAILABLE == True"
+          python -m pip install matplotlib
+          python examples/benchmark_rfmsu_060.py \
+            --data-dir . --dataset iris --trees 3 --folds 3 \
+            --k 4 --max-depth 4 --seed 42 \
+            --bootstrap sample --bootstrap weighted \
+            --output-dir rfmsu060-cython-benchmark
       - name: Estimator API checks (compiled variants)
         run: |
           python scripts/check_sklearn.py \
@@ -74,3 +86,4 @@ jobs:
             compiled-estimator-checks.json
             optimized-benchmark/
             fast2-benchmark/
+            rfmsu060-cython-benchmark/

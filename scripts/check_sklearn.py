@@ -79,6 +79,20 @@ for forest, tree in (
 
 
 def main():
+    expected = (
+        RandomForestMSUOPTCYFast2
+        if rfmsu.CYTHON_AVAILABLE
+        else RandomForestMSUOPT
+    )
+
+    if rfmsu.RFMSUClassifier is not expected:
+        raise RuntimeError("Unexpected default RFMSU classifier")
+
+    if rfmsu.RFMSUBaseClassifier is not RandomForestMSU:
+        raise RuntimeError("Unexpected base RFMSU classifier")
+
+    print("Public sklearn aliases: PASSED", flush=True)
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", choices=CASES, action="append")
     parser.add_argument("--json", type=Path, help="write the complete result as JSON")

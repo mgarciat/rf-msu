@@ -55,7 +55,7 @@ class CompatibilityTests(unittest.TestCase):
                                           weighted=sample_weight is not None, n=len(y)):
                             self.assert_same_model(
                                 compatible.RandomForestMSU(**params),
-                                rfmsu.RandomForestMSU(**params), X, y,
+                                rfmsu.RandomForestMSUBase(**params), X, y,
                                 sample_weight=sample_weight,
                             )
                 self.assert_same_model(
@@ -195,7 +195,7 @@ class CompatibilityTests(unittest.TestCase):
             use_joblib_discretization=True, discretization_n_jobs=2,
         )
         adapter = compatible.RandomForestMSU(**params)
-        native = rfmsu.RandomForestMSU(**params)
+        native = rfmsu.RandomForestMSUBase(**params)
         self.assert_same_model(adapter, native, X, y)
         self.assertEqual(adapter.oob_score_, native.oob_score_)
         np.testing.assert_allclose(adapter.oob_decision_function_,
@@ -216,7 +216,8 @@ class CompatibilityTests(unittest.TestCase):
         ):
             model.fit(X, y, feature_types=["categorical", "numeric"])
             self.assertEqual(model.predict(X).shape, y.shape)
-        self.assertIs(rfmsu.RFMSUClassifier, compatible.RandomForestMSU)
+        self.assertIs(rfmsu.RFMSUBaseClassifier, compatible.RandomForestMSU)
+        self.assertIs(rfmsu.RFMSUClassifier, compatible.RandomForestMSUDefault)
 
 
 if __name__ == "__main__":

@@ -15,7 +15,8 @@ forest and tree adapters. The original estimators remain available.
 | Native API | Scikit-learn API |
 | --- | --- |
 | `rfmsu.RandomForest` | `rfmsu.sklearn.RandomForest` |
-| `rfmsu.RandomForestMSU` | `rfmsu.sklearn.RandomForestMSU` (also `rfmsu.RFMSUClassifier`) |
+| `rfmsu.RandomForestMSU` | `rfmsu.RFMSUClassifier` (automatic) |
+| `rfmsu.RandomForestMSUBase` | `rfmsu.RFMSUBaseClassifier` (original) |
 | `rfmsu.TreeClassifier` | `rfmsu.sklearn.TreeClassifier` |
 | `rfmsu.TreeClassifierMSU` | `rfmsu.sklearn.TreeClassifierMSU` |
 | `rfmsu.RandomForestMSULD` | `rfmsu.sklearn.RandomForestMSULD` (also `rfmsu.RFMSULDClassifier`) |
@@ -26,6 +27,8 @@ forest and tree adapters. The original estimators remain available.
 | `rfmsu.TreeClassifierMSUOPT` | `rfmsu.sklearn.TreeClassifierMSUOPT` |
 | `rfmsu.TreeClassifierMSUOPTCY` | `rfmsu.sklearn.TreeClassifierMSUOPTCY` |
 | `rfmsu.TreeClassifierMSUOPTCYFast` | `rfmsu.sklearn.TreeClassifierMSUOPTCYFast` |
+| `rfmsu.RandomForestMSUOPTCYFast2` | `rfmsu.sklearn.RandomForestMSUOPTCYFast2` |
+| `rfmsu.TreeClassifierMSUOPTCYFast2` | `rfmsu.sklearn.TreeClassifierMSUOPTCYFast2` |
 
 The new classes derive from `ClassifierMixin` and `BaseEstimator`, use
 explicit constructor parameters, defer validation and model construction
@@ -45,6 +48,22 @@ with `fit`. For standalone trees the native RNG is seeded using `seed`;
 `random_state` is forwarded but does not replace that seed in the original
 implementation. Forests use `random_state` in preference to `seed` when
 provided. These legacy semantics are retained by the adapters.
+
+Starting with RFMSU 0.6.0, the public forest aliases `rfmsu.RandomForestMSU`
+and `rfmsu.RFMSUClassifier` select Fast2 when the compiled Cython kernels
+are available, and OPT otherwise. The original implementation remains
+available as `RandomForestMSUBase` and `RFMSUBaseClassifier`, respectively.
+Selection occurs at import time; restart Python after compiling the kernels.
+Use explicit variant names for reproducible experiments. Fast2 retains its
+experimental status and its internal Fast fallback for unsupported inputs.
+
+The historical imports `rfmsu.random_forest_msu.RandomForestMSU` and
+`rfmsu.sklearn.RandomForestMSU` still identify the original implementation.
+Within `rfmsu.sklearn`, `RandomForestMSUBase` is the original adapter and
+`RandomForestMSUDefault` is the automatic alias. These names are aliases,
+not additional estimator classes. Individual tree names are unchanged.
+
+See {doc}`migration-060`.
 
 ## Input and learned attributes
 

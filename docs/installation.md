@@ -50,14 +50,22 @@ predictions = classifier.predict(X)
 ```
 
 To use experimental local lazy MSU discretization instead, import
-`RFMSULDClassifier` from `rfmsu`. The original alias remains unchanged.
+`RFMSULDClassifier` from `rfmsu`.
+
+Starting with RFMSU 0.6.0, the public forest aliases `rfmsu.RandomForestMSU`
+and `rfmsu.RFMSUClassifier` select Fast2 when the compiled Cython kernels
+are available, and OPT otherwise. The original implementation remains
+available as `RandomForestMSUBase` and `RFMSUBaseClassifier`, respectively.
+Selection occurs at import time; restart Python after compiling the kernels.
+Use explicit variant names for reproducible experiments. Fast2 retains its
+experimental status and its internal Fast fallback for unsupported inputs.
 
 ## PyPI installation
 
 Install the published RFMSU Python distribution with scikit-learn support:
 
 ```bash
-python -m pip install "rfmsu[sklearn]>=0.4.0"
+python -m pip install "rfmsu[sklearn]>=0.6.0"
 ```
 
 
@@ -66,7 +74,7 @@ python -m pip install "rfmsu[sklearn]>=0.4.0"
 Install and build the optional kernels in the active environment:
 
 ```bash
-python -m pip install "rfmsu[sklearn,cython]>=0.4.0"
+python -m pip install "rfmsu[sklearn,cython]>=0.6.0"
 python -m rfmsu.build_opt_kernels
 python -c "from rfmsu import CYTHON_AVAILABLE; assert CYTHON_AVAILABLE"
 ```
